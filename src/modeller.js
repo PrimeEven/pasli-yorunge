@@ -201,7 +201,7 @@ const Modeller = (() => {
     siginak() {
       const g = new T.IcosahedronGeometry(17, 3), p = g.attributes.position, v = new T.Vector3();
       for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + .13 * Math.sin(v.x * .31 + 1) * Math.cos(v.y * .37) + .09 * Math.sin(v.y * .8 + v.z * .6) + .04 * Math.sin(v.x * 1.7 + v.z); v.multiplyScalar(k); p.setXYZ(i, v.x * 1.15, v.y * .9, v.z * .55); }
-      ekle(P, g, '#5c554e', 0, 0, -3); kutu(5, 0, 5.6, 9, 6, 2, '#33363a'); kutu(5, 0, 6.8, 7, 4.2, .3, '#1a1c1f');
+      kutu(5, 0, 5.6, 9, 6, 2, '#33363a'); kutu(5, 0, 6.8, 7, 4.2, .3, '#1a1c1f');
       for (let i = 0; i < 6; i++) for (const s of [1, -1]) isik(1.4 + i * 1.4, s * 2.5, 6.8, .7, .25, .2, '#8affc8'); isik(9.7, 0, 6.8, .3, 3, .2, '#8affc8'); kutu(-6, 4, 6, .3, .3, 5, '#999'); isik(-6, 4, 8.6, .4, .4, .3, '#8affc8');
     },
   };
@@ -283,8 +283,9 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
     const t = tarif(ad), g = new T.Group(), ic = new T.Group(); g.add(ic);
     { const h = new T.Mesh(t.govde, hazir[ad] ? hazirBoya(ad, boya) : boyaMat(boya)); h.castShadow = h.receiveShadow = true; ic.add(h); } if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
     let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); if (alevR) { alev.material.uniforms.ren.value = new T.Color(alevR); alev.material.uniforms.rk.value = 1; } }
-    if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); p.position.set(0, s * t.R * .36, .5); ic.add(p); }
+    if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); if (ozel != 'ray') { const h = parca(ozel); p.geometry = h.geo; p.material = h.mat; p.scale.setScalar(b * .72); } p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };
   }
-  return { yap, tarif, govdeMat, hazirla };
+  const parca = ad => hazir['p_' + ad]; // küçük parçalar: kaya, hurda, sandık, füze
+  return { yap, tarif, govdeMat, hazirla, parca, parcaBoya: (ad, r) => hazirBoya('p_' + ad, r) };
 })();

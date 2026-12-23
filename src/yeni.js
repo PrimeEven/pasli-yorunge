@@ -12,7 +12,7 @@ function cokluAtes(g, aci, w, taretMi) {
   const tek = { ...w, sayi: 0 }, c = Math.cos(aci + Math.PI / 2), s = Math.sin(aci + Math.PI / 2), ses = Ses.cal;
   for (let i = 0; i < w.sayi; i++) { const o = mermiler.length; atesEt(g, aci, i ? { ...tek, ses: '', duman: 0 } : tek, taretMi); if (w.yan) { const b = mermiler[o], k = (i - (w.sayi - 1) / 2) * w.yan * 2; b.x += c * k; b.y += s * k; } }
 }
-function alevCiz(b) { const o = b.o / (b.w.omur || 1), r = Math.random; Sahne.ates.at(b.x, b.y, 0, b.vx * .35, b.vy * .35, 0, .16 + r() * .16, 2.5 + (1 - o) * 7, 5 + (1 - o) * 7, b.w.renk[0] * .34 * (.4 + o), b.w.renk[1] * .32 * o + .04, b.w.renk[2] * .5 * o, .8); }
+function alevCiz(b) { const o = b.o / (b.w.omur || 1), r = Math.random; const u = r() * .03; Sahne.ates.at(b.x - b.vx * u + (r() - .5) * 2, b.y - b.vy * u + (r() - .5) * 2, 0, b.vx * (.25 + r() * .3), b.vy * .35, 0, .22 + r() * .2, 2.2 + (1 - o) * 7, 5 + (1 - o) * 9, b.w.renk[0] * .3 * (.35 + o), b.w.renk[1] * .34 * o + .04, b.w.renk[2] * .5 * o * o, .85); if (r() < .1) Sahne.duman.at(b.x, b.y, .5, b.vx * .2, b.vy * .2, 2, .8, 3, 9, .1, .08, .07, .25); }
 function arkVur(a, w) { // yıldırım, hedeften hedefe atlar
   const M = 165, L = [...gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5), ...kayalar.filter(k => !k.yok), ...(kusatma ? [varlik[kusatma.id]] : [])], aday = (x, y, m, f) => { let e = m, h = null; for (const g of L) if (!vurulan.includes(g) && f(g)) { const d = Math.hypot(g.x - x, g.y - y) - g.r; if (d < e) { e = d; h = g; } } return h; }, vurulan = [];
   let x = ben.x + Math.cos(ben.a) * ben.R * .8, y = ben.y + Math.sin(ben.a) * ben.R * .8, n = w.hasar * (perkVar('oc') ? 2 : 1), h = aday(x, y, M, g => Math.abs(fark(a, Math.atan2(g.y - ben.y, g.x - ben.x))) < .35); Ses.cal('ark', .8);
@@ -28,13 +28,12 @@ function buyukPatla(b) {
   } else kuyuAc(b.x, b.y, b.h, b.kim);
 }
 let parlama = 0;
-const kuyuGeo = new THREE.SphereGeometry(1, 24, 16), kuyuMat = new THREE.MeshBasicMaterial({ color: 0 });
-function kuyuAc(x, y, h, kim, sure_ = 4.5) { const m = new THREE.Mesh(kuyuGeo, kuyuMat); m.position.set(x, y, 0); m.scale.setScalar(.1); Sahne.sc.add(m); kuyular.push({ x, y, h, kim, o: sure_, t: 0, v: 0, m }); Ses.cal('ray', .7); }
+function kuyuAc(x, y, h, kim, sure_ = 4.5) { const m = Sahne.girdap(); m.position.set(x, y, 0); m.scale.setScalar(.1); Sahne.sc.add(m); kuyular.push({ x, y, h, kim, o: sure_, t: 0, v: 0, m }); Ses.cal('ray', .7); }
 function kuyuSil() { kuyular.forEach(k => Sahne.sc.remove(k.m)); kuyular = []; }
 function kuyuGun(dt) {
   for (const k of kuyular) {
-    k.o -= dt; k.t += dt; k.v -= dt; k.m.scale.setScalar(Math.min(7, k.t * 14, Math.max(.1, k.o * 14))); for (let i = 0; i < 3; i++) { const a = rast(0, TAU), r = rast(18, 60); Sahne.ates.at(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r, 0, -Math.cos(a) * r * 1.6 - Math.sin(a) * 34, -Math.sin(a) * r * 1.6 + Math.cos(a) * 34, 0, .55, 2.6, .5, .9, .28, 1.7, .9); }
-    const vur = k.v <= 0; if (vur) { k.v = .3; Sahne.halka(k.x, k.y, 24, [.5, .15, .9], .4); }
+    k.o -= dt; k.t += dt; k.v -= dt; k.m.scale.setScalar(Math.min(7, k.t * 14, Math.max(.1, k.o * 14))); for (let i = 0; i < 3; i++) { const a = rast(0, TAU), r = rast(18, 60); Sahne.ates.at(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r, 0, -Math.cos(a) * r * 1.6 - Math.sin(a) * 34, -Math.sin(a) * r * 1.6 + Math.cos(a) * 34, 0, .55, .9, .2, .7, .3, 1.4, .9); }
+    const vur = k.v <= 0; if (vur) { k.v = .3; Sahne.halka(k.x, k.y, 34, [.3, .1, .55], .5); }
     for (const g of [ben, ...gemiler]) { if (g.yok || !dusman(k.kim, g)) continue; const d = uzak(g, k); if (d > 135) continue; const q = (g === ben ? 55 : 150) * (1 - d / 150) * dt / Math.max(8, d); g.x += (k.x - g.x) * q; g.y += (k.y - g.y) * q; if (vur && d < 45 + g.r) hasarVer(g, k.h, k.kim, g.x, g.y); if (g.yok) break; }
     if (k.o <= 0) { Sahne.sc.remove(k.m); Sahne.patla(k.x, k.y, 12, [2, .6, 3.4]); }
   } kuyular = kuyular.filter(k => k.o > 0);

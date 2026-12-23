@@ -65,6 +65,20 @@ python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+
 python blender/portre_paket.py portre
 ```
 
+Asteroit, hurda, sandık ve füze modelleri `blender/parca.py`, ekip adaylarının yüzleri `blender/yuz.py` ile çıkıyor.
+
+```bash
+DOKU=doku python blender/parca.py kaya1 levha sandik fuze
+```
+
+```bash
+python blender/yuz.py yuz 220 20 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
+```
+
+```bash
+python blender/yuz.py paket yuz
+```
+
 Sesler `Arşiv.zip` içindeki Kenney paketlerinden geliyor. Zip'i `ses/ham` klasörüne açıp şu komutu çalıştırınca `src/sesler.js` yenilenir. `ffmpeg` gerekir.
 
 ```bash

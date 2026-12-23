@@ -43,7 +43,7 @@ function atesEt(g, aci, silah = g.silah, taretMi) {
   const N = g.m.t.namlu, n = taretMi ? [rast(-.4, .4) * g.R, rast(-.4, .4) * g.R * .5] : N[g.namluNo++ % N.length], c = Math.cos(g.a), s = Math.sin(g.a);
   const x = g.x + n[0] * c - n[1] * s, y = g.y + n[0] * s + n[1] * c, a = aci + (Math.random() + Math.random() - 1) * silah.sac * (g.ben ? 1 : 1.4);
   mermiler.push({ x, y, a, vx: Math.cos(a) * silah.mermi + g.vx * .6, vy: Math.sin(a) * silah.mermi + g.vy * .6, o: silah.omur || 210 / silah.mermi, w: silah, kim: g, hedef: silah.guv ? g.hedef : null, h: silah.hasar * (g.ben ? perkVar('oc') ? 2 : 1 : .52 * g.hk) });
-  const [r, gg, b] = silah.renk; Sahne.ates.at(x, y, 1, g.vx, g.vy, 0, .07, silah.en * 6 + 2, 1.5, r * 1.2, gg * 1.2, b * 1.2);
+  const [r, gg, b] = silah.renk; Sahne.ates.at(x, y, 1, g.vx, g.vy, 0, .07, -silah.en * 5 - 1.6, -1.2, r * .8, gg * .8, b * .8);
   if (silah.duman) { Sahne.duman.at(x, y, .5, g.vx * .5 + Math.cos(a) * 9, g.vy * .5 + Math.sin(a) * 9, 2, .7, .8, 3, .3, .27, .24, .28, 1.5); const k = g.a - Math.PI / 2; Sahne.ates.at(g.x, g.y, 2, g.vx + Math.cos(k) * rast(9, 16), g.vy + Math.sin(k) * rast(9, 16), 6, .5, .55, .3, 1.6, .9, .25); }
   Ses.cal(silah.ses, g.ben ? 1 : sinirla(1 - uzak(g, ben) / 190, 0, 1) * .5); if (g.ben && !taretMi) Sahne.sars(silah.hasar * .0011 + .02);
 }
@@ -87,11 +87,12 @@ function yokEt(h, kim) {
 }
 
 // ---- Sandıklar ve hurda ----
-const sandikGeo = new THREE.BoxGeometry(2, 2, 1.6), sandikMat = {};
+const MALRENK = { hurda: '#9a5a34', su: '#4d93b5', gida: '#7fa04a', yakit: '#d0902c', ilac: '#dcdcdc', elek: '#3fae95', silah: '#9a3a30', luks: '#c9a24a', eser: '#c06ab0', cevher: '#9a7a5c', altin: '#e8b83a', kristal: '#6fd8ff' };
+const malParca = mal => ({ su: 'varil', yakit: 'varil', hurda: 'modul', cevher: 'kaya1', altin: 'altin', kristal: 'kristal' }[mal] || 'sandik'), malBoya = mal => ['sandik', 'varil'].includes(malParca(mal)) ? MALRENK[mal] : '';
+const malImg = mal => `<img class="mr" src="${Sahne.malResim(malParca(mal), malBoya(mal))}" alt="">`;
 function sandik(x, y, mal, n, v = 0, omur = 70) {
-  const renk = { hurda: '#9a5a34', su: '#4d93b5', gida: '#7fa04a', yakit: '#d0902c', ilac: '#d8d8d8', elek: '#3fae95', silah: '#8a3a34', luks: '#c9a24a', eser: '#c06ab0', cevher: '#7d7470', altin: '#e8b83a', kristal: '#6fd8ff' }[mal];
-  const m = new THREE.Mesh(sandikGeo, sandikMat[mal] ||= new THREE.MeshPhongMaterial({ color: renk, emissive: renk, emissiveIntensity: .35, flatShading: true })); const a = rast(0, TAU); m.position.set(x, y, 0); m.scale.setScalar(.8); Sahne.sc.add(m);
-  sandiklar.push({ x, y, vx: Math.cos(a) * rast(0, v), vy: Math.sin(a) * rast(0, v), mal, n, m, o: omur, d: rast(-2, 2) });
+  const ad = malParca(mal), h = Modeller.parca(ad), b = malBoya(mal), m = new THREE.Mesh(h.geo, b ? Modeller.parcaBoya(ad, b) : h.mat); if (!h.geo.boundingSphere) h.geo.computeBoundingSphere(); const a = rast(0, TAU); m.position.set(x, y, 0); m.castShadow = true; Sahne.sc.add(m);
+  const renk = new THREE.Color(MALRENK[mal]); sandiklar.push({ x, y, vx: Math.cos(a) * rast(0, v), vy: Math.sin(a) * rast(0, v), mal, n, m, o: omur, d: rast(-.8, .8), b: 2.5 / h.geo.boundingSphere.radius, p: rast(0, 1), r: [renk.r, renk.g, renk.b] });
 }
 function sandikGun(dt) {
   for (const s of sandiklar) {
@@ -100,7 +101,7 @@ function sandikGun(dt) {
     s.x += s.vx * dt; s.y += s.vy * dt;
     if (d < ben.R * .7 + 3 && durum == 'ucus') { if (yer > 0) { const n = Math.min(yer, s.n); D.yuk[s.mal] = (D.yuk[s.mal] || 0) + n; ucan(s.x, s.y, `+${n} ${MALLAR[s.mal].ad.toLocaleLowerCase('tr')}`, '#e9e4d6'); Ses.cal('al'); s.o = 0; D.say.sandik = (D.say.sandik || 0) + 1; } else if (sure - uyariT > 6) { uyariT = sure; bildir('Ambar dolu.', 'uyari'); } }
     if (s.o <= 0 || d > 1300) { s.yok = 1; Sahne.sc.remove(s.m); continue; }
-    s.m.position.set(s.x, s.y, 0); s.m.rotation.set(sure * s.d, sure * .7, s.d); if (s.o < 6) s.m.visible = (s.o * 6 | 0) % 2 == 0;
+    s.m.position.set(s.x, s.y, 0); s.m.rotation.set(sure * s.d, sure * .4 + s.d * 4, s.d); s.m.scale.setScalar(s.b * sinirla(s.o / 4, .05, 1)); if ((s.p -= dt) < 0) { s.p = 1.1; Sahne.ates.at(s.x, s.y, -1.2, s.vx, s.vy, 0, 1.6, -4, -7.5, s.r[0] * .5 + .06, s.r[1] * .5 + .06, s.r[2] * .5 + .06, .8); }
   }
   sandiklar = sandiklar.filter(s => !s.yok);
 }
@@ -228,11 +229,11 @@ function benGun(dt) {
 function gemiCiz(g, dt) {
   if (!g.varis) for (const h of gemiler) if (h !== g && !h.varis && g.olcek > .9) { const dx = g.x - h.x, dy = g.y - h.y, d2 = dx * dx + dy * dy, r = (g.r + h.r) * .9; if (d2 < r * r && d2 > .01) { const d = Math.sqrt(d2), k = (r - d) / d * dt * 2.2 * (g.ben ? .5 : 1); g.x += dx * k; g.y += dy * k; } }
   g.x += g.vx * dt; g.y += g.vy * dt; if (sure - g.vurT > 4.5 && g.kalkan < g.kalkanM) g.kalkan = Math.min(g.kalkanM, g.kalkan + g.kalkanM * dt * .12 * (g.regen || 1));
-  const m = g.m; m.g.position.set(g.x, g.y, g.z); m.g.rotation.z = g.a; if (g.siy > 0) { g.siy -= dt; for (const u of [-.8, -.3, .3, .8]) { const x = Math.cos(g.a) * g.R * u, y = Math.sin(g.a) * g.R * u; Sahne.ates.at(g.x + x, g.y + y, 0, g.vx * .1, g.vy * .1, 0, .28, 1.5, .3, .25, .6, .9, .7); } } m.ic.rotation.x = g.yat + (g.siy > 0 ? (1 - g.siy / .4) * TAU * -g.siyY : 0); m.g.scale.setScalar(Math.max(.02, g.olcek * g.boy)); if (m.alev) m.alev.material.uniforms.g.value = g.gaz * (.75 + Math.random() * .3);
+  const m = g.m; m.g.position.set(g.x, g.y, g.z); m.g.rotation.z = g.a; if (g.siy > 0) { g.siy -= dt; for (const u of [-.8, -.3, .3, .8]) { const x = Math.cos(g.a) * g.R * u, y = Math.sin(g.a) * g.R * u; Sahne.ates.at(g.x + x, g.y + y, 0, g.vx * .1, g.vy * .1, 0, .28, -1.6, -.3, .25, .6, .9, .7); } } m.ic.rotation.x = g.yat + (g.siy > 0 ? (1 - g.siy / .4) * TAU * -g.siyY : 0); m.g.scale.setScalar(Math.max(.02, g.olcek * g.boy)); if (m.alev) m.alev.material.uniforms.g.value = g.gaz * (.75 + Math.random() * .3);
   const yakin = Math.abs(g.x - ben.x) < 260 && Math.abs(g.y - ben.y) < 200; m.g.visible = Math.abs(g.x - ben.x) < 420 && Math.abs(g.y - ben.y) < 380; if (!yakin) return;
   const c = Math.cos(g.a), s = Math.sin(g.a); izle(g, c, s);
-  if (g.gaz > .3 && Math.random() < dt * (g.ben ? 70 : 24)) { const q = sec(m.t.motor); if (q) Sahne.ates.at(g.x + q.x * c - q.y * s, g.y + q.x * s + q.y * c, -.5, g.vx * .25 - c * 12, g.vy * .25 - s * 12, 0, .55, q.r * 1.7, q.r * .5, q.renk.r * .8, q.renk.g * .7, q.renk.b * .8, .7); }
-  const o = g.govde / g.govdeM; if (o < .5 && Math.random() < dt * 22) { Sahne.duman.at(g.x + rast(-1, 1), g.y + rast(-1, 1), 1, g.vx * .4, g.vy * .4, 2, 1.3, g.R * .3, g.R * .9, .08, .07, .07, .5); if (o < .3) Sahne.ates.at(g.x + rast(-1, 1) * g.R * .4, g.y + rast(-1, 1) * g.R * .3, 1, g.vx * .7, g.vy * .7, 3, .4, g.R * .35, .3, 2.2, .8, .2); }
+  if (g.gaz > .3 && Math.random() < dt * (g.ben ? 70 : 24)) { const q = sec(m.t.motor); if (q) Sahne.ates.at(g.x + q.x * c - q.y * s, g.y + q.x * s + q.y * c, -.5, g.vx * .25 - c * 12, g.vy * .25 - s * 12, 0, .55, -q.r * 1.7, -q.r * .5, q.renk.r * .8, q.renk.g * .7, q.renk.b * .8, .7); }
+  const o = g.govde / g.govdeM; if (o < .5 && Math.random() < dt * 22) { Sahne.duman.at(g.x + rast(-1, 1), g.y + rast(-1, 1), 1, g.vx * .4, g.vy * .4, 2, 1.3, g.R * .3, g.R * .9, .08, .07, .07, .5); if (o < .3) { const u = rast(0, .06); Sahne.ates.at(g.x - g.vx * u + rast(-1, 1) * g.R * .4, g.y - g.vy * u + rast(-1, 1) * g.R * .3, 1, g.vx * .55, g.vy * .55, 3, rast(.3, .6), g.R * rast(.3, .6), g.R * .7, 1.1, .4, .1, .8, 1.2); } }
 }
 function mermiGun(dt) {
   for (const b of mermiler) {
