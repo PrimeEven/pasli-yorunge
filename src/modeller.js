@@ -1,0 +1,231 @@
+// ---------- 3D modeller. İleri yön +X, yukarı (kameraya doğru) +Z ----------
+const Modeller = (() => {
+  const T = THREE, cache = {};
+  const rnd = (s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x6D2B79F5 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296))(77);
+  let P, L, N, G; // parçalar, ışıklar, motorlar, namlular
+
+  function ekle(list, geo, renk, x, y, z, rx = 0, ry = 0, rz = 0, kir = .1) {
+    geo = geo.index ? geo.toNonIndexed() : geo;
+    geo.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1)));
+    list.push({ geo, renk: new T.Color(renk), kir });
+  }
+  const kutu = (x, y, z, a, b, c, r, rx, ry, rz) => ekle(P, new T.BoxGeometry(a, b, c), r, x, y, z, rx, ry, rz);
+  const cift = (x, y, z, a, b, c, r, rx = 0, ry = 0, rz = 0) => { kutu(x, y, z, a, b, c, r, rx, ry, rz); kutu(x, -y, z, a, b, c, r, -rx, ry, -rz); };
+  // X boyunca uzanan silindir: r1 ön, r2 arka
+  const tup = (x, y, z, r1, r2, boy, r, seg = 10) => ekle(P, new T.CylinderGeometry(r1, r2, boy, seg), r, x, y, z, 0, 0, -Math.PI / 2);
+  const cifttup = (x, y, z, r1, r2, b, r, s) => { tup(x, y, z, r1, r2, b, r, s); tup(x, -y, z, r1, r2, b, r, s); };
+  const kure = (x, y, z, a, b, c, r, s = 12) => { const g = new T.SphereGeometry(1, s, s * .7 | 0); g.scale(a, b, c); ekle(P, g, r, x, y, z); };
+  function levha(n, kal, z, r, ayna = 1) { // n: [[x,y],...] üstten görünen kanat
+    for (const s of ayna ? [1, -1] : [1]) {
+      const sh = new T.Shape(n.map(([x, y]) => new T.Vector2(x, y * s)));
+      ekle(P, new T.ExtrudeGeometry(sh, { depth: kal, bevelEnabled: true, bevelSize: .12, bevelThickness: .1, bevelSegments: 1 }), r, 0, 0, z - kal / 2);
+    }
+  }
+  const cam = (x, y, z, a, b, c, r = '#7fd8ff') => { const g = new T.SphereGeometry(1, 10, 7); g.scale(a, b, c); ekle(P, g, '#101820', x, y, z); const h = new T.SphereGeometry(1, 8, 5); h.scale(a * .7, b * .45, c * .5); ekle(L, h, r, x + a * .15, y, z + c * .6); };
+  const isik = (x, y, z, a, b, c, r) => ekle(L, new T.BoxGeometry(a, b, c), r, x, y, z);
+  const motor = (x, y, z, r, renk = '#ff9a4a', boy = 1) => {
+    tup(x + r * .5, y, z, r * .8, r * 1.12, r * 1.6, '#2b2a2a');
+    ekle(L, new T.CylinderGeometry(r * .8, r * .8, .1, 10), renk, x - r * .34, y, z, 0, 0, Math.PI / 2);
+    N.push({ x: x - r * .3, y, z, r, renk: new T.Color(renk), boy });
+  };
+  const cmotor = (x, y, z, r, c, b) => { motor(x, y, z, r, c, b); motor(x, -y, z, r, c, b); };
+  const namlu = (x, y, z, boy, r = .16) => { tup(x, y, z, r, r, boy, '#1c1d20', 6); G.push([x + boy / 2, y]); };
+  const cnamlu = (x, y, z, b, r) => { namlu(x, y, z, b, r); namlu(x, -y, z, b, r); };
+  const taret = (x, y, z, s = 1) => { ekle(P, new T.CylinderGeometry(s * .8, s, s * .7, 8), '#4a4d52', x, y, z, Math.PI / 2); tup(x + s, y + s * .25, z + s * .2, .13 * s, .13 * s, s * 2, '#1c1d20', 5); tup(x + s, y - s * .25, z + s * .2, .13 * s, .13 * s, s * 2, '#1c1d20', 5); };
+
+  const C = {
+    hurda() {
+      kutu(0, 0, 0, 5, 2.2, 1.5, '#7a4a30'); kutu(2.9, .1, -.1, 1.6, 1.7, 1.1, '#8d8478', 0, .12, .05);
+      kutu(-.6, 0, .85, 2.6, 1.5, .5, '#5d6a5c', 0, 0, .06); kutu(.9, .95, .3, 1.6, .3, 1, '#a3552c', .1);
+      levha([[1.2, .9], [.4, 3.9], [-1.4, 4.1], [-1.8, .9]], .22, -.1, '#69503f', 0); // sağlam kanat
+      kutu(-.4, -2, 0, 2.2, 2.1, .2, '#8f3f24', .14, 0, -.18); kutu(-.9, -2.9, .1, 1.3, .9, .16, '#9a978c', .2, .1, .3); // yamalı kanat
+      tup(-1, 1.7, .5, .55, .55, 2.6, '#b0742f', 9); kutu(-1, 1.7, .5, .2, 1.2, 1.2, '#3b3633');
+      tup(-.3, -1.3, .55, .16, .16, 3.4, '#777', 6); tup(.4, -1, .8, .1, .1, 2.6, '#a36a3a', 5);
+      kutu(-1.9, .4, 1.4, .1, .1, 1.6, '#999', .3, -.4); kutu(-2.2, -.7, 1, .7, .5, .6, '#46525a', .3, .2, .4);
+      cam(1.7, 0, .85, 1, .65, .55, '#ffc36b'); motor(-2.9, .55, 0, .75, '#ff8a3a', .9); motor(-2.7, -.75, -.1, .45, '#ff6a2a', .7);
+      namlu(3.4, -.75, .1, 2.6, .17); kutu(2.3, -.8, .2, 1.1, .6, .6, '#33343a');
+    },
+    serce() {
+      tup(.2, 0, 0, .3, 1.05, 6.4, '#c9c4b4', 8); levha([[1, .5], [-1.2, 3.4], [-2.4, 3.4], [-2.2, .5]], .2, -.1, '#3f7f8c');
+      cift(-2.2, .9, .7, 1.4, .14, 1.2, '#e0632f', .35); cam(.9, 0, .65, 1.1, .5, .5); cmotor(-3, .6, 0, .5, '#6fd0ff'); cnamlu(.6, 1.35, -.1, 2.2, .12);
+    },
+    katir() {
+      kutu(-.6, 0, 0, 6.6, 2, 1.6, '#8c8f86'); kutu(3.4, 0, .1, 2, 2.4, 1.7, '#d09a2f'); cam(4.2, 0, .7, .8, .9, .5);
+      for (const x of [-2.6, -.4]) for (const s of [1, -1]) kutu(x, s * 2.05, .1, 2, 1.9, 1.7, s > 0 ? '#a5502f' : '#4f6f7f');
+      kutu(-1.5, 0, 1.1, 3.4, 1.2, .5, '#5a5d58'); cift(1.6, 1.7, 0, .5, 1.8, .4, '#55584f'); cmotor(-4.4, .75, 0, .8, '#ffb054'); cnamlu(4.2, 1.25, -.4, 2, .14);
+    },
+    atmaca() {
+      tup(1, 0, 0, .25, 1.05, 7.4, '#6d7a63', 7); kutu(-1.8, 0, 0, 3.4, 2.4, 1.1, '#59654f');
+      levha([[1.6, .8], [-1.6, 4.8], [-3.2, 5], [-2.8, .8]], .24, -.1, '#7d8a6f'); levha([[3.6, .3], [2.6, 1.7], [2, 1.7], [2.2, .3]], .14, .1, '#a03c28');
+      cift(-3, 1.2, .9, 1.7, .16, 1.7, '#4b5644', .3); cam(1.6, 0, .75, 1.4, .55, .6, '#ffd27a'); cmotor(-3.8, .72, 0, .72, '#ff9a4a', 1.2); cnamlu(-.2, 2.3, -.1, 3.2, .18); cift(-1.6, 4.9, 0, 2.2, .24, .4, '#a03c28');
+    },
+    kervan() {
+      kutu(-1, 0, 0, 12, 1.4, 1.4, '#70747a');
+      const r = ['#b2562e', '#c79a3a', '#48707d', '#8d8f88', '#7a3f33', '#5e7a58'];
+      for (let i = 0; i < 4; i++) for (const s of [1, -1]) { kutu(-5 + i * 2.5, s * 1.75, .1, 2.25, 2.1, 2, r[(i * 2 + (s > 0)) % 6]); kutu(-5 + i * 2.5, s * 1.75, 1.2, 2.3, .2, .15, '#3a3b3d'); }
+      kutu(6, 0, .2, 3, 3, 2, '#d8d2c2'); kutu(7.5, 0, 0, 1, 2, 1.2, '#b2562e'); cam(6.6, 0, 1.2, 1, 1.1, .5); taret(4, 0, 1.3, .8);
+      kutu(-7, 0, 0, 1.8, 4, 1.8, '#55585c'); cmotor(-8.3, 1.3, 0, 1, '#ffb054', 1.1); motor(-8.3, 0, .2, .7, '#ffb054'); cnamlu(7.4, 1.4, -.5, 2.2, .2);
+    },
+    engerek() {
+      tup(1.6, 0, 0, .15, .9, 8.4, '#24302f', 6); kutu(-2, 0, .1, 3.6, 2, 1, '#1c2625');
+      levha([[-3.4, .6], [1.8, 4.6], [3.4, 4.7], [1.2, 3], [.4, .6]], .22, 0, '#2f4a46'); levha([[-2.6, .7], [-4.6, 3], [-5.2, 3], [-4, .7]], .18, .1, '#1f8f79');
+      cifttup(.8, 4.7, 0, .12, .4, 5, '#24302f', 6); isik(-1.2, 2, .2, 2.4, .12, .1, '#3affc8'); isik(-1.2, -2, .2, 2.4, .12, .1, '#3affc8');
+      cam(1.8, 0, .6, 1.5, .5, .5, '#5affd0'); cmotor(-4.2, .65, .1, .65, '#4affd0', 1.4); G.push([3.4, 4.7], [3.4, -4.7]);
+    },
+    kartal() {
+      tup(1.4, 0, 0, .5, 1.4, 9.4, '#d5d3cb', 8); kutu(-2.4, 0, .1, 4.6, 3.2, 1.5, '#aeb0ac');
+      levha([[2.4, 1], [-1.2, 6.6], [-3.6, 7], [-3.8, 1]], .32, -.2, '#3d5c8f'); levha([[1.4, 1], [-1.8, 4.6], [-3, 4.6], [-3, 1]], .24, .75, '#c9c7be');
+      cift(-3.8, 2, 1.3, 2.4, .2, 2.4, '#b4342b', .35); cam(2.6, 0, 1, 1.7, .7, .7, '#9fd0ff'); cmotor(-5.2, 1, 0, .95, '#7f9cff', 1.4); cmotor(-4.8, 2.5, -.1, .55, '#7f9cff'); cnamlu(.6, 3.3, -.2, 4.4, .28); cift(-2.4, 6.8, -.1, 3, .3, .6, '#b4342b');
+    },
+    muhafiz() {
+      kutu(0, 0, 0, 12, 3.6, 2, '#5b6470'); tup(7.4, 0, 0, .8, 2, 3.4, '#4a525d', 6); levha([[2, 1.6], [-2, 5.2], [-6.4, 5.4], [-6, 1.6]], .8, -.2, '#6d7783');
+      kutu(-2.6, 0, 1.5, 4.4, 2.2, 1.4, '#7d8792'); kutu(-3.2, 0, 2.5, 2, 1.4, .9, '#8f99a3'); cift(2, 1.9, .4, 5, .4, 1.2, '#d38b2c'); taret(2.6, 0, 1.4, 1.1); taret(-6, 0, 1.3, 1);
+      for (let i = 0; i < 5; i++) { isik(-4.4 + i * .8, 1.12, 1.6, .4, .06, .2, '#ffe2a0'); isik(-4.4 + i * .8, -1.12, 1.6, .4, .06, .2, '#ffe2a0'); }
+      cam(-1.4, 0, 2.5, .7, .9, .4, '#ffe2a0'); cmotor(-7, 1.2, 0, 1.2, '#ff9a5a', 1.3); cmotor(-6.8, 3.8, -.2, .8, '#ff9a5a'); cnamlu(5.4, 1.7, -.2, 5, .34);
+    },
+    firtina() {
+      kutu(-1, 0, 0, 18, 3, 2.2, '#394450'); kutu(8.6, 0, 0, 4, 6.4, 1.8, '#465360'); levha([[11.6, 0], [10.4, 3.2], [8, 3.4], [8, 0]], 1, 0, '#52606e');
+      levha([[-2, 1.4], [-5, 6.4], [-9.6, 6.8], [-9, 1.4]], .9, -.3, '#465360'); cift(-1, 2.4, .1, 9, 1.4, 1.4, '#2d3640'); kutu(-4, 0, 1.8, 6, 2, 1.6, '#5d6b79'); kutu(-5, 0, 3, 2.6, 2.8, .9, '#6d7b89');
+      tup(6, 0, 1.2, .4, .5, 12, '#22282f', 8); isik(4, .5, 1.3, 7, .1, .1, '#8fd0ff'); isik(4, -.5, 1.3, 7, .1, .1, '#8fd0ff');
+      for (const [x, y] of [[2, 2.4], [2, -2.4], [-7, 3.8], [-7, -3.8]]) taret(x, y, 1, 1);
+      for (let i = 0; i < 8; i++) { isik(-6.6 + i * .8, 1.02, 2, .4, .06, .2, '#cfe6ff'); isik(-6.6 + i * .8, -1.02, 2, .4, .06, .2, '#cfe6ff'); }
+      cmotor(-10.4, 1.1, 0, 1.3, '#6fb4ff', 1.5); cmotor(-10, 4.6, -.3, 1, '#6fb4ff', 1.2); G.push([12, 0]);
+    },
+    hukumdar() {
+      kutu(-1, 0, 0, 24, 4.6, 3, '#26242b'); tup(13.6, 0, 0, .7, 3, 6, '#34313b', 6); levha([[6, 2], [0, 6], [-10, 9.6], [-13.4, 9.8], [-12, 2]], 1.3, -.4, '#322f39');
+      levha([[4, 2], [-1, 5], [-9, 6.4], [-9, 2]], .5, .9, '#c79a3f'); kutu(-4, 0, 2.4, 11, 3, 2, '#3b3843'); kutu(-6, 0, 3.9, 5, 4.4, 1.2, '#4a4653'); kutu(-6.4, 0, 5, 2.4, 2, 1.2, '#c79a3f');
+      cift(3, 2.7, .6, 12, .5, 1, '#c79a3f'); cifttup(9, 1.3, 1.4, .35, .5, 10, '#17161a', 8); G.push([14.2, 1.3], [14.2, -1.3]);
+      for (const [x, y] of [[4, 3.4], [-1, 5], [-9, 7.4]]) for (const s of [1, -1]) taret(x, y * s, 1.5, 1.25);
+      for (let i = 0; i < 12; i++) for (const s of [1, -1]) isik(-9 + i * .85, s * 1.53, 2.6, .45, .06, .25, '#ffd890');
+      isik(-6, 2.25, 4, 4, .06, .3, '#ffd890'); isik(-6, -2.25, 4, 4, .06, .3, '#ffd890');
+      cmotor(-14, 1.6, 0, 1.7, '#ffb44a', 1.6); cmotor(-14, 5, -.4, 1.3, '#ffb44a', 1.4); cmotor(-13.6, 8.2, -.4, .9, '#ffb44a', 1.2);
+    },
+    mekik() {
+      kutu(0, 0, 0, 5, 2, 1.7, '#d6d2c6'); tup(3, 0, 0, .5, 1.1, 1.8, '#c4bfb0', 8); cam(2.6, 0, .6, .8, .7, .5); levha([[-.4, .8], [-1.8, 2.7], [-2.6, 2.7], [-2.6, .8]], .2, -.4, '#5c86a0');
+      kutu(-1.8, 0, 1.4, 1.6, .2, 1.4, '#5c86a0'); isik(0, 1.03, .3, 2.6, .05, .3, '#ffe9b8'); isik(0, -1.03, .3, 2.6, .05, .3, '#ffe9b8'); cmotor(-2.9, .55, 0, .5, '#8fd8ff');
+    },
+    yolcu() {
+      tup(0, 0, 0, 1.5, 1.6, 14, '#e6e2d6', 12); kure(7, 0, 0, 2.4, 1.5, 1.5, '#e6e2d6'); cam(7.6, 0, .9, 1.1, .8, .6); kutu(-1, 0, 1.4, 9, 1.8, 1, '#c8d6dc');
+      for (let i = 0; i < 16; i++) for (const s of [1, -1]) { isik(-6 + i * .75, s * 1.42, .55, .4, .1, .3, '#ffe2a6'); if (i < 11) isik(-5 + i * .75, s * .92, 1.5, .4, .06, .3, '#ffe2a6'); }
+      levha([[-3, 1.2], [-6, 4.6], [-7.6, 4.6], [-7, 1.2]], .4, 0, '#2f6f9a'); kutu(-6, 0, 2.4, 2.4, .3, 2, '#2f6f9a'); cmotor(-7.6, .8, 0, .85, '#9fdcff'); cmotor(-7, 4.4, 0, .6, '#9fdcff');
+    },
+    yat() {
+      kure(0, 0, 0, 7, 1.9, 1.1, '#f4f1e8', 18); levha([[1, 1], [-3, 3.6], [-5.6, 3.8], [-5, 1]], .24, 0, '#f4f1e8'); kure(-.6, 0, .8, 3.2, 1.2, .8, '#17191d'); isik(-.6, 0, 1.6, 3, .1, .1, '#fff0c8');
+      cift(0, 1.75, .1, 7, .12, .25, '#d9a94a'); isik(-1, 2.5, .15, 2.6, .1, .06, '#ffdf9a'); isik(-1, -2.5, .15, 2.6, .1, .06, '#ffdf9a'); cmotor(-6, .8, 0, .6, '#ffe6b0', 1.3);
+    },
+    korsan() {
+      kutu(-.6, 0, 0, 4.6, 1.8, 1.2, '#2a2224'); tup(2.8, 0, 0, .1, .8, 3.2, '#8c1f1a', 5); levha([[.4, .8], [2.6, 3.6], [.4, 3], [-1, 4.6], [-1.6, 3], [-3.4, 3.8], [-2.8, .8]], .22, 0, '#7e1c18');
+      cift(-1, 1, .8, 2.6, .2, .8, '#b8b0a0', .5); cam(.9, 0, .65, .8, .5, .4, '#ff5040'); kure(-.8, 0, .8, .5, .5, .4, '#d8d0c0', 8); cmotor(-3.2, .6, 0, .6, '#ff4a2a', 1.3); cnamlu(1.8, 1.4, 0, 2.6, .16);
+    },
+    reis() {
+      kutu(-1, 0, 0, 12, 3.4, 2, '#231c1e'); tup(7, 0, 0, .2, 1.9, 5, '#8c1f1a', 5); levha([[3, 1.6], [6, 5.6], [2, 5], [-1, 7.6], [-3, 5], [-7, 6.6], [-6, 1.6]], .6, 0, '#6a1815'); kutu(-3, 0, 1.7, 4, 2, 1.5, '#3a2c2c');
+      kure(3.4, 0, 1.1, 1.3, 1.1, .8, '#d8d0c0', 9); isik(3.9, .45, 1.7, .4, .3, .2, '#ff3a20'); isik(3.9, -.45, 1.7, .4, .3, .2, '#ff3a20'); taret(0, 2.6, 1, 1.1); taret(0, -2.6, 1, 1.1);
+      for (let i = 0; i < 4; i++) cift(-5 + i * 1.8, 1.9, 1, .3, .3, 1.8, '#b8b0a0', .6); cmotor(-7.4, 1.1, 0, 1.2, '#ff4a2a', 1.4); cmotor(-7, 3.8, 0, .8, '#ff4a2a'); cnamlu(4.4, 2.6, 0, 4, .3);
+    },
+    haydut() {
+      tup(0, 0, 0, .5, .7, 5, '#6b5846', 7); kutu(.2, 0, .6, 1.6, 1, .6, '#b06a2c', .1); cift(-.4, 1.5, 0, .3, 2.2, .3, '#4a4440'); cifttup(-.6, 2.6, 0, .3, .5, 3, '#8a7a50', 7); kutu(-1.4, .3, .8, 1.2, .5, .5, '#7a3a2a', .4, .2, .5);
+      cam(1.4, 0, .5, .7, .4, .4, '#ffb060'); motor(-2.6, 0, 0, .6, '#ff7a30'); cmotor(-2.2, 2.6, 0, .4, '#ff7a30'); namlu(2.4, .5, .1, 2, .15);
+    },
+    asker() {
+      levha([[5, 0], [1.6, 1.3], [-3.4, 1.6], [-3.4, 0]], 1, 0, '#4d5a45'); levha([[1, 1.2], [-1.4, 4.2], [-3.4, 4.2], [-3, 1.2]], .24, 0, '#5f6e55'); kutu(-1.4, 0, .8, 2.8, 1.2, .5, '#3d4837'); cift(-1.9, 2.9, .2, 1.4, .8, .12, '#e5e0d0');
+      cift(-2.8, 1.5, .9, 1.3, .14, 1.4, '#3d4837', .35); cam(1, 0, .75, 1.1, .5, .45, '#c8ff9a'); cmotor(-3.8, .7, 0, .6, '#b8ff9a', 1.2); cnamlu(1.6, 1.8, 0, 2.8, .17); isik(-3.2, 4.3, .1, .3, .2, .2, '#ff4030'); isik(-3.2, -4.3, .1, .3, .2, .2, '#40ff60');
+    },
+    parali() {
+      levha([[7, 0], [0, 1.8], [-4, 5.6], [-5.2, 5.6], [-3.6, 0]], .7, 0, '#1d1c22'); levha([[3, 0], [-1, 1.2], [-3.4, 1.4], [-3.4, 0]], .6, .6, '#2c2a34'); isik(-1.6, 2.3, .5, 3.4, .1, .08, '#b070ff'); isik(-1.6, -2.3, .5, 3.4, .1, .08, '#b070ff');
+      cam(1.2, 0, .8, 1.3, .45, .4, '#d0a0ff'); cmotor(-4, .9, .1, .7, '#b080ff', 1.4); cnamlu(1.4, 2, -.1, 3, .2);
+    },
+    // ---- istasyonlar ----
+    ist_eski() {
+      const g = new T.TorusGeometry(17, 1.7, 7, 36, TAU * .8); ekle(P, g, '#7b7268', 0, 0, 0); // halkanın bir parçası kopuk
+      for (let i = 0; i < 4; i++) { const a = i * TAU / 4 + .2; kutu(Math.cos(a) * 9, Math.sin(a) * 9, 0, 16, 1.1, 1.1, '#5b534b', 0, 0, a); }
+      ekle(P, new T.CylinderGeometry(4.6, 5.4, 8, 10), '#8d8478', 0, 0, 0, Math.PI / 2); ekle(P, new T.CylinderGeometry(2.6, 3.6, 5, 8), '#a3552c', 0, 0, 5.5, Math.PI / 2);
+      for (let i = 0; i < 26; i++) { const a = i / 26 * TAU * .8; if (i % 5 == 3) continue; isik(Math.cos(a) * 17, Math.sin(a) * 17, 1.7, .9, .9, .15, i % 7 ? '#ffc878' : '#ff5a30'); }
+      for (let i = 0; i < 9; i++) { const a = rnd() * TAU * .8; kutu(Math.cos(a) * 19, Math.sin(a) * 19, rnd(), 2.4, 2, 1.5, ['#8f4a2c', '#5d6a5c', '#a09684'][i % 3], 0, 0, a); }
+      kutu(-9, 15, 0, 5, .4, .4, '#777', 0, .4, .8); levha([[20, 3], [32, 3], [32, 8], [20, 8]], .15, 0, '#2d3e58', 0); levha([[20, -8], [30, -8], [29, -3], [20, -3]], .15, 0, '#2d3e58', 0); isik(0, 0, 8.2, 1.2, 1.2, .3, '#ff4a2a');
+    },
+    ist_halka() {
+      ekle(P, new T.TorusGeometry(20, 2.2, 8, 44), '#c9c4b8', 0, 0, 0); ekle(P, new T.TorusGeometry(12, .9, 6, 36), '#9a968c', 0, 0, 1);
+      for (let i = 0; i < 6; i++) { const a = i * TAU / 6; kutu(Math.cos(a) * 11, Math.sin(a) * 11, 0, 18, 1.2, 1.2, '#8a867c', 0, 0, a); kutu(Math.cos(a) * 20, Math.sin(a) * 20, 0, 5.4, 4.4, 5, i % 2 ? '#b8502e' : '#5b7480', 0, 0, a); }
+      ekle(P, new T.CylinderGeometry(4, 6, 9, 12), '#d8d3c6', 0, 0, 1, Math.PI / 2); kure(0, 0, 6, 3.6, 3.6, 3, '#7e96a0');
+      for (let i = 0; i < 60; i++) { const a = i / 60 * TAU; isik(Math.cos(a) * 20, Math.sin(a) * 20, 2.2, .7, .7, .15, '#ffe2a8'); } isik(0, 0, 9.1, 1, 1, .3, '#ff5a3a');
+    },
+    ist_kule() {
+      ekle(P, new T.CylinderGeometry(9, 12, 3, 8), '#8f8d86', 0, 0, -2, Math.PI / 2); ekle(P, new T.CylinderGeometry(6, 8, 4, 8), '#b0aca0', 0, 0, 1, Math.PI / 2); ekle(P, new T.CylinderGeometry(2.4, 4, 9, 8), '#d6d1c2', 0, 0, 6, Math.PI / 2);
+      for (let i = 0; i < 3; i++) { const a = i * TAU / 3; kutu(Math.cos(a) * 15, Math.sin(a) * 15, -2, 14, 3, 1.6, '#6f6d68', 0, 0, a); kutu(Math.cos(a) * 23, Math.sin(a) * 23, -2, 5, 8, 2.4, '#c78b32', 0, 0, a); for (let j = 0; j < 5; j++) isik(Math.cos(a) * (10 + j * 2.4), Math.sin(a) * (10 + j * 2.4), -1.1, .6, .6, .15, '#a8e4ff'); }
+      for (let i = 0; i < 20; i++) { const a = i / 20 * TAU; isik(Math.cos(a) * 7, Math.sin(a) * 7, 2.4, .6, .6, .6, '#ffdca0'); } isik(0, 0, 10.7, 1, 1, .3, '#ff5a3a');
+    },
+    ist_asker() {
+      levha([[22, 0], [12, 9], [-14, 11], [-20, 5], [-20, 0]], 3, 0, '#4d5a45'); kutu(-4, 0, 3, 18, 7, 3, '#5f6e55'); kutu(-7, 0, 5.4, 7, 5, 3, '#3d4837'); for (const [x, y] of [[12, 4], [12, -4], [-14, 7], [-14, -7]]) taret(x, y, 2.4, 2.2);
+      for (let i = 0; i < 10; i++) for (const s of [1, -1]) { isik(-13 + i * 2, s * 3.55, 3.6, .9, .1, .5, '#d8ffb0'); isik(-14 + i * 3, s * 9, 1.7, .5, .5, .15, '#ff4030'); } levha([[-6, 12], [6, 12], [6, 19], [-6, 19]], .3, 0, '#27374d'); cift(0, 11.6, 0, 1, 2, .8, '#3d4837');
+    },
+    ist_altin() {
+      for (const [r, t] of [[24, 1.4], [18, .8]]) ekle(P, new T.TorusGeometry(r, t, 10, 64), r > 20 ? '#f2eee2' : '#d9a94a', 0, 0, 0);
+      for (let i = 0; i < 8; i++) { const a = i * TAU / 8; kutu(Math.cos(a) * 14, Math.sin(a) * 14, 0, 20, .8, .8, '#d9a94a', 0, 0, a); const x = Math.cos(a) * 24, y = Math.sin(a) * 24; kure(x, y, 0, 2.8, 2.8, 2.8, '#f2eee2', 12); isik(x, y, 2.8, 1.4, 1.4, .2, '#8fe8ff'); }
+      kure(0, 0, 1, 7.5, 7.5, 5, '#f7f4ea', 20); ekle(L, new T.TorusGeometry(7.6, .25, 5, 40), '#ffe2a0', 0, 0, 1.4); kure(0, 0, 5, 3.6, 3.6, 3.4, '#4f9a58', 14); ekle(P, new T.ConeGeometry(1, 6, 8), '#d9a94a', 0, 0, 10, Math.PI / 2);
+      for (let i = 0; i < 80; i++) { const a = i / 80 * TAU; isik(Math.cos(a) * 24, Math.sin(a) * 24, 1.45, .5, .5, .1, '#fff0c8'); }
+    },
+    ist_kara() {
+      for (let i = 0; i < 16; i++) { const a = rnd() * TAU, r = rnd() * 15; kutu(Math.cos(a) * r, Math.sin(a) * r, (rnd() - .5) * 5, 4 + rnd() * 8, 3 + rnd() * 4, 2 + rnd() * 3, ['#3a2a28', '#4a3a30', '#5c241e', '#38383a'][i % 4], rnd() * .5, rnd() * .5, rnd() * 3); }
+      kure(0, 0, 2, 7, 6, 5, '#cfc6b2', 12); kutu(4, 2.2, 6, 2.6, 2.4, 1.5, '#0c0808'); kutu(4, -2.2, 6, 2.6, 2.4, 1.5, '#0c0808'); isik(4, 2.2, 6.9, 1.4, 1.2, .2, '#ff3a1a'); isik(4, -2.2, 6.9, 1.4, 1.2, .2, '#ff3a1a');
+      for (let i = 0; i < 22; i++) { const a = rnd() * TAU, r = 8 + rnd() * 11; isik(Math.cos(a) * r, Math.sin(a) * r, 3 + rnd() * 2, .7, .7, .4, i % 3 ? '#ff7a30' : '#ff2a4a'); }
+    },
+    siginak() {
+      const g = new T.IcosahedronGeometry(17, 3), p = g.attributes.position, v = new T.Vector3();
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + .13 * Math.sin(v.x * .31 + 1) * Math.cos(v.y * .37) + .09 * Math.sin(v.y * .8 + v.z * .6) + .04 * Math.sin(v.x * 1.7 + v.z); v.multiplyScalar(k); p.setXYZ(i, v.x * 1.15, v.y * .9, v.z * .55); }
+      ekle(P, g, '#5c554e', 0, 0, -3); kutu(5, 0, 5.6, 9, 6, 2, '#33363a'); kutu(5, 0, 6.8, 7, 4.2, .3, '#1a1c1f');
+      for (let i = 0; i < 6; i++) for (const s of [1, -1]) isik(1.4 + i * 1.4, s * 2.5, 6.8, .7, .25, .2, '#8affc8'); isik(9.7, 0, 6.8, .3, 3, .2, '#8affc8'); kutu(-6, 4, 6, .3, .3, 5, '#999'); isik(-6, 4, 8.6, .4, .4, .3, '#8affc8');
+    },
+  };
+
+  function birlestir(list, parla) {
+    let n = 0; for (const p of list) n += p.geo.attributes.position.count;
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3); let o = 0;
+    for (const { geo, renk, kir } of list) {
+      geo.computeVertexNormals(); const c = geo.attributes.position.count;
+      pos.set(geo.attributes.position.array, o * 3); nor.set(geo.attributes.normal.array, o * 3);
+      const k = parla ? 2.4 : 1 + (rnd() - .5) * kir * 2;
+      for (let i = 0; i < c; i++) { col[(o + i) * 3] = renk.r * k; col[(o + i) * 3 + 1] = renk.g * k; col[(o + i) * 3 + 2] = renk.b * k; } o += c; geo.dispose();
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.computeBoundingSphere(); return g;
+  }
+  function alevGeo(N) { // iç içe iki koni, uç kısmı shader'da motor gücüne göre uzar
+    const pos = [], k = [], col = [];
+    for (const m of N) for (const [cap, boy, pr] of [[.85, 5.5, .5], [.45, 3.4, 1.6]]) for (let i = 0; i < 8; i++) {
+      const a = i / 8 * TAU, b = (i + 1) / 8 * TAU, r = m.r * cap;
+      pos.push(m.x, m.y + Math.cos(a) * r, m.z + Math.sin(a) * r, m.x, m.y + Math.cos(b) * r, m.z + Math.sin(b) * r, m.x, m.y, m.z);
+      k.push(0, 0, boy * m.r * m.boy); for (let j = 0; j < 3; j++) col.push(m.renk.r * pr, m.renk.g * pr, m.renk.b * pr);
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('k', new T.Float32BufferAttribute(k, 1)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return g;
+  }
+
+  // Panel çizgileri ve kir, dokusuz
+  const govdeMat = new T.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 38, specular: 0x555555 });
+  govdeMat.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYer=position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vYer; float hsh(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}
+float gur(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+vec2 q=abs(fract(vYer.xy*vec2(.9,1.1)+.13)-.5); float cz=smoothstep(.46,.49,max(q.x,q.y)); diffuseColor.rgb*=1.-.32*cz;
+diffuseColor.rgb*=.72+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`);
+  };
+  const isikMat = new T.MeshBasicMaterial({ vertexColors: true });
+  const alevMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { g: { value: 0 } },
+    vertexShader: 'attribute float k;attribute vec3 color;uniform float g;varying vec4 c;void main(){vec3 p=position;p.x-=k*g;c=vec4(color,k>0.?0.:1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+    fragmentShader: 'varying vec4 c;uniform float g;void main(){gl_FragColor=vec4(c.rgb*2.2,c.a*c.a*min(1.,g*1.6));}' });
+
+  function tarif(ad) {
+    if (cache[ad]) return cache[ad];
+    P = []; L = []; N = []; G = []; C[ad]();
+    const govde = birlestir(P), isikG = L.length ? birlestir(L, 1) : null;
+    let R = 0; for (const [i, v] of govde.attributes.position.array.entries()) if (i % 3 < 2) R = Math.max(R, Math.abs(v));
+    return cache[ad] = { govde, isik: isikG, alev: N.length ? alevGeo(N) : null, motor: N, namlu: G.length ? G : [[R, 0]], R };
+  }
+  function yap(ad) {
+    const t = tarif(ad), g = new T.Group(), ic = new T.Group(); g.add(ic);
+    ic.add(new T.Mesh(t.govde, govdeMat)); if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
+    let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); }
+    return { g, ic, alev, t };
+  }
+  return { yap, tarif, govdeMat };
+})();

@@ -1,1 +1,33 @@
-# pasli-yorunge
+# Paslı Yörünge
+
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al.
+
+**[Oyunu aç](https://primeeven.github.io/pasli-yorunge/)**
+
+İstersen `index.html` dosyasını indirip tarayıcıda da açabilirsin.
+
+## Tuşlar
+
+| Tuş | Ne yapar |
+| --- | --- |
+| Fare | Yön ve nişan |
+| Sol tık, Boşluk | Ateş |
+| W A S D | Uçuş |
+| Shift | Hızlan |
+| Q | Hızlı yol |
+| E | Yanaş |
+| M | Harita |
+| C | Cezayı öde |
+| T | Teslim ol |
+
+Telefonda ekrandaki düğmelerle oynanır.
+
+## Kodu değiştirmek
+
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+
+```bash
+node birlestir.js
+```
+
+3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi kullanıldı.

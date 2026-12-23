@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paslı Yörünge</title>
+<meta name="claude:search" content="Paslı Yörünge, Türkçe bir uzay oyunu. Kirli Dünya yörüngesinde hurda bir gemiyle başlanır, it dalaşına girilir, gezegenler arasında ticaret yapılır ve on farklı gemi satın alınır. Üstten görünen 2D oynanış, 3D gemiler ve gezegenler. Uzay ticaret ve savaş oyunu, Escape Velocity ve Freelancer benzeri.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;600;700&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--koyu:#101214;--orta:#1b1e21;--ust:#292d31;--acik:#e9e4d6;--sonuk:#a9a596;--vurgu:#ff5b35;--kalkan:#7fd0e6;--iyi:#a6d67c;--yol:#ffd75e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#050507;color:var(--acik);font:16px/1.45 "Saira Semi Condensed","Arial Narrow",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{display:block}#sahne,#ust{position:fixed;inset:0;width:100%;height:100%}#sahne{touch-action:none}#ust{pointer-events:none}
+body[data-durum=ucus]:not(.dokun) #sahne{cursor:none}
+h1,h2{font-family:"Saira Stencil One","Saira Semi Condensed",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+h3{font-size:19px;line-height:1.2;margin:0}p{margin:0}small{font-size:13px;color:var(--sonuk);display:block;line-height:1.25}b{font-weight:700}
+button{font:600 16px/1.2 inherit;font-family:inherit;color:#150a06;background:var(--vurgu);border:0;min-height:44px;padding:8px 18px;border-radius:3px;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){filter:brightness(1.12)}button:active:not(:disabled){transform:translateY(1px)}button.ikinci{background:var(--ust);color:var(--acik)}button:disabled{background:#24272a;color:#87857b;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--yol);outline-offset:2px}
+.ekran{position:fixed;inset:0;display:flex;z-index:5}
+#yukleniyor{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;z-index:9;background:#050507;font-size:20px}
+#menu{align-items:center;justify-content:flex-start;padding:5vh 6vw;pointer-events:none}#menu>div{pointer-events:auto;max-width:430px}
+#menu h1{font-size:clamp(52px,8vw,96px);line-height:.88;text-shadow:0 3px 30px #000c}#menu p{margin:20px 0 26px;font-size:19px;text-shadow:0 1px 8px #000}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px}#menu .dugmeler{flex-direction:column;align-items:flex-start}#menu button{font-size:19px;min-height:52px;padding-inline:26px;text-align:start}
+.orta{align-items:center;justify-content:center;background:#050507a8;padding:16px}.orta>div{background:var(--koyu);padding:28px;width:min(520px,100%);max-height:100%;overflow:auto;border-radius:4px}.orta h2{font-size:36px;margin-bottom:14px}.orta p{margin-bottom:20px}
+.tuslar{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:0 0 22px}.tuslar dt{font-weight:700;color:var(--yol)}.tuslar dd{margin:0}.dokun .tuslar{display:none}
+#gosterge{position:fixed;inset:0;pointer-events:none;z-index:2}#gosterge button{pointer-events:auto}
+#solust{position:absolute;left:16px;top:14px;text-shadow:0 1px 5px #000}#yer{font-family:"Saira Stencil One",Impact,sans-serif;font-size:25px;line-height:1.05}#solust div span{color:var(--sonuk);display:inline-block;width:62px}#solust div b{font-variant-numeric:tabular-nums}
+#aranma{margin-top:12px;background:#3a100bdd;padding:10px 12px;border-radius:3px;width:max-content;max-width:230px}#yildizlar{display:flex;gap:4px;margin-bottom:4px}#yildizlar i{width:20px;height:20px;background:#ffffff26;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 97%,50% 77%,19% 97%,29% 61%,0 38%,37% 35%)}#yildizlar i.v{background:var(--vurgu)}#aranma .dugmeler{margin-top:8px;gap:6px}#aranma button{padding:6px 12px;font-size:15px}
+#barlar{position:absolute;left:12px;bottom:12px;background:#101214b8;padding:8px 10px;border-radius:3px;width:min(250px,42vw);display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:14px;text-shadow:0 1px 4px #000}#barlar div{height:9px;background:#ffffff22;overflow:hidden;border-radius:1px}#barlar i{display:block;height:100%;transform-origin:left;background:var(--acik)}#bKalkan{background:var(--kalkan)!important}#bIsi{background:#ff9448!important}#bIsi.dolu{background:#ff3520!important}#bEnerji{background:var(--yol)!important}#hiz{grid-column:2;font-variant-numeric:tabular-nums}
+#sagalt{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}#sagalt button{background:#1b1e21e6;color:var(--acik)}#sagalt button[aria-pressed=true]{background:var(--yol);color:#1a1504}#sagalt kbd,#istemK{font:700 13px inherit;font-family:inherit;opacity:.7;margin-left:8px}
+#istem{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:18px;max-width:calc(100vw - 32px)}
+#bildir{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(440px,calc(100vw - 380px));text-align:center;display:grid;gap:5px;justify-items:center}#bildir p{background:#101214e0;padding:6px 14px;border-radius:3px;transition:opacity .5s}#bildir .git{opacity:0}#bildir .iyi{color:var(--iyi)}#bildir .uyari{color:var(--yol)}#bildir .kotu{background:#5a160ce6;color:#ffd9cd}
+#dokunma{display:none}#cubuk{position:fixed;width:112px;height:112px;margin:-56px;border:2px solid #e9e4d655;border-radius:50%;z-index:3;pointer-events:none;display:grid;place-items:center}#cubuk i{width:46px;height:46px;border-radius:50%;background:#e9e4d688}
+.dokun #dokunma{display:block}.dokun kbd,.dokun #istemK{display:none}#dAtes,#dHizlan{position:absolute;right:20px;border-radius:50%;padding:0;touch-action:none}#dAtes{width:88px;height:88px;bottom:80px;font-size:18px}#dHizlan{width:66px;height:66px;bottom:178px;right:32px;background:var(--yol);font-size:14px}
+#liman{background:#050507b8;justify-content:center;align-items:center;padding:clamp(0px,2.5vw,36px)}#liman>div{background:var(--koyu);width:min(1180px,100%);height:min(780px,100%);display:flex;flex-direction:column;border-radius:4px;overflow:hidden}
+#liman header{background:var(--acik);color:#17140f;padding:18px 24px;display:flex;gap:10px 28px;align-items:center;flex-wrap:wrap}#liman header>div:first-child{flex:1 1 280px}#liman header h2{font-size:clamp(28px,4vw,42px)}#liman header small{color:#5a5548}#liman header .say b{font-size:23px;font-variant-numeric:tabular-nums;line-height:1.1;display:block}#ayril{background:#17140f;color:var(--acik)}
+#sekmeler{display:flex;gap:2px;padding:0 24px;background:var(--orta)}#sekmeler button{background:none;color:var(--sonuk);border-radius:0;min-height:50px;border-bottom:3px solid #0000;font-size:18px}#sekmeler [aria-selected=true]{color:var(--acik);border-color:var(--vurgu)}
+#icerik{flex:1;overflow:auto;padding:18px 24px 26px;overscroll-behavior:contain}
+.adet{display:inline-flex;gap:2px;margin-bottom:10px}.adet button{background:var(--orta);color:var(--sonuk);min-width:56px}.adet [aria-pressed=true]{background:var(--ust);color:var(--acik)}
+.mal{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px 90px 130px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #ffffff14}.mal.depo{grid-template-columns:minmax(0,1fr) 84px 130px 84px 130px}.mal button{padding-inline:8px;font-variant-numeric:tabular-nums}.mal .mad b{font-size:18px}.mf,.mv{text-align:right;font-variant-numeric:tabular-nums}.mf b,.mv b{font-size:18px}.ucuz,.ucuz small{color:var(--iyi)}.pahali,.pahali small{color:#ff9f80}
+.gemiler{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.gemiler article{background:var(--orta);padding:14px;border-radius:3px;display:flex;flex-direction:column;gap:6px}.gemiler .benim{background:#3a3d3c}.gemiler img{width:100%;aspect-ratio:26/15;object-fit:contain;background:radial-gradient(#3a4046,#1b1e21 72%);border-radius:2px}.gemiler p{color:var(--sonuk);font-size:15px;line-height:1.35}.gemiler .alt{flex:1;margin-top:2px}.gemiler strong{min-height:44px;display:grid;place-items:center}.sonuk{color:var(--sonuk)}.oz{display:grid;grid-template-columns:92px 1fr;align-items:center;font-size:14px}.oz i{height:7px;background:#ffffff1c}.oz u{display:block;height:100%;background:var(--acik)}.dipnot{color:var(--sonuk);margin-top:14px}
+.kutu{background:var(--orta);padding:16px 18px;border-radius:3px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:12px}.kutu>div,.kutu>p{flex:1 1 220px}.kutu p{color:var(--sonuk)}.kutu.kotu{background:#4a140c}.kutu.kotu p{color:#ffd9cd}.kasa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.kasa div{background:var(--orta);padding:16px 18px;border-radius:3px}.kasa b{font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+input{font:600 18px inherit;font-family:inherit;color:var(--acik);background:#050507;border:1px solid #ffffff3a;border-radius:3px;min-height:44px;padding:6px 12px;width:150px}.bos{padding:40px 0;color:var(--sonuk);text-align:center;font-size:18px}
+#harita{background:#0c0d0ff2;padding:18px;gap:18px}#haritaT{flex:1;height:100%;width:100%;cursor:crosshair}#harita aside{width:290px;display:flex;flex-direction:column;gap:12px}#harita h2{font-size:34px}#haritaL{flex:1;overflow:auto;display:grid;gap:4px;align-content:start}#haritaL button{background:var(--orta);color:var(--acik);display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;padding:7px 12px}#haritaL [aria-pressed=true]{background:var(--yol);color:#1a1504}#haritaL [aria-pressed=true] small{color:#4a3e10}#haritaL b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:760px){#menu{align-items:flex-end;padding:0 20px 40px}#menu p{font-size:17px;margin:14px 0 18px}#bildir{top:auto;bottom:150px;width:calc(100vw - 150px);left:16px;transform:none;justify-items:start;text-align:start}#yer{font-size:21px}#liman{padding:0}#liman>div{border-radius:0;height:100%}#liman header{padding:12px 16px}#ayril{order:2}#sekmeler{padding:0 6px}#sekmeler button{flex:1;padding-inline:6px}#icerik{padding:14px 16px 24px}
+.mal{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px}.mal button{grid-row:2}.mal [data-al]{grid-column:1}.mal [data-sat]{grid-column:2/4}.mal.depo{grid-template-columns:minmax(0,1fr) auto auto}.mal.depo [data-koy]{grid-column:1}.mal.depo [data-cek]{grid-column:2/4}
+#harita{flex-direction:column;padding:12px}#harita aside{width:100%;height:46%;flex:none}#haritaT{height:auto;min-height:0}#istem{bottom:auto;top:64%;font-size:16px}#barlar{width:38vw;font-size:13px}#sagalt{right:12px;bottom:14px;gap:5px}#sagalt button{padding-inline:11px;font-size:14px}}
+@media(max-width:760px){.dokun #barlar{bottom:74px}#bildir{bottom:210px}}
+@media(max-height:500px){#menu h1{font-size:52px}#menu p{margin:10px 0 12px}.dokun #dHizlan{bottom:76px;right:124px}#dAtes{bottom:66px}#istem{bottom:74px;top:auto}#aranma{position:fixed;left:200px;top:10px;margin:0}}
+</style>
+</head>
+<body data-durum="menu">
+<canvas id="sahne"></canvas><canvas id="ust"></canvas>
+<div id="yukleniyor">Gemin hazırlanıyor</div>
+
+<div id="gosterge" hidden>
+  <div id="solust"><div id="yer"></div><div><span>Kredi</span><b id="kredi"></b></div><div><span>Ambar</span><b id="yuk"></b></div>
+    <section id="aranma" hidden><div id="yildizlar"></div><b id="cezaM"></b><div class="dugmeler"><button id="odeB">Cezayı öde</button><button id="teslimB" class="ikinci">Teslim ol</button></div></section></div>
+  <div id="bildir" role="status"></div>
+  <button id="istem" hidden><span id="istemM"></span><span id="istemK">E</span></button>
+  <div id="barlar"><span>Kalkan</span><div><i id="bKalkan"></i></div><span>Gövde</span><div><i id="bGovde"></i></div><span>Isı</span><div><i id="bIsi"></i></div><span>İtki</span><div><i id="bEnerji"></i></div><b id="hiz"></b></div>
+  <div id="dokunma"><button id="dHizlan">Hızlan</button><button id="dAtes">Ateş</button></div>
+  <div id="sagalt"><button id="yolB">Hızlı yol<kbd>Q</kbd></button><button id="haritaB">Harita<kbd>M</kbd></button><button id="durB" aria-label="Duraklat">Dur<kbd>Esc</kbd></button></div>
+</div>
+<div id="cubuk" hidden><i></i></div>
+
+<div class="ekran" id="menu" hidden><div><h1>Paslı Yörünge</h1><p>Dünya bitti. Elinde hurdadan bir gemi ve 500 kredi var.</p><div class="dugmeler"><button id="devamB">Oyuna başla</button><button id="yeniB" class="ikinci" hidden>Baştan başla</button></div></div></div>
+
+<div class="ekran orta" id="duraklat" hidden><div><h2>Duraklatıldı</h2><dl class="tuslar"><dt>Fare</dt><dd>Yön ve nişan</dd><dt>Sol tık, Boşluk</dt><dd>Ateş</dd><dt>W A S D</dt><dd>İleri, sola, geri, sağa</dd><dt>Shift</dt><dd>Hızlan</dd><dt>Q</dt><dd>Hızlı yol</dd><dt>E</dt><dd>Yanaş</dd><dt>M</dt><dd>Harita</dd><dt>C</dt><dd>Cezayı öde</dd><dt>T</dt><dd>Teslim ol</dd><dt>Tekerlek</dt><dd>Yakınlaş, uzaklaş</dd></dl><div class="dugmeler"><button id="surdur" class="odak">Devam et</button><button id="sesB" class="ikinci">Sesi kapat</button><button id="menuyeB" class="ikinci">Ana menü</button></div></div></div>
+
+<div class="ekran" id="harita" hidden><canvas id="haritaT"></canvas><aside><h2>Harita</h2><div id="haritaL"></div><button id="haritaK">Haritayı kapat</button></aside></div>
+
+<div class="ekran" id="liman" hidden><div><header><div><h2 id="limanAd"></h2><small id="limanNot"></small></div><div class="say"><small>Kredi</small><b id="limanKredi"></b></div><div class="say"><small>Ambar</small><b id="limanYuk"></b></div><button id="ayril">Ayrıl</button></header><div id="sekmeler" role="tablist"></div><div id="icerik"></div></div></div>
+
+<div class="ekran orta" id="teslim" hidden><div><h2>Teslim oluyorsun</h2><p id="teslimMetin"></p><div class="dugmeler"><button id="teslimE">Teslim ol</button><button id="teslimH" class="ikinci odak">Vazgeç</button></div></div></div>
+<div class="ekran orta" id="olumE" hidden><div><h2>Gemin parçalandı</h2><p id="olumMetin"></p><button id="yenidenB" class="odak">Yeniden uç</button></div></div>
+<!--KOD-->
+</body>
+</html>
