@@ -77,8 +77,8 @@ function yokEt(h, kim) {
   if (h.yok) return; Sahne.patla(h.x, h.y, sinirla(h.R, 3, 22), h.taraf == 'parali' ? [1.8, 1.1, 3.2] : undefined); Ses.cal('patla', h === ben ? 1 : sinirla(1.1 - uzak(h, ben) / 260, 0, 1)); if (uzak(h, ben) < 160) Sahne.sars(.25 + h.R * .04);
   if (h === ben) { ol(); return; } gemiSil(h); if (h.patron !== undefined) patronDustu(h); if (h === hedefG) hedefG = null; if (h.taraf == 'dost') { dostDustu(h); return; } if (h.kusat && savas && h.taraf == savas.sal) savasKayip(kim);
   if (kim === ben || kim?.taraf == 'dost' || h.benHasar > h.govdeM * .4) { const odul = Math.round((h.tip.odul || 0) * h.ok);
-    if (odul) { const ek = seriOdul(odul); D.kredi += odul + ek; D.avlanan++; bildir(`${h.unvan || h.ad} avlandı. ${para(odul)} kredi ödül${ek ? `, ${seri}. seri için ${para(ek)} daha` : ''}.`, 'iyi'); }
-    else if (D.frak && h.taraf == RAKIP[D.frak]) { const p = Math.round((h.govdeM + h.kalkanM) * 1.6); D.kredi += p; liyakat(h.unvan ? 25 : 3); bildir(`${TARAF[h.taraf].ad} düştü. ${para(p)} kredi savaş primi.`, 'iyi'); }
+    if (odul) { const ek = seriOdul(odul); D.kredi += odul + ek; D.avlanan++; const gor = ucan(h.x, h.y, `+${para(odul + ek)}${ek ? `, ${seri}. seri` : ''}`, '#ffd75e'); if (!gor || h.unvan) bildir(`${h.unvan || h.ad} avlandı. ${para(odul)} kredi ödül${ek ? `, ${seri}. seri için ${para(ek)} daha` : ''}.`, 'iyi'); }
+    else if (D.frak && h.taraf == RAKIP[D.frak]) { const p = Math.round((h.govdeM + h.kalkanM) * 1.6); D.kredi += p; liyakat(h.unvan ? 25 : 3); if (!ucan(h.x, h.y, `+${para(p)}`, '#ffd75e')) bildir(`${TARAF[h.taraf].ad} düştü. ${para(p)} kredi savaş primi.`, 'iyi'); }
     else if (!serbest(h)) cezaEkle({ sivil: 1200, tuccar: 2000, yolcu: 3500, asker: 1800, parali: 2500, vip: 5000 }[h.taraf] || 1800, sucTaraf(h)); if (h.taraf == D.frak) frakAyril('Kendi askerini vurduğun için fraksiyondan atıldın.');
   }
   if (kim === ben && h.silah) mermiTopla(.05);
@@ -98,7 +98,7 @@ function sandikGun(dt) {
     s.o -= dt; s.vx *= 1 - dt * .8; s.vy *= 1 - dt * .8; const d = uzak(s, ben), yer = bosYer();
     if (d < 34 && yer > 0 && durum == 'ucus') { const k = 160 * dt / Math.max(4, d); s.vx += (ben.x - s.x) * k; s.vy += (ben.y - s.y) * k; if (d < 26) { s.x += (ben.x - s.x) * dt * 3; s.y += (ben.y - s.y) * dt * 3; } }
     s.x += s.vx * dt; s.y += s.vy * dt;
-    if (d < ben.R * .7 + 3 && durum == 'ucus') { if (yer > 0) { const n = Math.min(yer, s.n); D.yuk[s.mal] = (D.yuk[s.mal] || 0) + n; bildir(`${n} ${MALLAR[s.mal].ad.toLocaleLowerCase('tr')} aldın.`); Ses.cal('al'); s.o = 0; D.say.sandik = (D.say.sandik || 0) + 1; } else if (sure - uyariT > 6) { uyariT = sure; bildir('Ambar dolu.', 'uyari'); } }
+    if (d < ben.R * .7 + 3 && durum == 'ucus') { if (yer > 0) { const n = Math.min(yer, s.n); D.yuk[s.mal] = (D.yuk[s.mal] || 0) + n; ucan(s.x, s.y, `+${n} ${MALLAR[s.mal].ad.toLocaleLowerCase('tr')}`, '#e9e4d6'); Ses.cal('al'); s.o = 0; D.say.sandik = (D.say.sandik || 0) + 1; } else if (sure - uyariT > 6) { uyariT = sure; bildir('Ambar dolu.', 'uyari'); } }
     if (s.o <= 0 || d > 1300) { s.yok = 1; Sahne.sc.remove(s.m); continue; }
     s.m.position.set(s.x, s.y, 0); s.m.rotation.set(sure * s.d, sure * .7, s.d); if (s.o < 6) s.m.visible = (s.o * 6 | 0) % 2 == 0;
   }
@@ -228,7 +228,7 @@ function benGun(dt) {
 function gemiCiz(g, dt) {
   if (!g.varis) for (const h of gemiler) if (h !== g && !h.varis && g.olcek > .9) { const dx = g.x - h.x, dy = g.y - h.y, d2 = dx * dx + dy * dy, r = (g.r + h.r) * .9; if (d2 < r * r && d2 > .01) { const d = Math.sqrt(d2), k = (r - d) / d * dt * 2.2 * (g.ben ? .5 : 1); g.x += dx * k; g.y += dy * k; } }
   g.x += g.vx * dt; g.y += g.vy * dt; if (sure - g.vurT > 4.5 && g.kalkan < g.kalkanM) g.kalkan = Math.min(g.kalkanM, g.kalkan + g.kalkanM * dt * .12 * (g.regen || 1));
-  const m = g.m; m.g.position.set(g.x, g.y, g.z); m.g.rotation.z = g.a; if (g.siy > 0) g.siy -= dt; m.ic.rotation.x = g.yat + (g.siy > 0 ? (1 - g.siy / .4) * TAU * -g.siyY : 0); m.g.scale.setScalar(Math.max(.02, g.olcek * g.boy)); if (m.alev) m.alev.material.uniforms.g.value = g.gaz * (.75 + Math.random() * .3);
+  const m = g.m; m.g.position.set(g.x, g.y, g.z); m.g.rotation.z = g.a; if (g.siy > 0) { g.siy -= dt; for (const u of [-.8, -.3, .3, .8]) { const x = Math.cos(g.a) * g.R * u, y = Math.sin(g.a) * g.R * u; Sahne.ates.at(g.x + x, g.y + y, 0, g.vx * .1, g.vy * .1, 0, .28, 1.5, .3, .25, .6, .9, .7); } } m.ic.rotation.x = g.yat + (g.siy > 0 ? (1 - g.siy / .4) * TAU * -g.siyY : 0); m.g.scale.setScalar(Math.max(.02, g.olcek * g.boy)); if (m.alev) m.alev.material.uniforms.g.value = g.gaz * (.75 + Math.random() * .3);
   const yakin = Math.abs(g.x - ben.x) < 260 && Math.abs(g.y - ben.y) < 200; m.g.visible = Math.abs(g.x - ben.x) < 420 && Math.abs(g.y - ben.y) < 380; if (!yakin) return;
   const c = Math.cos(g.a), s = Math.sin(g.a); izle(g, c, s);
   if (g.gaz > .3 && Math.random() < dt * (g.ben ? 70 : 24)) { const q = sec(m.t.motor); if (q) Sahne.ates.at(g.x + q.x * c - q.y * s, g.y + q.x * s + q.y * c, -.5, g.vx * .25 - c * 12, g.vy * .25 - s * 12, 0, .55, q.r * 1.7, q.r * .5, q.renk.r * .8, q.renk.g * .7, q.renk.b * .8, .7); }

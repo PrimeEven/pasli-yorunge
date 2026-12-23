@@ -41,7 +41,13 @@ addEventListener('keydown', e => { if (e.repeat || durum != 'ucus') return; cons
 { let t = 0; $('dHizlan').addEventListener('pointerdown', () => t = performance.now()); $('dHizlan').addEventListener('pointerup', () => { if (performance.now() - t < 190) siyril(ben && dok.id !== null ? Math.sign(fark(ben.a, Math.atan2(-dok.dy, dok.dx))) : 0); }); }
 function vurus(h) { vurusT = sure; vurusH = { x: h.x, y: h.y, k: h.govde <= 0 }; if (h.govde <= 0) agirCekim = Math.max(agirCekim, h.patron !== undefined ? .7 : h.R > 9 ? .22 : .08); }
 function seriOdul(odul) { seri = sure - seriT < 14 ? seri + 1 : 1; seriT = sure; return seri > 1 ? Math.round(odul * Math.min(.6, (seri - 1) * .15)) : 0; }
+let ucanlar = [];
+function ucan(x, y, m, renk) { // olayın olduğu yerde yükselen yazı, ekran dışındaysa false döner
+  const p = Sahne.ekrana(x, y); if (p.x < 20 || p.x > Sahne.W - 20 || p.y < 40 || p.y > Sahne.H - 20) return false; const yakin = ucanlar.filter(q => sure - q.t < .5 && Math.hypot(q.x - x, q.y - y) < 14).length; ucanlar.push({ x, y, m, renk, t: sure, k: yakin * 19 }); if (ucanlar.length > 12) ucanlar.shift(); return true;
+}
+const canIz = (o, k, dt) => o.canI = Math.max(k, (o.canI ?? k) - (sure - (o.vurT ?? -99) > .35 || o.canI - k > .22 ? dt * Math.max(.15, (o.canI - k) * 2) : 0)); // az önce giden can kısa süre görünür
 function dovusCiz(u) {
+  ucanlar = ucanlar.filter(q => sure >= q.t && sure - q.t < 1.5); u.textAlign = 'center'; u.lineJoin = 'round'; for (const q of ucanlar) { const t = sure - q.t, p = Sahne.ekrana(q.x, q.y), y = p.y - 16 - q.k - 34 * (1 - Math.pow(1 - t / 1.5, 2)); u.globalAlpha = Math.min(1, (1.5 - t) * 2.2); u.font = '700 17px "Saira Semi Condensed",sans-serif'; u.lineWidth = 4; u.strokeStyle = '#08090bd0'; u.strokeText(q.m, p.x, y); u.fillStyle = q.renk; u.fillText(q.m, p.x, y); } u.globalAlpha = 1;
   for (const g of gemiler) if (g.nisT > 0 && !g.yok && uzak(g, ben) < 260) { const a = Sahne.ekrana(g.x, g.y), b = Sahne.ekrana(g.x + Math.cos(g.nisA) * 260, g.y + Math.sin(g.nisA) * 260), s = g.nisT < .38; u.strokeStyle = s ? '#ff4b3e' : '#ff944880'; u.lineWidth = s ? 2.6 : 1.2; u.setLineDash(s ? [] : [7, 7]); u.beginPath(); u.moveTo(a.x, a.y); u.lineTo(b.x, b.y); u.stroke(); } u.setLineDash([]);
   const t = sure - vurusT; if (t >= 0 && t < .16 && vurusH) { const p = Sahne.ekrana(vurusH.x, vurusH.y), r = vurusH.k ? 15 : 8; u.strokeStyle = vurusH.k ? '#ffd75e' : '#fff'; u.lineWidth = vurusH.k ? 3 : 2; for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { u.beginPath(); u.moveTo(p.x + x * r * .5, p.y + y * r * .5); u.lineTo(p.x + x * r, p.y + y * r); u.stroke(); } }
 }

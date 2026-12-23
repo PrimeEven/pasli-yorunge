@@ -50,7 +50,7 @@ function izle(g, c, s) {
   if (sure - (g.izT || 0) < .028) return; g.izT = sure; const q = g.m.t.motor[0]; if (!q) return; g.iz ||= [];
   const L = [g.m.t.motor[0], g.m.t.motor[1]].filter(Boolean); L.forEach((q, i) => { const z = g.iz[i] ||= []; if (g.gaz > .2) z.unshift(g.x + (q.x * c - q.y * s) * g.boy, g.y + (q.x * s + q.y * c) * g.boy); else z.length = Math.max(0, z.length - 4); if (z.length > 32) z.length = 32; });
 }
-function izListe() { const L = []; for (const g of [ben, ...gemiler]) if (g && !g.yok && g.iz && g.m.g.visible) g.iz.forEach((iz, i) => { const q = g.m.t.motor[i]; if (iz.length > 3) L.push({ iz, w: q.r * .8 * g.boy, r: q.renk.r * 1.2, g: q.renk.g * 1.2, b: q.renk.b * 1.2 }); }); return L; }
+function izListe() { const L = []; for (const g of [ben, ...gemiler]) if (g && !g.yok && g.iz && g.m.g.visible) g.iz.forEach((iz, i) => { const q = g.m.t.motor[i]; if (iz.length > 3) { const k = g.siy > 0 ? 1 + g.siy * 3 : 1; L.push({ iz, w: q.r * .8 * g.boy * k, r: q.renk.r * 1.2 * k, g: q.renk.g * 1.2 * k, b: q.renk.b * 1.2 * k }); } }); return L; }
 
 // ---- Kilitlenme ----
 function ekranGemi(x, y, m) { let e = m, h = null; for (const g of gemiler) { if (g.dost || g.yok || g.olcek < .5) continue; const p = Sahne.ekrana(g.x, g.y, g.z), k = Math.abs(Sahne.ekrana(g.x + g.R, g.y).x - p.x), d = Math.max(0, Math.hypot(p.x - x, p.y - y) - k); if (d < e) { e = d; h = g; } } return h; }
