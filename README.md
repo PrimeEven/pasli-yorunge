@@ -22,13 +22,14 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | F | Gemi yeteneği |
 | G | İstasyonu kuşat |
 | Shift | Hızlan, kilitliyken hedefe git |
+| V, iki kez A ya da D | Yana sıyrıl |
 | Q | Hızlı yol |
 | E | Yanaş |
 | M | Harita |
 | C | Cezayı öde |
 | T | Teslim ol |
 
-Telefonda ekrandaki düğmelerle oynanır.
+Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana sıyrılır.
 
 ## Kodu değiştirmek
 

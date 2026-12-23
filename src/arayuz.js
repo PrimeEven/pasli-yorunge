@@ -4,7 +4,7 @@ function bildir(m, tur = '') { const k = $('bildir'), p = document.createElement
 
 const Arayuz = (() => {
   let liman = null, sekme = 'pazar', adet = 1, resim = null, onayT = 0;
-  const ekranlar = ['menu', 'duraklat', 'harita', 'liman', 'teslim', 'olumE', 'soru', 'son'];
+  const ekranlar = ['menu', 'duraklat', 'harita', 'liman', 'teslim', 'olumE', 'soru', 'son', 'konusma'];
   function goster(d) { for (const e of ekranlar) $(e).hidden = e != (d == 'olum' ? 'olumE' : d); $('gosterge').hidden = d == 'menu' || d == 'liman' || d == 'harita'; document.body.dataset.durum = d; if (d == 'harita') { tabK = ''; haritaAc(); } if (d == 'teslim') $('teslimMetin').textContent = `${gemim().ad}, ambarındaki yük ve üzerindeki ${para(D.kredi)} kredi gider. Paslı Teneke ile Dünya'dan yeniden başlarsın. Sığınaktakiler sende kalır.${D.filo.some(f => f.is == 'koruma') ? ' Yanında uçan gemileri de kaybedersin.' : ''}`; const o = $(d == 'olum' ? 'olumE' : d); o?.querySelector?.('.odak')?.focus({ preventScroll: true }); }
 
   // --- İstasyon ---
@@ -197,6 +197,7 @@ const Arayuz = (() => {
     // yön okları
     const ok = (h, c, ad) => { const p = Sahne.ekrana(h.x, h.y), d = uzak(h, ben), mx = W / 2, my = H / 2, ic = p.x > 50 && p.x < W - 50 && p.y > 90 && p.y < H - 90; u.fillStyle = u.strokeStyle = c; F(14); if (ic && d < 500) { u.lineWidth = 2; u.save(); u.translate(p.x, p.y); u.rotate(.785); u.strokeRect(-7, -7, 14, 14); u.restore(); const t = `${ad}, ${para(d)} km`; u.lineWidth = 3; u.strokeStyle = '#08090bb0'; u.strokeText(t, p.x, p.y - 18); u.fillText(t, p.x, p.y - 18); } else { const a = Math.atan2(ben.y - h.y, h.x - ben.x), rr = Math.min(W, H) * .5 - (W < 600 ? 62 : 84), x = mx + Math.cos(a) * rr, y = my + Math.sin(a) * rr; u.save(); u.translate(x, y); u.rotate(a); u.beginPath(); u.moveTo(13, 0); u.lineTo(-6, 8); u.lineTo(-2, 0); u.lineTo(-6, -8); u.closePath(); u.fill(); u.restore(); const t = `${ad}, ${para(d)} km`, ty = y + (Math.sin(a) > .4 ? -18 : 26); u.lineWidth = 3; u.strokeStyle = '#08090bb0'; u.strokeText(t, x, ty); u.fillText(t, x, ty); } };
     if (hedefYol && durum != 'olum') { ok(hedefYol, '#ffd75e', hedefYol.ad); } for (const i of noktalar()) if (i !== hedefYol && uzak(i, ben) < 330) ok(i, i === SIGINAK ? '#8affc8' : '#e9e4d6', i.ad);
+    dovusCiz(u);
     // nişangâh
     if (durum == 'ucus' && !document.body.classList.contains('dokun')) { const { x, y } = fare; u.strokeStyle = kilitli ? '#ff4b3e' : '#e9e4d6'; u.lineWidth = 1.6; for (let i = 0; i < 4; i++) { const a = i * TAU / 4, c = Math.cos(a), s = Math.sin(a); u.beginPath(); u.moveTo(x + c * 6, y + s * 6); u.lineTo(x + c * 13, y + s * 13); u.stroke(); } u.beginPath(); u.arc(x, y, 17, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, isi)); u.strokeStyle = kilitli ? '#ff4b3e' : '#ff9448'; u.stroke(); }
     // radar
@@ -234,7 +235,7 @@ const Arayuz = (() => {
     if (parlama > 0) { u.fillStyle = `rgba(255,240,205,${Math.min(1, parlama) * .85})`; u.fillRect(0, 0, W, H); }
     if (!D.kilitBilgi && durum == 'ucus' && gemiler.some(q => dusman(q, ben) && uzak(q, ben) < 220)) { D.kilitBilgi = 1; bildir(document.body.classList.contains('dokun') ? 'Düşmana dokun, silahın ona kilitlensin.' : 'X tuşuyla kilitlen. Ateş edince silahın onu vurur, Shift seni yanına götürür.', 'iyi'); }
   }
-  return { goster, limanAc, gostergeCiz, haritaCiz };
+  return { goster, limanAc, limanDon() { durum = 'liman'; goster('liman'); ciz(); }, gostergeCiz, haritaCiz };
 })();
 
 // ---- Düğmeler ----
@@ -251,7 +252,7 @@ let sonT = 0, kamK = 0, kamX = 0, kamY = 0; const istGrup = [];
 function kare(t) {
   requestAnimationFrame(kare); const gercek = Math.min(.25, (t - sonT) / 1000), dt = Math.min(.034, gercek); sonT = t; if (gercek <= 0) return;
   if (durum == 'liman') return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek);
-  const akar = durum == 'ucus' || durum == 'olum', b = ben && bolge(); if (akar) ucusKare(dt); if (durum == 'ucus') hedefGun(dt); Ses.muzik(durum == 'ucus' && gemiler.some(g => g.hedef === ben && !g.yok && dusman(g, ben) && uzak(g, ben) < 260), dt);
+  const akar = durum == 'ucus' || durum == 'olum', b = ben && bolge(); if (akar) { agirCekim = Math.max(0, agirCekim - gercek); ucusKare(agirCekim > 0 ? dt * .28 : dt); } if (durum == 'ucus') { hedefGun(dt); oykuGun(dt); } Ses.muzik(durum == 'ucus' && gemiler.some(g => g.hedef === ben && !g.yok && dusman(g, ben) && uzak(g, ben) < 260), dt);
   if (durum == 'olum' && olumT > 0) { olumT -= dt; if (olumT <= 0) { $('olumMetin').textContent = D.kayip ? `Yükün ve ${para(D.kayip)} kredin gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.` : `Yükün gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.`; if (D.arandi) $('olumMetin').textContent += ' Artık peşinde kimse yok.'; Arayuz.goster('olum'); } }
   let od, yuk; if (durum == 'menu') { od = { x: innerWidth > 800 ? -42 : 0, y: innerWidth > 800 ? 0 : -34 }; yuk = innerWidth > 800 ? 95 : 190; }
   else { const n = Math.min(1, dt * 4), v = hizliYol ? .12 : .22; tasit.x += (ben.x + ben.vx * v - tasit.x) * n * 2; tasit.y += (ben.y + ben.vy * v - tasit.y) * n * 2; od = tasit; yuk = (88 + ben.R * 4.6 + hizliYol * 55) * ayar.kamera * tekerlek * (innerWidth < innerHeight ? 1.25 : 1); const kd = hedefG && !hedefG.yok && !hizliYol ? Math.min(190, uzak(hedefG, ben)) : 0, kq = Math.min(1, dt * 2.5); kamK += (kd - kamK) * kq; if (hedefG) { kamX += ((hedefG.x - ben.x) * kamK / Math.max(1, uzak(hedefG, ben)) * .34 - kamX) * kq; kamY += ((hedefG.y - ben.y) * kamK / Math.max(1, uzak(hedefG, ben)) * .34 - kamY) * kq; } else { kamX -= kamX * kq; kamY -= kamY * kq; } od = { x: tasit.x + kamX, y: tasit.y + kamY }; yuk += kamK * .42; }

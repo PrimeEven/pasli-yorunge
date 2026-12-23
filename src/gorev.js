@@ -14,7 +14,7 @@ const HEDEF = [
   ['Ekibine birini al', 'İstasyondaki Ekip sekmesinde iş arayanlar var.', '', 800, () => [D.ekip.length, 1]],
   ['On düşman düşür', 'Korsan bölgelerinde çok, Dünya çevresinde az.', '', 1500, () => [D.avlanan, 10]],
   ['Bir dükkân satın al', 'İstasyondaki Mülk sekmesinde. Sen uçarken para kazandırır.', '', 2000, () => [Object.keys(D.dukkan).length, 1]],
-  ['Bir fraksiyona katıl', 'Mars Birliği ya da Dış Konsorsiyum istasyonlarında.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
+  ['Bir fraksiyona katıl', 'Mars Birliği ya da Halka Konsorsiyumu istasyonlarında.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
   ['Bir korsan patronunu düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
   ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, İstasyonu kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
   ['Aurea\'ya gir', 'VIP izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],
@@ -32,9 +32,9 @@ function hedefGun(dt) {
   D.hedef++; D.kredi += h[3]; Ses.cal('al'); Ses.cal('kilit'); if (D.hedef == HEDEF.length) return sonAc();
   bildir(`${h[0]}, tamam. ${para(h[3])} kredi kazandın.`, 'iyi'); kaydet();
 }
-function hedefYaz() { const h = HEDEF[D.hedef], e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
+function hedefYaz() { const o = oykuAdim(); if (o?.h) { $('hedef').hidden = false; yazi('hedefA', o.h); yazi('hedefI', typeof o.i == 'function' ? o.i() : o.i); return; } const h = HEDEF[D.hedef], e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
 const yazi = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
-function sonAc() { D.temiz = 1; dunyaTemizle(); const s = D.zaman / 60 | 0; $('sonM').textContent = `Hurdadan bir gemiyle başladın, şimdi yörünge senin. İlk iş havayı temizlemek oldu. ${s > 59 ? `${s / 60 | 0} saat ${s % 60}` : s} dakika uçtun, ${para(D.avlanan)} düşman düşürdün, ${D.filo.length} gemin var.`; ac('son'); kaydet(); }
+function sonAc() { D.temiz = 1; dunyaTemizle(); const s = D.zaman / 60 | 0; $('sonM').textContent = `Hurdadan bir gemiyle başladın, şimdi yörünge senin. ${sonYazi() || 'İlk iş havayı temizlemek oldu.'} ${s > 59 ? `${s / 60 | 0} saat ${s % 60}` : s} dakika uçtun, ${para(D.avlanan)} düşman düşürdün, ${D.filo.length} gemin var.`; ac('son'); kaydet(); }
 function dunyaTemizle() { Sahne.dunyaRengi(!!D.temiz); }
 
 // ---- Ayarlar ----
