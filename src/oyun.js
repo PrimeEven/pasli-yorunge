@@ -176,7 +176,7 @@ addEventListener('keydown', e => {
   if (e.code == 'KeyM') { if (durum == 'ucus') ac('harita'); else if (durum == 'harita') ucusaDon(); }
   if (durum != 'ucus') return; ({ KeyF: perkAc, KeyX: kilitle, Tab: kilitle, KeyG: kusatSor, KeyE: yanas, KeyQ: hizliDegis, KeyC: cezaOde, KeyT: () => borc() > 0 && ac('teslim') })[e.code]?.();
 });
-addEventListener('keyup', e => tus[e.code] = 0); addEventListener('blur', () => { for (const k in tus) tus[k] = 0; fare.sol = fare.sag = 0; if (durum == 'ucus' && !dok.var && location.hash != '#test') ac('duraklat'); });
+addEventListener('keyup', e => tus[e.code] = 0); addEventListener('blur', () => { for (const k in tus) tus[k] = 0; fare.sol = fare.sag = 0; dokSifirla(); if (durum == 'ucus' && !dok.var && location.hash != '#test') ac('duraklat'); });
 const tuval = $('sahne');
 addEventListener('pointermove', e => { if (e.pointerType == 'mouse') { fare.x = e.clientX; fare.y = e.clientY; } });
 tuval.addEventListener('pointerdown', e => { Ses.basla(); if (e.pointerType == 'mouse') {} else { document.body.classList.add('dokun'); dok.var = true; dok.t = { id: e.pointerId, x: e.clientX, y: e.clientY, z: performance.now() }; if (dok.id === null && e.clientX < innerWidth * .6) { dok.id = e.pointerId; dok.bx = e.clientX; dok.by = e.clientY; tuval.setPointerCapture(e.pointerId); cubuk(); } } });
@@ -185,6 +185,7 @@ tuval.addEventListener('mousedown', e => { if (e.button == 0) fare.sol = 1; if (
 const birak = e => { const t = dok.t; if (t && t.id === e.pointerId) { dok.t = null; if (e.type == 'pointerup' && durum == 'ucus' && performance.now() - t.z < 260 && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 14) { const g = ekranGemi(t.x, t.y, 42); if (g) kilitAyar(hedefG === g ? null : g); } } if (e.pointerId === dok.id) { dok.id = null; dok.dx = dok.dy = 0; cubuk(); } }; addEventListener('pointerup', birak); addEventListener('pointercancel', birak); addEventListener('contextmenu', e => e.preventDefault());
 let tekerlek = 1; addEventListener('wheel', e => { if (durum == 'ucus') tekerlek = sinirla(tekerlek * (e.deltaY > 0 ? 1.1 : .9), .65, 1.9); }, { passive: true });
 function cubuk() { const c = $('cubuk'); c.hidden = dok.id === null; $('cubukY').hidden = !c.hidden; c.style.left = dok.bx + 'px'; c.style.top = dok.by + 'px'; c.firstElementChild.style.transform = `translate(${dok.dx * 46}px,${dok.dy * 46}px)`; }
+function dokSifirla() { dok.id = null; dok.t = null; dok.dx = dok.dy = dok.ates = dok.hizlan = dok.ozel = 0; cubuk(); }
 for (const [id, k] of [['dAtes', 'ates'], ['dHizlan', 'hizlan'], ['dOzel', 'ozel']]) { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); dok[k] = 1; Ses.basla(); }); for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, () => dok[k] = 0); }
 
 function hizliDegis() {
@@ -259,7 +260,7 @@ function cezaBitti() { D.ceza = 0; D.sabika = {}; kusatma = null; aureaDusman = 
 function cezaOde() { const b = borc(); if (!b) return; if (D.kredi < b) { bildir(`Cezayı ödemek için ${para(b - D.kredi)} kredi daha lazım.`, 'kotu'); Ses.cal('olmaz'); return; } D.kredi -= b; bildir(`${para(b)} kredi ceza ödedin. Kimse seni aramıyor.`, 'iyi'); cezaBitti(); Ses.cal('al'); kaydet(); }
 function sahneyiBosalt() { gemiler.forEach(gemiSil); gemiler = []; mermiler = []; sandiklar.forEach(s => Sahne.sc.remove(s.m)); sandiklar = []; kayalar.forEach(k => Sahne.sc.remove(k.m)); kayalar = []; dalga = null; kusatma = null; hedefG = null; hizliH = null; tara = 0; kuyuSil(); Sahne.isinCiz(0, 0, 0, 0); haydutT = 30; izinsiz = 0; dogurT = 0; }
 function teslimOl() { D.filo = D.filo.filter(f => f.is == 'hangar' || f.is == 'yagma'); for (const e of D.ekip) if (e.g && !D.filo.some(f => f.id == e.g)) e.g = null; const yeni = yeniGemi(0); yeni.is = 'aktif'; D.filo.push(yeni); D.aktif = yeni.id; D.gemi = 0; D.isler = []; D.muhimmat = bosMuhimmat(); D.govde = GEMILER[0].govde; D.yuk = {}; D.kredi = 0; cezaBitti(); sahneyiBosalt(); D.son = 'dunya'; hedefYol = null; benKur(60, -28); isinla(); ucusaDon(); bildir('Seni Dünya yörüngesine, eski gemine bıraktılar.'); kaydet(); }
-function ol() { durum = 'olum'; olumT = 1.7; ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
+function ol() { durum = 'olum'; olumT = 1.7; dokSifirla(); ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
 function yenidenBasla() { sahneyiBosalt(); aureaDusman = false; ben = null; benKur(D.x, D.y, -Math.PI / 2); isinla(); askerT = 14; ucusaDon(); }
 function isinla() { tasit.x = ben.x; tasit.y = ben.y; for (let i = 0; i < 9; i++) dogur(); }
 
@@ -270,7 +271,7 @@ function yanas() {
   if (kusatma === i || (D.frak && D.sahip[i.id] == RAKIP[D.frak])) { bildir('Düşman istasyonu seni içeri almıyor.', 'kotu'); Ses.cal('olmaz'); return; }
   if (i !== SIGINAK && yasakli(i)) { bildir(`${sahipAd(i.id)} seni unutmadı. Cezanı ödemeden içeri almazlar.`, 'kotu'); Ses.cal('olmaz'); return; }
   if (i.vip && !D.vip && D.sahip.aurea != 'ben') { bildir('Altın Rıhtım yalnızca VIP kişileri alıyor.', 'kotu'); Ses.cal('olmaz'); return; }
-  hizliDur(); hedefG = null; Ses.cal('yanas'); Ses.motor(0); if (i !== SIGINAK && !i.kara) D.son = i.id; D.say.yanas = (D.say.yanas || 0) + 1; if (i !== SIGINAK) D.ugra[i.id] = 1; isTeslim(i); Arayuz.limanAc(i); D.sonYan = i.id; OY.liman = 1; oykuGun(0); setTimeout(() => { if (durum == 'liman') oykuGun(0); }, 450); kaydet();
+  dokSifirla(); hizliDur(); hedefG = null; Ses.cal('yanas'); Ses.motor(0); if (i !== SIGINAK && !i.kara) D.son = i.id; D.say.yanas = (D.say.yanas || 0) + 1; if (i !== SIGINAK) D.ugra[i.id] = 1; isTeslim(i); Arayuz.limanAc(i); D.sonYan = i.id; OY.liman = 1; oykuGun(0); setTimeout(() => { if (durum == 'liman') oykuGun(0); }, 450); kaydet();
 }
 function ayril() { kaydet(); { const { x, y, a } = ben; benKur(x, y, a); } ben.vx = ben.vy = 0; ben.kalkan = ben.kalkanM; ucusaDon(); Ses.cal('kalkis'); }
 
@@ -281,6 +282,6 @@ function oynat(i, mal, n) { const k = i.id + mal, o = D.oynat[k], e = o ? o.k * 
 const satis = (i, mal) => Math.max(1, Math.floor(fiyat(i, mal, -1) * .94));
 
 // ---- Durum geçişleri ----
-function ac(d) { durum = d; fare.sol = fare.sag = 0; dok.ates = dok.hizlan = dok.ozel = 0; Ses.motor(0); Arayuz.goster(d); if (d == 'duraklat') kaydet(); }
+function ac(d) { durum = d; fare.sol = fare.sag = 0; dokSifirla(); Ses.motor(0); Arayuz.goster(d); if (d == 'duraklat') kaydet(); }
 function ucusaDon() { durum = 'ucus'; document.activeElement?.blur?.(); Arayuz.goster('ucus'); }
 function oyunaBasla(d) { Ses.basla(); D = gocet(d); hedefKur(D); dunyaTemizle(); sonKonum = null; sahneyiBosalt(); benKur(D.x, D.y, D.zaman ? 0 : .5); haydutT = D.zaman ? 25 : 45; sure = 0; OY = {}; vurusT = seriT = siyrilT = -99; suBolge = ''; hedefYol = D.zaman ? null : ISTASYONLAR[0]; isinla(); ucusaDon(); kaydet(); }
