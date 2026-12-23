@@ -141,8 +141,11 @@ const AUREA_R = 900, VIP_FIYAT = 75000, DUNYA_SINIR = 9800;
 const ANA = {
   barut:  { ad: 'Makineli top',     fiyat: 800,   not: 'Ucuz ve güvenilir.', hasar: 5,   hiz: 9,  mermi: 190, sac: .05,  isi: .042, renk: [3.2, 1.7, .5], boy: 3.2, en: .32, ses: 'barut', duman: 1 },
   top:    { ad: 'Otomatik top',     fiyat: 6000,  not: 'Ağır mermi, sert tepme.', hasar: 7.8, hiz: 8,  mermi: 220, sac: .025, isi: .045, renk: [3.4, 1.1, .3], boy: 4, en: .5, ses: 'top', duman: 1 },
-  lazer:  { ad: 'Atımlı lazer',     fiyat: 18000, not: 'Hızlı ve isabetli.', hasar: 6.3, hiz: 12, mermi: 330, sac: .012, isi: .035, renk: [.5, 3, 2.2], boy: 7, en: .3, ses: 'lazer' },
-  isin:   { ad: 'Kesintisiz lazer', fiyat: 34000, not: 'Kayaları üç kat hızlı kırar.', hasar: 8.5, hiz: 10, mermi: 330, sac: 0, isi: .04, renk: [3.4, .5, .9], boy: 7, en: .4, ses: 'lazer', isin: 1 },
+  kizil:  { ad: 'Kızıl lazer',      fiyat: 3000,  not: 'En ucuz lazer. Isınır ama mermi istemez.', hasar: 4.4, hiz: 11, mermi: 300, sac: .02, isi: .04, renk: [4.2, .12, .1], boy: 6, en: .27, ses: 'lazer', lz: 1 },
+  lazer:  { ad: 'Atımlı lazer',     fiyat: 18000, not: 'Hızlı ve isabetli.', hasar: 6.3, hiz: 12, mermi: 330, sac: .012, isi: .035, renk: [.2, 1.5, 3.9], boy: 7, en: .3, ses: 'lazer', lz: 1 },
+  isin:   { ad: 'Kesintisiz lazer', fiyat: 34000, not: 'Kayaları üç kat hızlı kırar.', hasar: 8.5, hiz: 10, mermi: 330, sac: 0, isi: .04, renk: [1.7, 3.2, .4], boy: 7, en: .4, ses: 'lazer', isin: 1, lz: 1 },
+  yesil:  { ad: 'Yeşil lazer',      fiyat: 52000, not: 'Daha kalın, daha sert vurur.', hasar: 12, hiz: 8, mermi: 350, sac: .01, isi: .046, renk: [.35, 3.5, .7], boy: 9, en: .38, ses: 'lazer', lz: 1 },
+  mor:    { ad: 'Mor lazer',        fiyat: 140000, not: 'Lazerlerin en güçlüsü.', hasar: 21, hiz: 6.5, mermi: 390, sac: .006, isi: .06, renk: [2.5, .55, 4], boy: 12, en: .5, ses: 'lazer', lz: 1 },
   plazma: { ad: 'Plazma topu',      fiyat: 60000, not: 'Yavaş ama yüksek hasarlı.', hasar: 17, hiz: 6, mermi: 240, sac: .015, isi: .06, renk: [1.2, 1.4, 4], boy: 4.5, en: 1.1, ses: 'plazma' },
 };
 const OZEL = {
@@ -245,8 +248,26 @@ MADENLER.push({ ad: 'Filo Mezarlığı', x: -900, y: -2900, r: 520, zengin: 0, e
 const GUNES_YER = { id: 'gunes', ad: 'Güneş', x: -4300, y: 2700, r: 300 }, KARADELIK = { ad: 'Kara delik', x: -3100, y: -3900, r: 130 };
 const kuyruklu = { ad: 'Kuyruklu yıldız', x: 0, y: 0, r: 260, a: 0 };
 
+// Kaçakçıların, korsanların ve Vael'in gezegenleri. Çevrelerindeki kurallar sektor.js içinde
+TARAF.mafya = { ad: 'Mafya', renk: '#e0a83c' }; TARAF.uzayli = { ad: 'Vael', renk: '#e48bff' };
+TIPLER.mafya = [
+  { ad: 'Kollayıcı', m: 'mafya', govde: 260, kalkan: 160, hiz: 84, donus: 2.6, silah: 'top', odul: 1500, sv: 0 }, { ad: 'Tahsilatçı', m: 'mafya', govde: 640, kalkan: 420, hiz: 86, donus: 2.5, silah: 'plazma', odul: 4800, sv: 0 },
+  { ad: 'Babanın gemisi', m: 'muhafiz', boya: '#26282c', govde: 2400, kalkan: 1400, hiz: 60, donus: 1.5, silah: 'agir', taret: 2, odul: 16000, sv: 0 } ];
+TIPLER.uzayli = [ { ad: 'Süzülen', m: 'uzayli', govde: 400, kalkan: 700, hiz: 58, donus: 1.8, odul: 0, sv: 0 }, { ad: 'Yuva gemisi', m: 'uzayli_ana', govde: 5000, kalkan: 8000, hiz: 18, donus: .35, odul: 0, sv: 0 } ];
+GEZEGENLER.push(
+  { id: 'kacak', ad: 'Zifir', x: 500, y: -4350, r: 84, tur: 12, hava: [.8, .35, .6], donus: .008, bas: 0 },
+  { id: 'korsan', ad: 'Skarn', x: 4700, y: 3050, r: 90, tur: 13, hava: [1.2, .3, .12], donus: .007, bas: 0 },
+  { id: 'uzayli', ad: 'Vaelis', x: -4150, y: -1650, r: 112, tur: 14, bulut: 8, hava: [.5, .75, 1.5], donus: .009, bas: 0 });
+ISTASYONLAR.push(
+  { id: 'kacak', ad: 'Konteyner Limanı', yer: 'Zifir', x: 615, y: -4300, m: 'ist_kacak', gemi: 6, kara: 1, not: 'Yasak olan her şey burada açıkta satılır.', k: { su: 1.3, gida: 1.25, hurda: 1.2, cevher: 1.05, yakit: 1.05, ilac: 1.7, elek: .8, silah: .6, luks: .55, eser: .7, altin: .8, kristal: .85 } },
+  { id: 'korsan', ad: 'Kancalı Kale', yer: 'Skarn', x: 4820, y: 3110, m: 'ist_korsan', gemi: 7, kara: 1, not: 'Kapı herkese açık. Çıkarken arkanı kolla.', k: { su: 1.5, gida: 1.6, hurda: .7, cevher: 1.1, yakit: 1.25, ilac: 1.6, elek: 1, silah: .75, luks: .65, eser: .85, altin: .95, kristal: .95 } },
+  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.9, altin: 1.6, kristal: .55 } });
+Object.assign(SAHIP0, { kacak: 'mafya', korsan: 'korsan', uzayli: 'uzayli' }); Object.assign(IST_CAN, { kacak: 40000, korsan: 38000, uzayli: 90000 });
+Object.assign(DUKKAN, { kacak: ['Kumarhane', 65000], korsan: ['Meyhane', 50000], uzayli: ['Kristal bahçesi', 110000] });
+const PERK_FIYAT = { gaz: 5000, hayalet: 12000, zirh: 14000, tamir: 16000, namlu: 20000, zaman: 24000, oc: 32000, emp: 38000, duvar: 45000, yaylim: 60000 };
+
 // Boşluğun rengi bulunduğun yere göre değişir
-const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]] ];
+const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]], [500, -4350, 1300, [.26, .06, .2]], [4700, 3050, 1400, [.36, .04, .02]], [-4150, -1650, 1600, [.1, .1, .4]] ];
 
 // Korsan bölgelerinin elebaşıları
 const PATRON = [

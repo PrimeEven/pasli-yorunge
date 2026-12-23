@@ -23,6 +23,11 @@ const Modeller = (() => {
     }
   }
   const cam = (x, y, z, a, b, c, r = '#7fd8ff') => { const g = new T.SphereGeometry(1, 10, 7); g.scale(a, b, c); ekle(P, g, '#101820', x, y, z); const h = new T.SphereGeometry(1, 8, 5); h.scale(a * .7, b * .45, c * .5); ekle(L, h, new T.Color(r).multiplyScalar(camK), x + a * .15, y, z + c * .6); };
+  function kol(f, t0, t1, n, r, dil = 10) { // ucuna doğru incelen kıvrık kol. f(t) = [x, y, z, yarıçap]
+    const p = [], h = i => { const t = t0 + (t1 - t0) * i / n, a = f(t), b = f(t + .01), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l; return Array.from({ length: dil }, (_, k) => { const u = k / dil * Math.PI * 2, c = Math.cos(u) * a[3], s = Math.sin(u) * a[3] * .72; return [a[0] + nx * c, a[1] + ny * c, a[2] + s]; }); };
+    let e = h(0); for (let i = 1; i <= n; i++) { const y = h(i); for (let k = 0; k < dil; k++) { const m = (k + 1) % dil; p.push(...e[k], ...y[k], ...y[m], ...e[k], ...y[m], ...e[m]); } e = y; }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(p.length / 3 * 2), 2)); ekle(P, g, r, 0, 0, 0);
+  }
   const isik = (x, y, z, a, b, c, r) => ekle(L, new T.BoxGeometry(a, b, c), r, x, y, z);
   const motor = (x, y, z, r, renk = '#ff9a4a', boy = 1) => {
     tup(x + r * .5, y, z, r * .8, r * 1.12, r * 1.6, '#2b2a2a');
@@ -177,6 +182,49 @@ const Modeller = (() => {
       for (let i = 0; i < 6; i++) { const a = i * TAU / 6; kutu(Math.cos(a) * 11, Math.sin(a) * 11, 0, 18, 1.2, 1.2, '#8a867c', 0, 0, a); kutu(Math.cos(a) * 20, Math.sin(a) * 20, 0, 5.4, 4.4, 5, i % 2 ? '#b8502e' : '#5b7480', 0, 0, a); }
       ekle(P, new T.CylinderGeometry(4, 6, 9, 12), '#d8d3c6', 0, 0, 1, Math.PI / 2); kure(0, 0, 6, 3.6, 3.6, 3, '#7e96a0');
       for (let i = 0; i < 60; i++) { const a = i / 60 * TAU; isik(Math.cos(a) * 20, Math.sin(a) * 20, 2.2, .7, .7, .15, '#ffe2a8'); } isik(0, 0, 9.1, 1, 1, .3, '#ff5a3a');
+    },
+    // Vael gemileri: kemik gibi kıvrık gövde, ortada parlayan çekirdek
+    uzayli() {
+      kure(0, 0, .1, 3.4, 1.25, .8, '#3d3a5c', 20); kure(1.1, 0, .55, 1.5, .7, .5, '#6f6aa0', 16);
+      const yay = (s, r0, a0, a1, kal, y) => { const f = t => { const a = a0 + (a1 - a0) * t; return [-1.6 + Math.cos(a) * r0 * 1.12, s * Math.sin(a) * r0, .05 + t * .3 - y, kal * (1 - t * .95) + .02]; }; kol(f, 0, .55, 9, '#4a4672'); kol(f, .55, 1, 8, '#8f88c4'); };
+      for (const s of [1, -1]) { yay(s, 3.3, 1.95, -.05, .95, 0); yay(s, 2.3, 2.2, .75, .55, .15); yay(s, 4.1, 2.3, 1.25, .55, .1); levha([[.2, .9], [-1.4, 2.7], [-2.6, 2.6], [-1.8, .8]], .16, 0, '#2c2a48', 0); }
+      { const g = new T.SphereGeometry(1, 14, 9); g.scale(.75, .55, .4); ekle(L, g, '#7dffe0', -.7, 0, .72); } for (const s of [1, -1]) for (let i = 0; i < 4; i++) isik(.4 + i * .55, s * (.72 - i * .1), .62 - i * .03, .3, .12, .1, '#7dffe0');
+      cmotor(-3.1, .8, 0, .45, '#7dffe0', 1.4); G.push([3.2, 0]);
+    },
+    uzayli_ana() {
+      kure(0, 0, 0, 9, 4.2, 2.4, '#3d3a5c', 24); kure(4.2, 0, 1.3, 4.2, 2.4, 1.3, '#6f6aa0', 20);
+      for (const s of [1, -1]) for (let k = 0; k < 3; k++) { const f = t => { const a = 1.5 + k * .42 - t * 1.75, r = 6.4 + k * 1.5; return [-3 - k * 1.6 + Math.cos(a) * r, s * Math.sin(a) * r, .2 + t * .8, 1.75 * (1 - t * .96) + .03]; }; kol(f, 0, .58, 11, '#4a4672', 12); kol(f, .58, 1, 9, '#8f88c4', 12); }
+      { const h = new T.TorusGeometry(3.1, .22, 6, 40); ekle(L, h, '#7dffe0', -2, 0, 2.05); const g = new T.SphereGeometry(1, 16, 10); g.scale(1.9, 1.9, .9); ekle(L, g, '#b48aff', -2, 0, 1.75); }
+      for (const s of [1, -1]) for (let i = 0; i < 9; i++) isik(6.6 - i * 1.5, s * (1.1 + Math.sin(i / 8 * 3) * 2.1), 1.75 - Math.abs(i - 4) * .1, .5, .22, .16, '#7dffe0');
+      cmotor(-8.6, 2, 0, 1.1, '#7dffe0', 1.4); motor(-9.2, 0, .2, 1.3, '#b48aff', 1.4); G.push([8, 0]);
+    },
+    ist_uzayli() {
+      kure(0, 0, 1, 8, 8, 5.5, '#4a4672', 28); { const g = new T.TorusGeometry(12.5, 1.1, 10, 56); ekle(P, g, '#6f6aa0', 0, 0, 0); const h = new T.TorusGeometry(12.5, .22, 6, 56); ekle(L, h, '#7dffe0', 0, 0, 1.1); const e = new T.TorusGeometry(5.2, .2, 6, 44); ekle(L, e, '#b48aff', 0, 0, 5.3); }
+      for (let k = 0; k < 7; k++) { const b = k * TAU / 7, f = t => { const r = 6.5 + t * 16.500, a = b + t * t * .95; return [Math.cos(a) * r, Math.sin(a) * r, Math.sin(t * 3) * 1.8, 2.2 * (1 - t * .93)]; }; kol(f, 0, .6, 12, '#4a4672', 12); kol(f, .6, 1, 9, '#8f88c4', 12); for (const t of [.22, .4, .57, .73, .88]) { const q = f(t); isik(q[0], q[1], q[2] + q[3] * .7, .42, .42, .3, '#7dffe0'); } const q = f(1); isik(q[0], q[1], q[2], .7, .7, .5, '#b48aff'); }
+      { const g = new T.SphereGeometry(1, 20, 12); g.scale(2.6, 2.6, 2.2); ekle(L, g, '#9dffe8', 0, 0, 5.8); } for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; isik(Math.cos(a) * 7.1, Math.sin(a) * 7.1, 3.6, .45, .45, .3, i % 2 ? '#b48aff' : '#7dffe0'); }
+    },
+    ist_korsan() { // batık gemilerden kaynatılmış kale
+      ekle(P, new T.CylinderGeometry(6, 8.5, 5, 7), '#3a2a28', 0, 0, 0, Math.PI / 2); ekle(P, new T.CylinderGeometry(3.4, 5, 5, 7), '#5c241e', 0, 0, 4.4, Math.PI / 2); kutu(0, 0, 7.4, 3.6, 3.6, 1.4, '#2a2224');
+      for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, r = 8 + (i % 3) * 1.6; ekle(P, new T.ConeGeometry(1.1, 9 + (i % 3) * 3, 6), i % 3 ? '#b8b0a0' : '#8c1f1a', Math.cos(a) * r * 1.35, Math.sin(a) * r * 1.35, .4, 0, 0, a - Math.PI / 2); }
+      for (const [a, b, c] of [[.4, 17, '#6d5a48'], [2.3, 16, '#4a3a30'], [4.4, 18, '#5c241e']]) { const x = Math.cos(a) * b, y = Math.sin(a) * b; kutu(x, y, -.6, 15, 4.6, 3, c, .06, 0, a + 1.3); kutu(x, y, 1.6, 7, 3, 1.6, '#38383a', 0, 0, a + 1.3); kutu(Math.cos(a) * 9, Math.sin(a) * 9, 0, 9, 1.3, 1, '#55585c', 0, 0, a); for (let j = -2; j < 3; j++) isik(x + Math.cos(a + 1.3) * j * 2.7, y + Math.sin(a + 1.3) * j * 2.7, 2.5, .6, .6, .3, j % 2 ? '#ff7a30' : '#ff2a1a'); }
+      for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; isik(Math.cos(a) * 6.4, Math.sin(a) * 6.4, 2.7, .7, .7, .3, i % 2 ? '#ff2a1a' : '#ff9a3a'); } isik(0, 0, 8.3, 1.6, 1.6, .4, '#ff3a1a'); taret(5, 5, 3, 1.5); taret(-5, 5, 3, 1.5); taret(0, -7, 3, 1.5);
+    },
+    ist_kacak() { // üst üste konteynerler, neon tabelalar
+      kutu(0, 0, -2, 26, 9, 1.6, '#33343a'); kutu(0, 0, -2, 9, 26, 1.6, '#33343a'); ekle(P, new T.CylinderGeometry(5.5, 6.5, 6, 10), '#4a4d52', 0, 0, .6, Math.PI / 2);
+      const R_ = ['#a5502f', '#4f6f7f', '#8a7a3a', '#5f7358', '#6b4a6a', '#9a978c', '#7a3030']; for (let i = 0; i < 34; i++) { const u = rnd() * 4 | 0, l = 7 + rnd() * 9, w = (rnd() - .5) * 11, k = rnd() * 3 | 0, [x, y] = [[l, w], [-l, w], [w, l], [w, -l]][u]; kutu(x, y, -.2 + k * 1.75, 5.2, 2, 1.7, R_[i % 7], 0, 0, (rnd() < .5 ? 0 : Math.PI / 2) + (rnd() - .5) * .16); }
+      tup(0, 0, 0, .1, .1, .1, '#33343a', 6); for (const [x, y, a, c] of [[0, 7.4, 0, '#ff3a9a'], [0, -7.4, 0, '#3affd0'], [7.4, 0, 1.571, '#ffc23a'], [-7.4, 0, 1.571, '#b05aff']]) { kutu(x, y, 5.4, 7, .5, 2, '#1c1d20', 0, 0, a); ekle(L, new T.BoxGeometry(6.2, .3, .3), c, x, y, 6.55, 0, 0, a); ekle(L, new T.BoxGeometry(6.2, .3, .3), c, x, y * 1.05, 5.4, 0, 0, a); }
+      for (let i = 0; i < 26; i++) { const a = rnd() * TAU, r = 6 + rnd() * 10; isik(Math.cos(a) * r, Math.sin(a) * r, 4.6, .45, .45, .3, ['#ff3a9a', '#3affd0', '#ffc23a'][i % 3]); } kutu(2.4, 1.6, 6, .25, .25, 6, '#9a978c'); isik(2.4, 1.6, 9.1, .6, .6, .5, '#ff3a3a');
+    },
+    mafya() { // koyu, uzun burunlu, altın şeritli
+      tup(1.4, 0, 0, .55, 1.15, 8.4, '#4a4e5e', 12); kutu(-2.2, 0, 0, 4.2, 2.8, 1.3, '#3c4050'); kutu(-1.6, 0, .85, 3, 1.5, .7, '#565b6c'); levha([[1.6, .8], [.2, 3.5], [-2.8, 4.2], [-3.8, 3.4], [-3.2, .9]], .24, -.15, '#3c4050'); levha([[-.2, 3.35], [-2.7, 4.05], [-3, 3.8], [-.4, 3.1]], .1, .06, '#e0ab3c');
+      kutu(2.2, 0, .82, 4.4, .22, .22, '#e0ab3c'); cift(5.2, .42, 0, .9, .16, .6, '#e0ab3c'); cift(-3.2, 1.1, .9, 1.6, .16, 1.2, '#565b6c', .3); cam(.7, 0, .95, 1.3, .55, .42, '#ffcf7a'); cmotor(-4.5, .8, 0, .62, '#ffb23a', 1.3); cnamlu(1.6, 1.7, -.1, 3, .16); isik(5.7, .42, .1, .1, .3, .3, '#ffe6a0'); isik(5.7, -.42, .1, .1, .3, .3, '#ffe6a0');
+    },
+    dron_tamir() {
+      kure(0, 0, 0, 1.1, 1.1, .7, '#d9962e', 18); kutu(0, 0, .62, .9, .9, .3, '#e6e2d8'); cift(1.2, .75, 0, 1.3, .2, .2, '#8d9095', 0, 0, -.25); cift(1.95, .56, 0, .5, .34, .24, '#55585c'); cift(-.4, 1.35, 0, .9, .5, .36, '#4a4d52');
+      isik(0, 0, .82, .55, .16, .08, '#5fff9a'); isik(0, 0, .82, .16, .55, .08, '#5fff9a'); isik(1.06, 0, .15, .16, .5, .22, '#bfffd8'); cmotor(-.9, 1.35, 0, .28, '#7dffb0', 1); G.push([1.9, 0]);
+    },
+    dron_savas() {
+      tup(.3, 0, 0, .16, .62, 2.8, '#8f959c', 10); levha([[.7, .4], [-.5, 1.75], [-1.3, 1.85], [-1, .4]], .14, 0, '#a83226'); kutu(-.7, 0, .42, .9, .5, .5, '#33353a'); cam(.55, 0, .36, .42, .24, .2, '#ff6a4a'); isik(-.9, 1.6, .14, .3, .12, .1, '#ff5a3a'); isik(-.9, -1.6, .14, .3, .12, .1, '#ff5a3a'); motor(-1.25, 0, 0, .36, '#ff8a5a', 1.2); cnamlu(.5, .85, -.05, 1.3, .08);
     },
     ist_kule() {
       ekle(P, new T.CylinderGeometry(9, 12, 3, 8), '#8f8d86', 0, 0, -2, Math.PI / 2); ekle(P, new T.CylinderGeometry(6, 8, 4, 8), '#b0aca0', 0, 0, 1, Math.PI / 2); ekle(P, new T.CylinderGeometry(2.4, 4, 9, 8), '#d6d1c2', 0, 0, 6, Math.PI / 2);

@@ -42,7 +42,7 @@ function kuyuGun(dt) {
 // ---- Mermi ----
 let bosT = -99;
 const bosMuhimmat = () => Object.fromEntries(Object.keys(ANA).filter(k => ANA[k].cep).map(k => [k, k == 'barut' ? ANA[k].cep : 0]));
-function mermiTopla(oran) { const k = akt().ana, c = ANA[k].cep; if (c) D.muhimmat[k] = Math.min(c, (D.muhimmat[k] || 0) + Math.ceil(c * oran)); } // vurulan gemiden biraz mermi çıkar
+function mermiTopla(oran) { for (const k of new Set(akt().yuva)) if (ANA[k]?.cep) { const c = ANA[k].cep; D.muhimmat[k] = Math.min(c, (D.muhimmat[k] || 0) + Math.ceil(c * oran)); } } // vurulan gemiden biraz mermi çıkar
 
 // ---- Motor izi ----
 function izle(g, c, s) {
@@ -54,10 +54,11 @@ function izListe() { const L = []; for (const g of [ben, ...gemiler]) if (g && !
 // ---- Kilitlenme ----
 function ekranGemi(x, y, m) { let e = m, h = null; for (const g of gemiler) { if (g.dost || g.yok || g.olcek < .5) continue; const p = Sahne.ekrana(g.x, g.y, g.z), k = Math.abs(Sahne.ekrana(g.x + g.R, g.y).x - p.x), d = Math.max(0, Math.hypot(p.x - x, p.y - y) - k); if (d < e) { e = d; h = g; } } return h; }
 function kilitAyar(g) { hedefG = g; Ses.cal(g ? 'kilit' : 'tik'); }
+let kilitSon = [null, -99];
 function kilitle() {
   if (durum != 'ucus') return; const dk = document.body.classList.contains('dokun'), f = !dk && ekranGemi(fare.x, fare.y, 60); if (f) return kilitAyar(f === hedefG ? null : f);
-  const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben)), D_ = L.filter(g => dusman(g, ben)), S = D_.length ? D_ : L;
-  if (hedefG && (!dk || S.length < 2)) return kilitAyar(null); if (!S.length) { bildir('Yakında kilitlenecek gemi yok.', 'uyari'); return Ses.cal('olmaz'); } kilitAyar(S[(S.indexOf(hedefG) + 1) % S.length]);
+  if (hedefG) { kilitSon = [hedefG, sure]; return kilitAyar(null); } const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben));
+  if (!L.length) { bildir('Yakında kilitlenecek gemi yok.', 'uyari'); return Ses.cal('olmaz'); } const ayni = L.filter(g => dusman(g, ben) == dusman(L[0], ben)); kilitAyar(sure - kilitSon[1] < 6 && ayni.find(g => g !== kilitSon[0]) || L[0]); // az önce bıraktığın gemi yerine sıradakini seçer
 }
 
 // ---- Aranma ve sabıka ----
@@ -75,7 +76,7 @@ function izGun(dt) {
   D.ceza = 0; for (const g of gemiler) if (!KANUNSUZ[g.taraf]) { g.avci = 0; if (g.kin === ben) g.kin = null; } bildir(`İzini kaybettirdin. ${arayanAd()} seni unutmadı.`, 'iyi'); Ses.cal('al');
 }
 function sinirGun(i) { if (yasakli(i) && uzak(i, ben) < 640 && kusatma !== i && sure - sinirT > 30) { sinirT = sure; bildir(`${sahipAd(i.id)} bölgesine giremezsin. Seni görünce ateş edecekler.`, 'kotu'); Ses.cal('alarm'); } }
-function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = gemiler.find(q => FRAK[q.taraf] && q.taraf != D.frak && !banaDusman(q) && uzak(q, ben) < 230); if (!g) return; yasakT = sure; cezaEkle(1200, g.taraf); bildir('Askerler yasaklı silahını gördü.', 'kotu'); }
+function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = gemiler.find(q => FRAK[q.taraf] && q.taraf != D.frak && !banaDusman(q) && uzak(q, ben) < 230); if (!g) return; yasakT = sure; cezaEkle(1200, g.taraf); bildir(w.yuva ? 'Askerler kaçak yuvandaki silahı gördü.' : 'Askerler yasaklı silahını gördü.', 'kotu'); }
 
 // ---- Kaçakçılık ----
 function kacakGun(dt) {
