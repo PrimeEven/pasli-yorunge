@@ -205,3 +205,61 @@ for (const i of ISTASYONLAR) [i.k.altin, i.k.kristal] = EKFIYAT[i.id];
 const MADENLER = [ { ad: 'Ay Kuşağı', x: 1150, y: -420, r: 380, zengin: 0 }, { ad: 'Buz Halkası', x: 2650, y: -650, r: 420, zengin: 1 } ];
 const DUKKAN = { dunya: ['Su bayii', 9000], ay: ['Kazma dükkânı', 12000], mars: ['Sera', 20000], venus: ['Eczane', 26000], karakol: ['Kantin', 30000], jupiter: ['Yakıt istasyonu', 55000], saturn: ['Buz fabrikası', 60000], aurea: ['Mücevherci', 240000], kara: ['Gizli bar', 40000] };
 const PAKET = ['Mühürlü zarf', 'Kan örneği', 'Yedek parça', 'Aile yadigârı', 'Soğuk kutu', 'Şifreli disk', 'Doğum günü paketi', 'Tohum sandığı'];
+
+// ---------- Üçüncü sürüm: silah çeşitleri, yeni yerler, korsan patronları, kara borsa ----------
+// Çevredeki gemilerin silah kalıpları. Hasar, geminin gücüne göre atış başına dağıtılır.
+const KALIP = [
+  { ad: 'taramalı',        hiz: 9,   mermi: 190, sac: .05,  renk: [3.2, 1.7, .5],  boy: 3.2, en: .32, ses: 'barut', duman: 1 },
+  { ad: 'saçma topu',      hiz: 1.5, mermi: 175, sac: .2,   renk: [3.4, 2.3, .9],  boy: 1.8, en: .34, ses: 'top', sayi: 7, menzil: 105, duman: 1 },
+  { ad: 'güdümlü füze',    hiz: .8,  mermi: 125, sac: .25,  renk: [3, 1.5, .5],    boy: 3,   en: .7,  ses: 'top', guv: 1.5, alan: 8, omur: 2.4, menzil: 200 },
+  { ad: 'plazma küresi',   hiz: 2.6, mermi: 150, sac: .05,  renk: [1.9, .8, 3.8],  boy: 2.2, en: 1.9, ses: 'plazma' },
+  { ad: 'gatling',         hiz: 19,  mermi: 230, sac: .09,  renk: [3.4, 2.6, .8],  boy: 2.4, en: .22, ses: 'barut' },
+  { ad: 'alev makinesi',   hiz: 14,  mermi: 105, sac: .2,   renk: [3.4, 1.3, .25], boy: 2,   en: 1.6, ses: 'alev', alev: 1, omur: .75, menzil: 72 },
+  { ad: 'ağır havan',      hiz: .9,  mermi: 130, sac: .04,  renk: [3.6, .9, .25],  boy: 3.4, en: 1.5, ses: 'top', alan: 12, duman: 1 },
+  { ad: 'asit püskürtücü', hiz: 4,   mermi: 140, sac: .08,  renk: [1.1, 3.4, .35], boy: 1.9, en: 1.3, ses: 'alev' },
+  { ad: 'çivi tüfeği',     hiz: 3.2, mermi: 330, sac: .015, renk: [2.6, 2.7, 3],   boy: 6,   en: .18, ses: 'top' },
+  { ad: 'buz iğnesi',      hiz: 6,   mermi: 210, sac: .1,   renk: [1.3, 2.3, 3.6], boy: 2.6, en: .5,  ses: 'plazma', sayi: 2 },
+];
+// Bütün askerler lazer kullanır, her ordunun rengi ayrı
+const LAZER_RENK = { asker: [.45, 3.4, .7], birlik: [3.8, .35, .55], konsor: [.4, 2.7, 3.6], parali: [2.2, .6, 3.8] };
+const LAZER = [
+  { ad: 'darbeli lazer', hiz: 8,   mermi: 330, sac: .02, boy: 8,  en: .3, ses: 'lazer' },
+  { ad: 'çift lazer',    hiz: 5,   mermi: 310, sac: .03, boy: 9,  en: .3, ses: 'lazer', sayi: 2, yan: 1.6 },
+  { ad: 'mızrak lazer',  hiz: 1.7, mermi: 430, sac: .01, boy: 24, en: .55, ses: 'ray' },
+  { ad: 'seri lazer',    hiz: 14,  mermi: 350, sac: .05, boy: 5,  en: .22, ses: 'lazer' },
+];
+const LAZER_TARET = Object.fromEntries(Object.entries(LAZER_RENK).map(([k, renk]) => [k, { ad: 'Lazer taret', hasar: 16, hiz: 4, mermi: 320, sac: .03, isi: 0, renk, boy: 7, en: .28, ses: 'lazer' }]));
+
+// Yalnız kara borsada satılan silahlar
+ANA.alev = { ad: 'Alev makinesi', yasak: 1, fiyat: 48000, not: 'Yakına alev saçar, zırhı eritir.', hasar: 8.5, hiz: 16, mermi: 125, sac: .17, isi: .024, renk: [3.6, 1.5, .3], boy: 2, en: 2, ses: 'alev', alev: 1, omur: .72 };
+ANA.ark = { ad: 'Yıldırım topu', yasak: 1, fiyat: 120000, not: 'Hedeften hedefe atlar.', hasar: 24, hiz: 4.5, mermi: 900, sac: 0, isi: .055, renk: [1.6, 2.2, 4.4], boy: 1, en: .3, ses: 'ark', ark: 1 };
+OZEL.nukleer = { ad: 'Nükleer başlık', yasak: 1, fiyat: 180000, not: 'Geniş bir alanı yok eder.', hasar: 950, ara: 4, mermi: 85, omur: 3.2, sac: 0, renk: [4, 3.4, 1.4], boy: 5, en: 2, ses: 'plazma', guv: .7, alan: 78, duman: 1, cep: 5, mad: 'Atom başlığı', mf: 2600, nuk: 1 };
+OZEL.tekillik = { ad: 'Tekillik bombası', yasak: 1, fiyat: 150000, not: 'Düşmanları içine çekip ezer.', hasar: 60, ara: 5, mermi: 110, omur: 1.1, sac: 0, renk: [2.4, .6, 4], boy: 3, en: 2.2, ses: 'ray', cep: 6, mad: 'Tekillik çekirdeği', mf: 1900, tek: 1 };
+
+GEZEGENLER.push(
+  { id: 'neptun', ad: 'Neptün', x: 6100, y: 1000, r: 110, tur: 9, hava: [.25, .5, 1.3], donus: .012, bas: 0 },
+  { id: 'io', ad: 'Io', x: 3260, y: 2330, r: 34, tur: 10, hava: [1.1, .5, .15], donus: .01, bas: 0 });
+ISTASYONLAR.push({ id: 'neptun', ad: 'Derin Mavi', yer: 'Neptün', x: 6220, y: 1060, m: 'ist_kule', gemi: 9, not: 'Güneşten en uzak liman. Kapıyı çalanın hikâyesi uzun olur.',
+  k: { su: .7, gida: 1.5, hurda: 1, cevher: 1.1, yakit: .7, ilac: 1.4, elek: 1.2, silah: 1.1, luks: 1.3, eser: 1.4, altin: 1.25, kristal: .7 } });
+SAHIP0.neptun = 'konsor'; IST_CAN.neptun = 26000; DUKKAN.neptun = ['Balıkçı lokantası', 70000];
+MADENLER.push({ ad: 'Filo Mezarlığı', x: -900, y: -2900, r: 520, zengin: 0, enkaz: 1 });
+const GUNES_YER = { id: 'gunes', ad: 'Güneş', x: -4300, y: 2700, r: 300 }, KARADELIK = { ad: 'Kara delik', x: -3100, y: -3900, r: 130 };
+const kuyruklu = { ad: 'Kuyruklu yıldız', x: 0, y: 0, r: 260, a: 0 };
+
+// Boşluğun rengi bulunduğun yere göre değişir
+const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]] ];
+
+// Korsan bölgelerinin patronları
+const PATRON = [
+  { ad: 'Kızıl Kaptan', gemi: 'Kan Kalyonu', m: 'kalyon', boya: '#8a1a14', govde: 3200, kalkan: 1200, hiz: 38, donus: .8, silah: 'top', taret: 3, odul: 24000, kat: 1 },
+  { ad: 'Kemik Kral', gemi: 'Mezar Taşı', m: 'dretnot', boya: '#b8ac90', govde: 11000, kalkan: 4000, hiz: 34, donus: .7, silah: 'plazma', taret: 4, odul: 90000, kat: 2 },
+  { ad: 'Gece Ana', gemi: 'Son Fener', m: 'dretnot', boya: '#4a2466', govde: 34000, kalkan: 14000, hiz: 38, donus: .8, silah: 'agir', taret: 6, odul: 300000, kat: 3 },
+];
+const KALYON = [
+  { ad: 'Çalıntı yolcu gemisi', m: 'kalyon', govde: 1100, kalkan: 300, hiz: 32, donus: .7, silah: 'top', taret: 2, odul: 5200, sv: 0 },
+  { ad: 'Zırhlı yolcu gemisi', m: 'kalyon', govde: 2600, kalkan: 900, hiz: 34, donus: .7, silah: 'top', taret: 3, odul: 14000, sv: 0 },
+  { ad: 'Yüzen kale', m: 'kalyon', govde: 6000, kalkan: 2400, hiz: 36, donus: .7, silah: 'plazma', taret: 4, odul: 36000, sv: 0 },
+];
+// Haritada gidilebilecek diğer yerler
+const YERLER = [ ...BOLGELER.map(b => ({ ad: b.ad, x: b.x + b.r * .6, y: b.y, not: 'Korsan bölgesi', nokta: 1, renk: '#ff6a58' })), ...MADENLER.map(m => ({ ad: m.ad, x: m.x, y: m.y, not: m.enkaz ? 'Batık gemiler' : 'Maden', nokta: 1, renk: '#d8c49a' })), { ad: 'Güneş', x: GUNES_YER.x + 620, y: GUNES_YER.y - 200, not: 'Fazla yaklaşma', nokta: 1, renk: '#ffb347' }, { ad: 'Kara delik', x: KARADELIK.x + 300, y: KARADELIK.y + 60, not: 'Çevresinde değerli enkaz dönüyor', nokta: 1, renk: '#c79bff' }, Object.assign(kuyruklu, { not: 'Kuyruğundan kristal dökülür', renk: '#9fe0ff' }) ];
+const KACAK = ['Sahte pasaport', 'Mühürsüz sandık', 'Kayıt dışı silah', 'Çalıntı tablo', 'Yasak tohum', 'Sahipsiz robot', 'İsimsiz kasa'];

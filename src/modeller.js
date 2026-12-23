@@ -147,6 +147,21 @@ const Modeller = (() => {
       for (let i = 0; i < 34; i++) for (const s of [1, -1]) { isik(-17 + i, s * 3.55, 1.4, .5, .12, .45, '#ffe2a6'); isik(-17 + i, s * 3.75, -.2, .5, .12, .45, i % 4 ? '#ffd48a' : '#8fe0ff'); if (i < 24) isik(-13.4 + i, s * 2.35, 3.8, .5, .1, .5, '#ffe2a6'); if (i < 16) isik(-10.6 + i, s * 1.75, 5.2, .5, .1, .5, '#fff0c8'); }
       kutu(-4, 0, 5.9, 8, 1.8, .2, '#2f8fae'); isik(-4, 0, 6.02, 7.4, 1.3, .1, '#3ac8e8'); levha([[-8, 3], [-15, 9], [-19, 9], [-18, 3]], .8, 0, '#c8432b'); cmotor(-20, 1.8, 0, 1.6, '#9fdcff', 1.2); cmotor(-19, 7.6, 0, 1.1, '#9fdcff');
     },
+    kalyon() { // korsanların çalıp zırhladığı yolcu gemisi
+      C.kruvaziyer(); for (let i = 0; i < 6; i++) cift(-14 + i * 5.4, 4.6, .2, 4.2, 1.1, 3.4, i % 2 ? '#3a2a28' : '#5c241e', 0, 0, .05); for (let i = 0; i < 5; i++) cift(-11 + i * 5, 6.4, .6, .5, 3, .5, '#cfc6b2', .3, 0, -.5);
+      tup(26, 0, 0, .1, 2.6, 7, '#8c1f1a', 5); kure(17, 0, 3.6, 2.2, 1.9, 1.5, '#d8d0c0', 10); isik(18.2, .8, 4.7, .7, .6, .3, '#ff2a14'); isik(18.2, -.8, 4.7, .7, .6, .3, '#ff2a14'); taret(3, 0, 6.4, 1.7); taret(-9, 0, 6.8, 1.7); taret(11, 0, 5, 1.3); cnamlu(16, 4.6, .4, 7, .5);
+    },
+    dretnot() {
+      kutu(-2, 0, 0, 40, 9, 5, '#3a3536'); levha([[30, 0], [20, 5], [6, 6.5], [-6, 15], [-22, 18], [-26, 13], [-20, 0]], 3, 0, '#4a4344'); levha([[16, 2], [22, 9], [12, 8], [6, 14], [2, 8]], 1.2, .4, '#6a5f5c'); kutu(-6, 0, 4, 20, 6, 3, '#4f484a'); kutu(-10, 0, 7, 9, 9, 2.4, '#5d5557'); kutu(-11, 0, 9, 4, 4, 2.4, '#756a68');
+      kure(15, 0, 3, 5, 3.6, 2.6, '#d8d0c0', 12); isik(17.6, 1.6, 4.9, 1.6, 1.1, .4, '#ff3018'); isik(17.6, -1.6, 4.9, 1.6, 1.1, .4, '#ff3018'); for (let i = 0; i < 7; i++) cift(-18 + i * 4.4, 5, 3, .7, .7, 5, '#cfc6b2', .6);
+      for (const [x, y] of [[6, 5], [-6, 10], [-17, 13]]) for (const s of [1, -1]) taret(x, y * s, 2.6, 2.4); for (let i = 0; i < 16; i++) for (const s of [1, -1]) isik(-15 + i * 1.1, s * 3.06, 4.4, .6, .1, .5, '#ff8a4a'); isik(-10, 4.6, 7.2, 7, .1, .5, '#ffb070'); isik(-10, -4.6, 7.2, 7, .1, .5, '#ffb070');
+      cmotor(-23, 3, 0, 2.6, '#ff4a2a', 1.4); cmotor(-23, 10, 0, 2, '#ff4a2a', 1.2); cnamlu(24, 3, .5, 10, .7);
+    },
+    iskelet() { // Kemik Tarlası'ndaki dev uzay canavarı
+      const k = '#cfc4a8'; for (let i = 0; i < 17; i++) kure(-60 + i * 7, Math.sin(i * .35) * 5, 0, 4, 2.4, 2.6, k, 8);
+      for (let i = 0; i < 10; i++) { const r = 11 + Math.sin(i / 9 * Math.PI) * 15, y = Math.sin((i + 3) * .35) * 5, x = -39 + i * 7; for (const s of [1, -1]) ekle(P, new T.TorusGeometry(r, 1.1, 5, 14, 2.5), k, x, y, 0, 0, Math.PI / 2, 0), ekle(P, new T.TorusGeometry(r * .92, 1, 5, 12, 1.9), k, x, y + s * r * .1, -2, s > 0 ? .4 : 2.4, Math.PI / 2, 0); }
+      kure(64, 4, 0, 15, 10, 8, k, 12); kutu(80, 4, -2, 18, 9, 3, k, 0, .1); kure(68, 9, 5, 3.4, 3, 3, '#14100c', 8); kure(68, -1, 5, 3.4, 3, 3, '#14100c', 8); for (let i = 0; i < 6; i++) for (const s of [1, -1]) ekle(P, new T.ConeGeometry(.9, 4, 5), '#e6dcc4', 74 + i * 2.6, 4 + s * 4, -4, -Math.PI / 2);
+    },
     // ---- istasyonlar ----
     ist_eski() {
       const g = new T.TorusGeometry(17, 1.7, 7, 36, TAU * .8); ekle(P, g, '#7b7268', 0, 0, 0); // halkanın bir parçası kopuk
@@ -212,7 +227,7 @@ const Modeller = (() => {
   }
 
   // Panel çizgileri ve kir, dokusuz
-  const govdeMat = new T.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 38, specular: 0x555555 });
+  const govdeMat = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, metalness: .5, roughness: .46, envMapIntensity: .9 });
   govdeMat.onBeforeCompile = s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYer=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
@@ -220,7 +235,9 @@ varying vec3 vYer; float hsh(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)
 float gur(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
 vec2 q=abs(fract(vYer.xy*vec2(.9,1.1)+.13)-.5); float cz=smoothstep(.46,.49,max(q.x,q.y)); diffuseColor.rgb*=1.-.32*cz;
-diffuseColor.rgb*=.72+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`);
+vec2 q2=abs(fract(vYer.xy*vec2(2.7,3.1)+.4)-.5); diffuseColor.rgb*=1.-.13*smoothstep(.45,.49,max(q2.x,q2.y));
+diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(.55+.95*gur(vYer*1.9+7.))+.25*cz,.12,1.);');
   };
   const isikMat = new T.MeshBasicMaterial({ vertexColors: true });
   const alevMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { g: { value: 0 }, ren: { value: new T.Color(1, 1, 1) }, rk: { value: 0 } },
@@ -240,10 +257,10 @@ diffuseColor.rgb*=.72+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`);
     m.onBeforeCompile = s => { govdeMat.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('vec2 q=abs(', `float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.35+lm*1.7),.66);\nvec2 q=abs(`); };
     m.customProgramCacheKey = () => 'boya' + r; return boyali[r] = m;
   }
-  const podG = new T.CylinderGeometry(.35, .35, 2.6, 8).rotateZ(Math.PI / 2), podM = { fuze: new T.MeshPhongMaterial({ color: '#b0502e' }), torpido: new T.MeshPhongMaterial({ color: '#8a2a2a' }), ray: new T.MeshPhongMaterial({ color: '#9fc4e0' }) };
+  const podG = new T.CylinderGeometry(.35, .35, 2.6, 8).rotateZ(Math.PI / 2), podM = { fuze: new T.MeshPhongMaterial({ color: '#b0502e' }), torpido: new T.MeshPhongMaterial({ color: '#8a2a2a' }), ray: new T.MeshPhongMaterial({ color: '#9fc4e0' }), nukleer: new T.MeshPhongMaterial({ color: '#e0c040' }), tekillik: new T.MeshPhongMaterial({ color: '#5a2a80' }) };
   function yap(ad, boya, alevR, ozel) {
     const t = tarif(ad), g = new T.Group(), ic = new T.Group(); g.add(ic);
-    ic.add(new T.Mesh(t.govde, boyaMat(boya))); if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
+    { const h = new T.Mesh(t.govde, boyaMat(boya)); h.castShadow = h.receiveShadow = true; ic.add(h); } if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
     let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); if (alevR) { alev.material.uniforms.ren.value = new T.Color(alevR); alev.material.uniforms.rk.value = 1; } }
     if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };

@@ -1,0 +1,115 @@
+// ---------- Kilitlenme, silah çeşitleri, sabıka, patronlar, kaçakçılık, özel yerler ----------
+let hedefG = null, hizliH = null, gorT = -99, sucT = -99, sinirT = -99, yasakT = -99, tara = 0, taraK = null, yerT = 0, isiT = 0, kuyular = [];
+
+// ---- Çevredeki gemilerin silahları ----
+function npcSilah(taraf, tip) {
+  const b = SILAH[tip.silah], guc = b.hasar * b.hiz, lz = LAZER_RENK[taraf]; let k;
+  if (lz) k = { ...sec(LAZER), renk: lz };
+  else { const say = q => gemiler.reduce((n, g) => n + (g.silah?.ad == q.ad), 0), en = Math.min(...KALIP.map(say)); k = sec(KALIP.filter(q => say(q) == en)); } // çevrede en az görülen silahı takar
+  return { ...k, hasar: guc / k.hiz / (k.sayi || 1) * (k.guv ? .75 : k.menzil < 80 ? 1.35 : 1) };
+}
+function cokluAtes(g, aci, w, taretMi) {
+  const tek = { ...w, sayi: 0 }, c = Math.cos(aci + Math.PI / 2), s = Math.sin(aci + Math.PI / 2), ses = Ses.cal;
+  for (let i = 0; i < w.sayi; i++) { const o = mermiler.length; atesEt(g, aci, i ? { ...tek, ses: '', duman: 0 } : tek, taretMi); if (w.yan) { const b = mermiler[o], k = (i - (w.sayi - 1) / 2) * w.yan * 2; b.x += c * k; b.y += s * k; } }
+}
+function alevCiz(b) { const o = b.o / (b.w.omur || 1), r = Math.random; Sahne.ates.at(b.x, b.y, 0, b.vx * .35, b.vy * .35, 0, .16 + r() * .16, 2.5 + (1 - o) * 7, 5 + (1 - o) * 7, b.w.renk[0] * .34 * (.4 + o), b.w.renk[1] * .32 * o + .04, b.w.renk[2] * .5 * o, .8); }
+function arkVur(a, w) { // yıldırım, hedeften hedefe atlar
+  const M = 165, L = [...gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5), ...kayalar.filter(k => !k.yok), ...(kusatma ? [varlik[kusatma.id]] : [])], aday = (x, y, m, f) => { let e = m, h = null; for (const g of L) if (!vurulan.includes(g) && f(g)) { const d = Math.hypot(g.x - x, g.y - y) - g.r; if (d < e) { e = d; h = g; } } return h; }, vurulan = [];
+  let x = ben.x + Math.cos(ben.a) * ben.R * .8, y = ben.y + Math.sin(ben.a) * ben.R * .8, n = w.hasar * (perkVar('oc') ? 2 : 1), h = hedefG && uzak(hedefG, ben) < M + hedefG.r ? hedefG : aday(x, y, M, g => Math.abs(fark(a, Math.atan2(g.y - ben.y, g.x - ben.x))) < .35); Ses.cal('ark', .8);
+  if (!h) { Sahne.simsek(x, y, x + Math.cos(a) * 70 + rast(-12, 12), y + Math.sin(a) * 70 + rast(-12, 12), w.renk); return; }
+  for (let i = 0; i < 4 && h; i++) { Sahne.simsek(x, y, h.x, h.y, w.renk); Sahne.kivilcim(h.x, h.y, rast(0, TAU), w.renk, 5); vurulan.push(h); x = h.x; y = h.y; if (h.mal) kayaVur(h, n, ben, x, y); else hasarVer(h, n, ben, x, y); n *= .65; h = aday(x, y, 75, g => g.mal ? false : g.istasyon || dusman(g, ben)); }
+}
+function buyukPatla(b) {
+  if (b.w.nuk) {
+    Sahne.patla(b.x, b.y, 17, [4, 2.6, 1]); Sahne.halka(b.x, b.y, 150, [1.6, 1.1, .5], 1.5); Sahne.halka(b.x, b.y, 95, [1, .8, .6], .9); Sahne.sars(1.6); Ses.cal('nuk', sinirla(1.2 - uzak(b, ben) / 500, .2, 1)); parlama = 1;
+    for (let i = 0; i < 46; i++) { const a = rast(0, TAU), v = rast(12, 60); Sahne.duman.at(b.x, b.y, rast(-4, 4), Math.cos(a) * v, Math.sin(a) * v, rast(0, 9), rast(2, 4), 8, 26, .3, .2, .14, .4); }
+    for (const g of [...gemiler]) if (!g.yok && !g.dost && g.olcek > .5) { const d = uzak(g, b) - g.r; if (d < b.w.alan) hasarVer(g, b.h * (1 - Math.max(0, d) / b.w.alan * .6), b.kim, g.x, g.y); }
+    for (const k of [...kayalar]) if (uzak(k, b) < b.w.alan) kayaVur(k, b.h, b.kim, k.x, k.y); if (kusatma && uzak(kusatma, b) < b.w.alan) istVur(varlik[kusatma.id], b.h * 2, b.kim, b.x, b.y);
+  } else kuyuAc(b.x, b.y, b.h, b.kim);
+}
+let parlama = 0;
+const kuyuGeo = new THREE.SphereGeometry(1, 24, 16), kuyuMat = new THREE.MeshBasicMaterial({ color: 0 });
+function kuyuAc(x, y, h, kim, sure_ = 4.5) { const m = new THREE.Mesh(kuyuGeo, kuyuMat); m.position.set(x, y, 0); m.scale.setScalar(.1); Sahne.sc.add(m); kuyular.push({ x, y, h, kim, o: sure_, t: 0, v: 0, m }); Ses.cal('ray', .7); }
+function kuyuSil() { kuyular.forEach(k => Sahne.sc.remove(k.m)); kuyular = []; }
+function kuyuGun(dt) {
+  for (const k of kuyular) {
+    k.o -= dt; k.t += dt; k.v -= dt; k.m.scale.setScalar(Math.min(7, k.t * 14, Math.max(.1, k.o * 14))); for (let i = 0; i < 3; i++) { const a = rast(0, TAU), r = rast(18, 60); Sahne.ates.at(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r, 0, -Math.cos(a) * r * 1.6 - Math.sin(a) * 34, -Math.sin(a) * r * 1.6 + Math.cos(a) * 34, 0, .55, 2.6, .5, .9, .28, 1.7, .9); }
+    const vur = k.v <= 0; if (vur) { k.v = .3; Sahne.halka(k.x, k.y, 24, [.5, .15, .9], .4); }
+    for (const g of [ben, ...gemiler]) { if (g.yok || !(dusman(k.kim, g) || k.kim === ben && g === hedefG)) continue; const d = uzak(g, k); if (d > 135) continue; const q = (g === ben ? 55 : 150) * (1 - d / 150) * dt / Math.max(8, d); g.x += (k.x - g.x) * q; g.y += (k.y - g.y) * q; if (vur && d < 45 + g.r) hasarVer(g, k.h, k.kim, g.x, g.y); if (g.yok) break; }
+    if (k.o <= 0) { Sahne.sc.remove(k.m); Sahne.patla(k.x, k.y, 12, [2, .6, 3.4]); }
+  } kuyular = kuyular.filter(k => k.o > 0);
+}
+
+// ---- Motor izi ----
+function izle(g, c, s) {
+  if (sure - (g.izT || 0) < .028) return; g.izT = sure; const q = g.m.t.motor[0]; if (!q) return; g.iz ||= [];
+  const L = [g.m.t.motor[0], g.m.t.motor[1]].filter(Boolean); L.forEach((q, i) => { const z = g.iz[i] ||= []; if (g.gaz > .2) z.unshift(g.x + (q.x * c - q.y * s) * g.boy, g.y + (q.x * s + q.y * c) * g.boy); else z.length = Math.max(0, z.length - 4); if (z.length > 32) z.length = 32; });
+}
+function izListe() { const L = []; for (const g of [ben, ...gemiler]) if (g && !g.yok && g.iz && g.m.g.visible) g.iz.forEach((iz, i) => { const q = g.m.t.motor[i]; if (iz.length > 3) L.push({ iz, w: q.r * .8 * g.boy, r: q.renk.r * 1.2, g: q.renk.g * 1.2, b: q.renk.b * 1.2 }); }); return L; }
+
+// ---- Kilitlenme ----
+function ekranGemi(x, y, m) { let e = m, h = null; for (const g of gemiler) { if (g.dost || g.yok || g.olcek < .5) continue; const p = Sahne.ekrana(g.x, g.y, g.z), k = Math.abs(Sahne.ekrana(g.x + g.R, g.y).x - p.x), d = Math.max(0, Math.hypot(p.x - x, p.y - y) - k); if (d < e) { e = d; h = g; } } return h; }
+function kilitAyar(g) { hedefG = g; Ses.cal(g ? 'kilit' : 'tik'); }
+function kilitle() {
+  if (durum != 'ucus') return; const dk = document.body.classList.contains('dokun'), f = !dk && ekranGemi(fare.x, fare.y, 60); if (f) return kilitAyar(f === hedefG ? null : f);
+  const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben)), D_ = L.filter(g => dusman(g, ben)), S = D_.length ? D_ : L;
+  if (hedefG && (!dk || S.length < 2)) return kilitAyar(null); if (!S.length) { bildir('Yakında kilitlenecek gemi yok.', 'uyari'); return Ses.cal('olmaz'); } kilitAyar(S[(S.indexOf(hedefG) + 1) % S.length]);
+}
+function sonrakiHedef() { hedefG = null; let e = 280; for (const g of gemiler) if (!g.yok && dusman(g, ben) && uzak(g, ben) < e) { e = uzak(g, ben); hedefG = g; } if (hedefG) Ses.cal('kilit'); }
+
+// ---- Aranma ve sabıka ----
+// D.ceza yıldızları belirler ve izini kaybettirince düşer. D.sabika ödenmemiş borçtur, ordular onu unutmaz.
+const sabikali = () => Object.keys(D.sabika).filter(t => D.sabika[t] > 0), borc = () => Math.max(D.ceza, sabikali().reduce((a, t) => a + D.sabika[t], 0)), yasakli = i => D.sabika[D.sahip[i.id]] > 0;
+function sucTaraf(h) { if (FRAK[h.taraf]) return h.taraf; if (h.taraf == 'parali' || h.taraf == 'vip' || aureada(h)) return 'parali'; const s = D.sahip[yakinIst(h).id]; return FRAK[s] && s != D.frak ? s : 'asker'; }
+// Takviye oyuncunun geldiği yönden çıkar ve biraz yavaştır, böylece kaçmak mümkün olur
+function arkadan(d0, d1) { const v = Math.hypot(ben.vx, ben.vy), a = v > 12 ? Math.atan2(-ben.vy, -ben.vx) + rast(-.9, .9) : rast(0, TAU), d = rast(d0, d1); return [ben.x + Math.cos(a) * d, ben.y + Math.sin(a) * d]; }
+const avciYap = g => { g.hiz *= .86; return g; };
+const arayanAd = () => sabikali().map(t => FRAK[t]?.ad || 'Aurea').join(', '), izKayip = () => sure - gorT > 4;
+function izGun(dt) {
+  if (!D.ceza) return; const goren = !siginakta() && !perkVar('hayalet') && gemiler.some(g => (FRAK[g.taraf] || g.taraf == 'parali') && banaDusman(g) && uzak(g, ben) < 300); if (goren) gorT = sure;
+  for (const g of gemiler) if (g.avci && !KANUNSUZ[g.taraf]) { g.pes = (g.pes || 0) + dt; if (g.pes > 38 && uzak(g, ben) > 170) { g.avci = 0; g.kin = null; g.hedef = null; g.unuttu = sure + 45; } }
+  if (!izKayip()) return; D.ceza = Math.max(0, D.ceza - (25 + D.ceza * .028) * dt * (siginakta() ? 3 : 1)); if (D.ceza > 0) return;
+  D.ceza = 0; for (const g of gemiler) if (!KANUNSUZ[g.taraf]) { g.avci = 0; if (g.kin === ben) g.kin = null; } bildir(`İzini kaybettirdin. ${arayanAd()} seni unutmadı.`, 'iyi'); Ses.cal('al');
+}
+function sinirGun(i) { if (yasakli(i) && uzak(i, ben) < 640 && kusatma !== i && sure - sinirT > 30) { sinirT = sure; bildir(`${sahipAd(i.id)} bölgesine giremezsin. Seni görünce ateş edecekler.`, 'kotu'); Ses.cal('alarm'); } }
+function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = gemiler.find(q => FRAK[q.taraf] && q.taraf != D.frak && !banaDusman(q) && uzak(q, ben) < 230); if (!g) return; yasakT = sure; cezaEkle(1200, g.taraf); bildir('Askerler yasaklı silahını gördü.', 'kotu'); }
+
+// ---- Kaçakçılık ----
+function kacakGun(dt) {
+  const L = D.isler.filter(j => j.tur == 'kacak'); if (!L.length) { tara = 0; taraK = null; return; }
+  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 78 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 8 : 3.2) : -dt * .5), 0, 1); if (tara < 1) return;
+  const t = taraK.taraf, c = Math.round(L.reduce((a, j) => a + j.odul, 0) * .7); tara = 0; D.isler = D.isler.filter(j => j.tur != 'kacak'); bildir('Kaçak malı buldular ve el koydular.', 'kotu'); cezaEkle(c, t);
+}
+
+// ---- Korsan patronları ----
+const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
+function bolgeBuyuk(b) {
+  const n = b.sev, uygun = () => { for (let i = 0; i < 12; i++) { const a = rast(0, TAU), r = b.r * rast(.45, .8), p = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r }; if (uzak(p, ben) > 330 && uzak(p, ben) < 900) return p; } };
+  if (patronVar(n) && !gemiler.some(g => g.patron !== undefined) && uzak(ben, b) < b.r * .85) { const p = uygun(); if (!p) return; const t = PATRON[n], g = gemiEkle('korsan', { ...t, ad: t.gemi }, p.x, p.y, rast(0, TAU), { ev: { ...p, r: 170 }, patron: n, unvan: t.ad, seviye: 3, hk: 1.2, boya: t.boya, ozT: 7 }); g.boy = n == 2 ? 1.35 : 1.1; g.R *= g.boy; g.r *= g.boy; gemiler.push(g); koruma(g, 2 + n); return; }
+  if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvaziyeri', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
+}
+function koruma(g, n) { for (let i = 0; i < n; i++) { const a = rast(0, TAU), L = TIPLER.korsan.filter(q => q.sv <= Math.max(bolge(g)?.sev * 1.6 || 0, D.gemi)); gemiler.push(gemiEkle('korsan', sec(L), g.x + Math.cos(a) * (g.R + 18), g.y + Math.sin(a) * (g.R + 18), a, { ev: g.ev })); } }
+function patronGun(dt) {
+  for (const g of [...gemiler]) if (g.patron !== undefined && !g.yok) {
+    const d = uzak(g, ben), n = g.patron; if (d < 420 && !g.tanit) { g.tanit = 1; bildir(`${g.unvan} seni fark etti.`, 'kotu'); Ses.cal('siren'); } if (g.hedef !== ben || g.empT > sure) continue;
+    g.ozT -= dt; if (g.ozT < 1 && !g.hazir) { g.hazir = 1; Sahne.halka(g.x, g.y, g.R * 2, [.9, .15, .08], .9); } if (g.ozT > 0) continue; g.hazir = 0; g.ozT = 8.5 - n; g.oz = (g.oz || 0) + 1;
+    const h = SILAH[g.tip.silah].hasar * .5 * g.hk, at = (a, w) => mermiler.push({ x: g.x + Math.cos(a) * g.R * .5, y: g.y + Math.sin(a) * g.R * .5, a, vx: Math.cos(a) * w.mermi, vy: Math.sin(a) * w.mermi, o: w.omur || 1.4, w, kim: g, h, hedef: ben });
+    if (g.oz % 3 == 0 && gemiler.filter(q => q.taraf == 'korsan').length < 12) { koruma(g, 2 + n); bildir(`${g.unvan} adamlarını çağırdı.`, 'uyari'); }
+    else if (n == 2 && g.oz % 2) kuyuAc(ben.x + rast(-30, 30), ben.y + rast(-30, 30), h * .6, g, 3.2);
+    else if (n && g.oz % 2 == 0) for (let i = 0; i < 20; i++) at(i / 20 * TAU, { ...KALIP[3], mermi: 95, omur: 2.2 });
+    else for (let i = 0; i < 6 + n * 2; i++) at(g.a + (i % 2 ? 1 : -1) * (.6 + i * .16), KALIP[2]); Ses.cal('ray', sinirla(1 - d / 400, 0, .8));
+  }
+}
+function patronDustu(g) { D.patron[g.patron] = D.zaman; for (let i = 0; i < 12; i++) sandik(g.x + rast(-8, 8), g.y + rast(-8, 8), sec(['eser', 'luks', 'kristal', 'altin', 'silah']), 2 + g.patron * 2, 22, 120); Sahne.halka(g.x, g.y, 170, [1.6, .8, .3], 1.7); Sahne.sars(1.2); setTimeout(() => bildir(`${g.unvan} devrildi. Yükü etrafa saçıldı.`, 'iyi'), 700); }
+
+// ---- Güneş, kara delik, kuyruklu yıldız, mezarlık ----
+function yerGun(dt) {
+  const g = uzak(ben, GUNES_YER), k = uzak(ben, KARADELIK), uyar = m => { if (sure - uyariT > 6) { uyariT = sure; bildir(m, 'kotu'); Ses.cal('alarm'); } }, yan = (n, c) => { ben.govde -= ben.govdeM * n * dt; ben.vurT = sonHasar = sure; if (ben.govde <= 0 && !ben.yok) yokEt(ben, null); };
+  if (g < 400) { uyar('Güneşe çok yaklaştın. Gövde yanıyor.'); yan(.04 + (400 - g) / 400 * .22); if (Math.random() < dt * 20) Sahne.ates.at(ben.x + rast(-3, 3), ben.y + rast(-3, 3), 1, rast(-5, 5), rast(-5, 5), 3, .6, 3, .5, 2, .7, .15); if (ben.yok) return; }
+  if (k < 400) { const q = 4200 / Math.max(60, k) * dt; ben.vx += (KARADELIK.x - ben.x) / k * q; ben.vy += (KARADELIK.y - ben.y) / k * q; if (k < 90) { uyar('Kara delik gemini parçalıyor.'); yan(.1 + (90 - k) / 90 * .5); if (ben.yok) return; } }
+  yerT -= dt; if (yerT > 0) return; yerT = 1.2; const say = a => sandiklar.filter(s => s.yer == a).length, at = (a, x, y, mal, n) => { sandik(x, y, mal, n, 2, 200); sandiklar.at(-1).yer = a; }, M = MADENLER[2], a = rast(0, TAU);
+  if (k < 900 && say('k') < 7) { const r = rast(120, 300); at('k', KARADELIK.x + Math.cos(a) * r, KARADELIK.y + Math.sin(a) * r, sec(['eser', 'kristal', 'luks']), 1 + (Math.random() * 3 | 0)); }
+  if (uzak(ben, kuyruklu) < 700 && say('y') < 6) { const u = Math.atan2(kuyruklu.y - GUNES_YER.y, kuyruklu.x - GUNES_YER.x), r = rast(60, 480); at('y', kuyruklu.x + Math.cos(u) * r + rast(-50, 50), kuyruklu.y + Math.sin(u) * r + rast(-50, 50), 'kristal', 1 + (Math.random() * 2 | 0)); }
+  if (uzak(ben, M) < 800 && say('m') < 10) { const r = Math.sqrt(Math.random()) * M.r; at('m', M.x + Math.cos(a) * r, M.y + Math.sin(a) * r, sec(['hurda', 'hurda', 'elek', 'silah', 'yakit', 'eser']), 1 + (Math.random() * 3 | 0)); }
+}
+function fonRenk(p) { let r = [.03, .025, .05]; for (const [x, y, m, c] of FON) { const k = Math.max(0, 1 - Math.hypot(p.x - x, p.y - y) / m), q = k * k * (3 - 2 * k); r = r.map((v, i) => v + c[i] * q * .62); } return r; }
