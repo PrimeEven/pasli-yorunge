@@ -120,6 +120,9 @@ void main(){vec2 w=smoothstep(.55,1.,u);gl_FragColor=mix(mix(bul(u),bul(u-vec2(1
   const MERMI = 700, mer = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, blending: T.AdditiveBlending, depthWrite: false }), MERMI); mer.frustumCulled = false; mer.instanceColor = new T.InstancedBufferAttribute(new Float32Array(MERMI * 3), 3); mer.renderOrder = 7; sc.add(mer);
   function mermiCiz(L) { let n = 0; for (const b of L) { if (n >= MERMI) break; Q.setFromAxisAngle(V.set(0, 0, 1), b.a); M.compose(V.set(b.x - Math.cos(b.a) * b.w.boy * .5, b.y - Math.sin(b.a) * b.w.boy * .5, 0), Q, S.set(b.w.boy, b.w.en, b.w.en)); mer.setMatrixAt(n, M); mer.instanceColor.setXYZ(n, ...b.w.renk.map(q => q * q * .32)); n++; } mer.count = n; mer.instanceMatrix.needsUpdate = mer.instanceColor.needsUpdate = true; }
 
+  // --- Işın lazeri ---
+  const isinM = [[.8, [.95, .06, .16]], [.26, [1.1, .7, .7]]].map(([en, c]) => { const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ transparent: true, blending: T.AdditiveBlending, depthWrite: false })); m.material.color.setRGB(...c); m.en = en; m.visible = false; m.frustumCulled = false; m.renderOrder = 7; sc.add(m); return m; });
+  function isinCiz(x, y, a, boy) { for (const m of isinM) { m.visible = boy > 0; if (boy > 0) { m.position.set(x + Math.cos(a) * boy / 2, y + Math.sin(a) * boy / 2, .3); m.rotation.z = a; m.scale.set(boy, m.en * (.8 + Math.random() * .5), m.en); } } }
   // --- Asteroit ve Dünya çöpü ---
   const sabit = [];
   function serpinti(cx, cy, R, n, r0, r1, renk, z0, z1, ic = 0, geo) {
@@ -132,7 +135,7 @@ void main(){vec2 w=smoothstep(.55,1.,u);gl_FragColor=mix(mix(bul(u),bul(u-vec2(1
   function kur() {
     kita = kitaDoku(); arkaplan(); for (const g of GEZEGENLER) gezegenYap(g);
     serpinti(0, 0, 330, 260, .3, 2.4, '#77695c', -50, -8, 60, new T.BoxGeometry(1.6, .8, .3)); serpinti(0, 0, 300, 90, .5, 2.6, '#8a4a2c', -55, -9, 60, new T.CylinderGeometry(.5, .5, 1.6, 7));
-    const [k, e, b] = BOLGELER; serpinti(k.x, k.y, k.r, 420, 2, 26, '#7a4434', -130, -14); serpinti(e.x, e.y, e.r, 340, 2, 22, '#8a8070', -130, -14); serpinti(b.x, b.y, b.r, 380, 2, 24, '#4c3f58', -130, -14); serpinti(SIGINAK.x, SIGINAK.y, 260, 130, 2, 16, '#625a52', -110, -14, 22);
+    const [k, e, b] = BOLGELER; serpinti(k.x, k.y, k.r, 420, 2, 26, '#7a4434', -130, -14); serpinti(e.x, e.y, e.r, 340, 2, 22, '#8a8070', -130, -14); serpinti(b.x, b.y, b.r, 380, 2, 24, '#4c3f58', -130, -14); for (const m of MADENLER) serpinti(m.x, m.y, m.r, 240, 1.5, 15, m.zengin ? '#7f93a0' : '#7d766c', -120, -16); serpinti(SIGINAK.x, SIGINAK.y, 260, 130, 2, 16, '#625a52', -110, -14, 22);
   }
 
   // --- Efekt kısayolları ---
@@ -171,13 +174,15 @@ void main(){vec2 w=smoothstep(.55,1.,u);gl_FragColor=mix(mix(bul(u),bul(u-vec2(1
 
   function kucukResimler() { // tersane için
     const c = document.createElement('canvas'); c.width = 520; c.height = 300; const r = new T.WebGLRenderer({ canvas: c, alpha: true, antialias: true, preserveDrawingBuffer: true }); r.toneMapping = T.ACESFilmicToneMapping; const s = new T.Scene(), k = new T.PerspectiveCamera(28, 520 / 300, .1, 300), g = new T.DirectionalLight(0xfff0dc, 3.6); g.position.set(-2, 3, 5); s.add(g, new T.HemisphereLight(0xa9bde0, 0x4a3426, 1.3));
-    const out = GEMILER.map(q => { const o = Modeller.yap(q.m), d = o.t.R; o.alev.material.uniforms.g.value = .55; o.g.rotation.z = -.55; s.add(o.g); k.position.set(0, -d * 3, d * 3.3); k.up.set(0, 0, 1); k.lookAt(0, 0, 0); r.render(s, k); s.remove(o.g); return c.toDataURL('image/png'); }); r.dispose(); r.forceContextLoss?.(); return out;
+    resimci = (m, boya, alev) => { const o = Modeller.yap(m, boya, alev), d = o.t.R; o.alev.material.uniforms.g.value = .55; o.g.rotation.z = -.55; s.add(o.g); k.position.set(0, -d * 3, d * 3.3); k.up.set(0, 0, 1); k.lookAt(0, 0, 0); r.render(s, k); s.remove(o.g); return c.toDataURL('image/png'); }; return GEMILER.map(q => gemiResim(q.m));
   }
+  let resimci = null; const resimler = {};
+  function gemiResim(m, boya, alev) { if (!resimci) kucukResimler(); return resimler[[m, boya, alev]] ||= resimci(m, boya, alev); }
 
   // --- Yavaş makinede kaliteyi kendiliğinden düşür ---
   let yavas = 0, kademe = 0;
   function performans(dt) { yavas = dt > .026 ? yavas + dt : Math.max(0, yavas - dt * 2); if (yavas > 2.5 && kademe < 4) { yavas = 0; kademe++; if (kademe == 1) oran = Math.min(oran, 1.25); if (kademe == 2) oran = 1; if (kademe == 3) bloom.enabled = false; if (kademe == 4) oran = .7; boyut(); } }
-  return { ren, sc, cam, kur, boyut, guncelle, ciz: () => comp.render(), ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, dunyaya, ekrana, kucukResimler, performans, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get W() { return W; }, get H() { return H; } };
+  return { ren, sc, cam, kur, boyut, guncelle, ciz: () => comp.render(), ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, dunyaya, ekrana, kucukResimler, gemiResim, performans, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get W() { return W; }, get H() { return H; } };
 })();
 
 // ---------- Ses ----------

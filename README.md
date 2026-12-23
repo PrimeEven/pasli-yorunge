@@ -1,6 +1,6 @@
 # Paslı Yörünge
 
-Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al.
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, bir fraksiyona katıl, gezegen ele geçir.
 
 **[Oyunu aç](https://primeeven.github.io/pasli-yorunge/)**
 
@@ -13,6 +13,9 @@ Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay 
 | Fare | Yön ve nişan |
 | Sol tık, Boşluk | Ateş |
 | W A S D | Uçuş |
+| Sağ tık, R | Özel silah |
+| F | Gemi yeteneği |
+| G | İstasyonu kuşat |
 | Shift | Hızlan |
 | Q | Hızlı yol |
 | E | Yanaş |

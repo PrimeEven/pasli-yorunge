@@ -134,6 +134,19 @@ const Modeller = (() => {
       levha([[7, 0], [0, 1.8], [-4, 5.6], [-5.2, 5.6], [-3.6, 0]], .7, 0, '#1d1c22'); levha([[3, 0], [-1, 1.2], [-3.4, 1.4], [-3.4, 0]], .6, .6, '#2c2a34'); isik(-1.6, 2.3, .5, 3.4, .1, .08, '#b070ff'); isik(-1.6, -2.3, .5, 3.4, .1, .08, '#b070ff');
       cam(1.2, 0, .8, 1.3, .45, .4, '#d0a0ff'); cmotor(-4, .9, .1, .7, '#b080ff', 1.4); cnamlu(1.4, 2, -.1, 3, .2);
     },
+    birlik() {
+      kutu(-.4, 0, 0, 5.6, 2.2, 1.5, '#8a3040'); kutu(3, 0, 0, 1.8, 3.4, 1.7, '#5a2530'); kutu(3.9, 0, 0, .5, 3.8, 1.9, '#c9b9a8'); levha([[.6, 1], [.2, 4], [-2.4, 4.4], [-2.8, 1]], .6, 0, '#a83a4c'); cift(-1, 4.3, 0, 3.4, .5, 1.1, '#4a2028');
+      cam(1, 0, .8, .9, .6, .5, '#ffb0c8'); kutu(-1.6, 0, 1, 2, 1, .6, '#c9b9a8'); cmotor(-3.6, .7, 0, .7, '#ff7aa8', 1.1); cnamlu(2, 2.4, .1, 3, .22);
+    },
+    konsor() {
+      tup(1.8, 0, 0, .1, .7, 7, '#d8e4e2', 6); kure(-1.4, 0, 0, 2, 1.1, .9, '#d8e4e2', 12); const g = new T.TorusGeometry(2.9, .28, 6, 28); ekle(P, g, '#2f9f98', -1.4, 0, 0); cift(-1.4, 2, 0, .4, 1.8, .2, '#7f9a98');
+      const h = new T.TorusGeometry(2.9, .1, 4, 28); ekle(L, h, '#5fffe8', -1.4, 0, .28); cam(.2, 0, .6, 1, .4, .4, '#8ffff0'); motor(-3.6, 0, 0, .7, '#5fffe8', 1.5); cnamlu(.6, 2.9, 0, 2.6, .13);
+    },
+    kruvaziyer() {
+      tup(0, 0, 0, 3.4, 4, 38, '#f1ede2', 14); kure(19, 0, 0, 6, 3.4, 3.4, '#f1ede2', 16); kutu(-2, 0, 3.4, 26, 4.6, 2, '#dfe6e6'); kutu(-3, 0, 5, 18, 3.4, 1.6, '#f1ede2'); kutu(-13, 0, 6.6, 3, 2, 3, '#c8432b'); kure(8, 0, 4.4, 3, 2, 1.8, '#3f7f9a', 12);
+      for (let i = 0; i < 34; i++) for (const s of [1, -1]) { isik(-17 + i, s * 3.55, 1.4, .5, .12, .45, '#ffe2a6'); isik(-17 + i, s * 3.75, -.2, .5, .12, .45, i % 4 ? '#ffd48a' : '#8fe0ff'); if (i < 24) isik(-13.4 + i, s * 2.35, 3.8, .5, .1, .5, '#ffe2a6'); if (i < 16) isik(-10.6 + i, s * 1.75, 5.2, .5, .1, .5, '#fff0c8'); }
+      kutu(-4, 0, 5.9, 8, 1.8, .2, '#2f8fae'); isik(-4, 0, 6.02, 7.4, 1.3, .1, '#3ac8e8'); levha([[-8, 3], [-15, 9], [-19, 9], [-18, 3]], .8, 0, '#c8432b'); cmotor(-20, 1.8, 0, 1.6, '#9fdcff', 1.2); cmotor(-19, 7.6, 0, 1.1, '#9fdcff');
+    },
     // ---- istasyonlar ----
     ist_eski() {
       const g = new T.TorusGeometry(17, 1.7, 7, 36, TAU * .8); ekle(P, g, '#7b7268', 0, 0, 0); // halkanın bir parçası kopuk
@@ -210,8 +223,8 @@ vec2 q=abs(fract(vYer.xy*vec2(.9,1.1)+.13)-.5); float cz=smoothstep(.46,.49,max(
 diffuseColor.rgb*=.72+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`);
   };
   const isikMat = new T.MeshBasicMaterial({ vertexColors: true });
-  const alevMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { g: { value: 0 } },
-    vertexShader: 'attribute float k;attribute vec3 color;uniform float g;varying vec4 c;void main(){vec3 p=position;p.x-=k*g;c=vec4(color,k>0.?0.:1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+  const alevMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { g: { value: 0 }, ren: { value: new T.Color(1, 1, 1) }, rk: { value: 0 } },
+    vertexShader: 'attribute float k;attribute vec3 color;uniform float g,rk;uniform vec3 ren;varying vec4 c;void main(){vec3 p=position;p.x-=k*g;c=vec4(mix(color,ren*dot(color,vec3(.55)),rk),k>0.?0.:1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
     fragmentShader: 'varying vec4 c;uniform float g;void main(){gl_FragColor=vec4(c.rgb*2.2,c.a*c.a*min(1.,g*1.6));}' });
 
   function tarif(ad) {
@@ -221,10 +234,18 @@ diffuseColor.rgb*=.72+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`);
     let R = 0; for (const [i, v] of govde.attributes.position.array.entries()) if (i % 3 < 2) R = Math.max(R, Math.abs(v));
     return cache[ad] = { govde, isik: isikG, alev: N.length ? alevGeo(N) : null, motor: N, namlu: G.length ? G : [[R, 0]], R };
   }
-  function yap(ad) {
+  const boyali = {};
+  function boyaMat(r) { // gemi boyası, renk başına bir malzeme
+    if (!r) return govdeMat; if (boyali[r]) return boyali[r]; const m = govdeMat.clone(), c = new T.Color(r);
+    m.onBeforeCompile = s => { govdeMat.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('vec2 q=abs(', `float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.35+lm*1.7),.66);\nvec2 q=abs(`); };
+    m.customProgramCacheKey = () => 'boya' + r; return boyali[r] = m;
+  }
+  const podG = new T.CylinderGeometry(.35, .35, 2.6, 8).rotateZ(Math.PI / 2), podM = { fuze: new T.MeshPhongMaterial({ color: '#b0502e' }), torpido: new T.MeshPhongMaterial({ color: '#8a2a2a' }), ray: new T.MeshPhongMaterial({ color: '#9fc4e0' }) };
+  function yap(ad, boya, alevR, ozel) {
     const t = tarif(ad), g = new T.Group(), ic = new T.Group(); g.add(ic);
-    ic.add(new T.Mesh(t.govde, govdeMat)); if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
-    let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); }
+    ic.add(new T.Mesh(t.govde, boyaMat(boya))); if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
+    let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); if (alevR) { alev.material.uniforms.ren.value = new T.Color(alevR); alev.material.uniforms.rk.value = 1; } }
+    if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };
   }
   return { yap, tarif, govdeMat };
