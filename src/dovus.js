@@ -28,14 +28,14 @@ function dovusTarz(g, h, d, ha, dt) { // doğru dönerse bu karede geminin karar
   if (g.tarz == 'arka') { const x = h.x - Math.cos(h.a) * 50, y = h.y - Math.sin(h.a) * 50, ark = Math.abs(fark(h.a, ha)) < 1.1; if (ark && d < 95 || d > 200) return false; if (g.tarzT < -4) { g.tarzT = 3; } if (g.tarzT > 0) return false; sur(g, Math.atan2(y - g.y, x - g.x), 1.25, dt); return true; }
   if (g.tarz == 'tokmak') {
     if (g.hucT > 0) { g.hucT -= dt; if (g.hucT > .9) { sur(g, ha, .1, dt); g.hucA = ha; return true; } const k = Math.min(1, dt * 5); g.a = g.hucA; g.vx += (Math.cos(g.hucA) * g.hiz * 2.3 - g.vx) * k; g.vy += (Math.sin(g.hucA) * g.hiz * 2.3 - g.vy) * k; g.gaz = 2;
-      if (d < g.r + h.r + 3 && !(h === ben && ben.siy > 0)) { const n = Math.min(g.govdeM * .3, h.govdeM * .22); g.hucT = 0; Sahne.halka(h.x, h.y, 22, [1.6, .8, .3], .5); Ses.cal('patla', .5); hasarVer(h, n, g, (g.x + h.x) / 2, (g.y + h.y) / 2); h.vx += Math.cos(g.hucA) * 40; h.vy += Math.sin(g.hucA) * 40; if (!g.yok) hasarVer(g, n * .6, null, g.x, g.y); } return true; }
+      if (d < g.r + h.r + 3 && !(h === ben && ben.siy > 0)) { const n = Math.min(g.govdeM * .3, h.govdeM * .22); g.hucT = 0; Sahne.halka(h.x, h.y, 22, [1.6, .8, .3], .5); Ses.cal('carp'); hasarVer(h, n, g, (g.x + h.x) / 2, (g.y + h.y) / 2); h.vx += Math.cos(g.hucA) * 40; h.vy += Math.sin(g.hucA) * 40; if (!g.yok) hasarVer(g, n * .6, null, g.x, g.y); } return true; }
     if (g.tarzT <= 0 && d > 40 && d < 125) { g.tarzT = rast(3.5, 5.5); g.hucT = 1.6; Sahne.halka(g.x, g.y, g.R * 2.4, [1.6, .5, .1], .6); return true; }
   }
   return false;
 }
 function siyril(yon) { // kısa süre hiçbir mermi değmez
   if (durum != 'ucus' || hizliYol || sure - siyrilT < .85) return; if (enerji < .2) { Ses.cal('olmaz'); return; }
-  yon ||= sonYan = -sonYan; siyrilT = sure; enerji -= .2; ben.siy = .4; ben.siyY = yon; const a = ben.a + Math.PI / 2 * yon, v = ben.hiz * 1.7 + 40; ben.vx += Math.cos(a) * v; ben.vy += Math.sin(a) * v; Ses.cal('kalkan', .7); Sahne.halka(ben.x, ben.y, ben.R * 2, [.2, .5, .8], .35);
+  yon ||= sonYan = -sonYan; siyrilT = sure; enerji -= .2; ben.siy = .4; ben.siyY = yon; const a = ben.a + Math.PI / 2 * yon, v = ben.hiz * 1.7 + 40; ben.vx += Math.cos(a) * v; ben.vy += Math.sin(a) * v; Ses.cal('siyril'); Sahne.halka(ben.x, ben.y, ben.R * 2, [.2, .5, .8], .35);
 }
 addEventListener('keydown', e => { if (e.repeat || durum != 'ucus') return; const y = { KeyA: 1, ArrowLeft: 1, KeyD: -1, ArrowRight: -1 }[e.code]; if (e.code == 'KeyV') siyril(tus.KeyA ? 1 : tus.KeyD ? -1 : 0); if (!y) return; if (performance.now() - (ciftT[y] || 0) < 260) { ciftT[y] = 0; siyril(y); } else ciftT[y] = performance.now(); });
 { let t = 0; $('dHizlan').addEventListener('pointerdown', () => t = performance.now()); $('dHizlan').addEventListener('pointerup', () => { if (performance.now() - t < 190) siyril(ben && dok.id !== null ? Math.sign(fark(ben.a, Math.atan2(-dok.dy, dok.dx))) : 0); }); }

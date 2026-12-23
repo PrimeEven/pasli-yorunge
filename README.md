@@ -57,4 +57,10 @@ node blender/parcalar.js parca.json
 DOKU=doku python blender/filo.py parca.json serce katir
 ```
 
-3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi, metal yüzeyler için [Poly Haven](https://polyhaven.com) dokuları (CC0) kullanıldı.
+Sesler `Arşiv.zip` içindeki Kenney paketlerinden geliyor. Zip'i `ses/ham` klasörüne açıp şu komutu çalıştırınca `src/sesler.js` yenilenir. `ffmpeg` gerekir.
+
+```bash
+python3 ses/hazirla.py ses/ham
+```
+
+3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi, metal yüzeyler için [Poly Haven](https://polyhaven.com) dokuları (CC0), sesler için [Kenney](https://kenney.nl) kayıtları (CC0) kullanıldı.

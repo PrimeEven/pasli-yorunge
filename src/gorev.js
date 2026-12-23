@@ -8,7 +8,7 @@ const HEDEF = [
   ['Pazarda bir şey sat', 'Pazarda her malın nerede ucuz olduğuna da bak.', '', 100, () => [say('sat'), 1]],
   ['Bir iş al', 'İstasyondaki İşler sekmesine bak.', '', 100, () => [say('is'), 1]],
   ['Aldığın işi bitir', 'Q ile hızlı yola gir, sarı oku izle.', 'Hızlı yol düğmesine dokun, sarı oku izle.', 300, () => [say('teslim'), 1]],
-  ['Bir haydut ya da korsan düşür', 'X ile kilitlen, sonra ateş et.', 'Düşmana dokunup kilitlen, sonra ateş et.', 300, () => [D.avlanan, 1]],
+  ['Bir haydut ya da korsan düşür', 'Fareyle nişan al, sol tıkla ateş et.', 'Burnunu düşmana çevir, Ateş düğmesini basılı tut.', 300, () => [D.avlanan, 1]],
   ['Yeni bir gemi al', 'Serçe 3.500 krediye tersanede.', '', 500, () => [D.filo.filter(f => f.g > 0).length, 1]],
   ['Dört farklı istasyona uğra', 'Haritadan yer seç, fiyatları öğren.', '', 800, () => [Object.keys(D.ugra).length, 4]],
   ['Ekibine birini al', 'İstasyondaki Ekip sekmesinde iş arayanlar var.', '', 800, () => [D.ekip.length, 1]],

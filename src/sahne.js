@@ -252,14 +252,19 @@ void main(){vec2 w=smoothstep(.55,1.,u);gl_FragColor=mix(mix(bul(u),bul(u-vec2(1
 
 // ---------- Ses ----------
 const Ses = (() => {
-  let muz, sesD = .5, muzD = .5, akT = 0, akN = 0, gerilim = 0; let c, ana, gur, motorG, motorF, acik = true, son = {};
+  let muz, sesD = .5, muzD = .5, akT = 0, akN = 0, gerilim = 0; let c, ana, gur, motorG, motorF, motorS, acik = true, son = {};
   function basla() {
     if (c) { c.resume?.(); return; } try {
       c = new (window.AudioContext || webkitAudioContext)(); ana = c.createGain(); ana.gain.value = sesD; muz = c.createGain(); muz.gain.value = muzD; const k = c.createDynamicsCompressor(); ana.connect(k); muz.connect(k); k.connect(c.destination);
       gur = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = gur.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      const s = c.createBufferSource(); s.buffer = gur; s.loop = true; motorF = c.createBiquadFilter(); motorF.type = 'lowpass'; motorF.frequency.value = 120; motorG = c.createGain(); motorG.gain.value = 0; s.connect(motorF); motorF.connect(motorG); motorG.connect(ana); s.start();
+      const s = c.createBufferSource(); s.buffer = gur; s.loop = true; motorF = c.createBiquadFilter(); motorF.type = 'lowpass'; motorF.frequency.value = 120; motorG = c.createGain(); motorG.gain.value = 0; s.connect(motorF); motorF.connect(motorG); motorG.connect(ana); s.start(); ornekler();
     } catch { c = null; }
   }
+  // Kenney kayıtları. Yüklenene kadar alttaki yapay sesler çalar
+  const orn = {}, GUC = { barut: .28, top: .4, lazer: .22, plazma: .26, ray: .4, patla: .6, nuk: 1, vur: .22, kalkan: .1, kaya: .35, carp: .7, yanas: .4, kalkis: .4, yol: .5, siyril: .35 };
+  function ornekler() { for (const [ad, L] of Object.entries(SESLER)) L.forEach(async b => { try { const h = Uint8Array.from(atob(b), q => q.charCodeAt(0)), d = await c.decodeAudioData(h.buffer); (orn[ad] ||= []).push(d); if (ad == 'motor') motorKur(d); } catch {} }); }
+  function motorKur(d) { const s = motorS = c.createBufferSource(), q = c.createGain(); s.buffer = d; s.loop = true; s.loopStart = .3; s.loopEnd = 5.3; q.gain.value = .32; motorF.disconnect(); s.connect(q); q.connect(motorG); s.start(); }
+  function kayit(ad, v, hiz = 1) { const L = orn[ad]; if (!L) return false; const s = c.createBufferSource(), q = c.createGain(); s.buffer = L[Math.random() * L.length | 0]; s.playbackRate.value = hiz * (.94 + Math.random() * .12); q.gain.value = v; s.connect(q); q.connect(ana); s.start(); return true; }
   function g(v, sure, t = c.currentTime) { const q = c.createGain(); q.gain.setValueAtTime(v, t); q.gain.exponentialRampToValueAtTime(.0008, t + sure); q.connect(ana); return q; }
   function patir(v, sure, f0, f1, tip = 'lowpass') { const s = c.createBufferSource(), f = c.createBiquadFilter(), t = c.currentTime; s.buffer = gur; f.type = tip; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + sure); s.connect(f); f.connect(g(v, sure)); s.start(t, Math.random()); s.stop(t + sure); }
   function ton(v, sure, f0, f1, tip = 'square', bek = 0) { const o = c.createOscillator(), t = c.currentTime + bek; o.type = tip; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + sure); o.connect(g(v, sure, t)); o.start(t); o.stop(t + sure); }
@@ -269,6 +274,7 @@ const Ses = (() => {
     patla: v => { patir(.95 * v, 1.2, 1100, 40); ton(.5 * v, .7, 95, 24, 'sine'); }, vur: v => patir(.22 * v, .07, 2400, 900, 'bandpass'), kalkan: v => ton(.1 * v, .16, 900, 420, 'sine'),
     al: () => { ton(.12, .1, 660, 880, 'sine'); ton(.12, .16, 990, 1320, 'sine', .07); }, tik: () => ton(.06, .05, 520, 440, 'triangle'), olmaz: () => ton(.1, .18, 190, 130, 'square'), alarm: () => { ton(.13, .22, 620, 480, 'square'); ton(.13, .22, 620, 480, 'square', .28); }, yanas: () => { patir(.3, .5, 500, 90); ton(.12, .5, 220, 330, 'sine'); }, yol: () => ton(.2, 1, 80, 420, 'sawtooth'),
   };
+  E.isin = E.lazer; E.kaya = E.carp = E.vur; E.kalkis = E.yanas; E.siyril = v => patir(.2 * v, .3, 500, 2400, 'bandpass');
   Object.assign(E, { alev: v => patir(.16 * v, .16, 900, 260), ark: v => { patir(.3 * v, .13, 6000, 1800, 'bandpass'); ton(.12 * v, .1, 1400, 200, 'sawtooth'); }, kilit: () => { ton(.08, .06, 880, 880, 'square'); ton(.08, .09, 1320, 1320, 'square', .08); }, nuk: v => { patir(1.2 * v, 2.6, 700, 30); ton(.7 * v, 2, 70, 18, 'sine'); }, siren: () => { for (let i = 0; i < 3; i++) ton(.12, .3, 200, 90, 'sawtooth', i * .34); } });
   // Müzik: yavaş akorlar ve tek tük tınlayan notalar, savaşta altına vuruş girer
   const AKOR = [[55, 82.4, 130.8, 196], [43.7, 87.3, 130.8, 220], [65.4, 98, 164.8, 246.9], [49, 73.4, 146.8, 220]], NOTA = [440, 523.3, 587.3, 659.3, 784, 880];
@@ -279,5 +285,5 @@ const Ses = (() => {
     if (Math.random() < (gerilim > .4 ? .3 : .38)) { const f = NOTA[Math.random() * 6 | 0]; nota(f, .035, .02, 2.6, 'sine', t); nota(f, .014, .02, 2.2, 'sine', t + .33); }
     if (gerilim > .4) { nota(A[0], .2 * gerilim, .01, .3, 'triangle', t); nota(A[0] * 2, .06 * gerilim, .01, .16, 'sawtooth', t + .21); }
   }
-  return { basla, cal(ad, v = 1) { if (!c || sesD < .01 || v < .03) return; const t = c.currentTime; if (t - (son[ad] || 0) < .035) return; son[ad] = t; E[ad]?.(v); }, motor(k) { if (c && motorG) { motorG.gain.setTargetAtTime(k * .16, c.currentTime, .1); motorF.frequency.setTargetAtTime(90 + k * 330, c.currentTime, .1); } }, duzey(a, b) { sesD = a * .7; muzD = b * .8; if (c) { ana.gain.setTargetAtTime(sesD, c.currentTime, .05); muz.gain.setTargetAtTime(muzD, c.currentTime, .05); } }, muzik, get acik() { return acik; } };
+  return { basla, cal(ad, v = 1) { if (!c || sesD < .01 || v < .03) return; const t = c.currentTime; if (t - (son[ad] || 0) < .035) return; son[ad] = t; if (!(ad == 'siyril' ? kayit('yol', GUC.siyril * v, 1.7) : GUC[ad] && kayit(ad, GUC[ad] * v, ad == 'nuk' ? .7 : 1))) return E[ad]?.(v); if (ad == 'barut') patir(.2 * v, .07, 3200, 500); if (ad == 'nuk') kayit('patla', .8 * v, .55); }, motor(k) { if (c && motorG) { motorG.gain.setTargetAtTime(k * .16, c.currentTime, .1); motorF.frequency.setTargetAtTime(90 + k * 330, c.currentTime, .1); motorS?.playbackRate.setTargetAtTime(.75 + k * .4, c.currentTime, .15); } }, duzey(a, b) { sesD = a * .7; muzD = b * .8; if (c) { ana.gain.setTargetAtTime(sesD, c.currentTime, .05); muz.gain.setTargetAtTime(muzD, c.currentTime, .05); } }, muzik, get acik() { return acik; } };
 })();

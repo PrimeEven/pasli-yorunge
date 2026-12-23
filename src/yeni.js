@@ -15,7 +15,7 @@ function cokluAtes(g, aci, w, taretMi) {
 function alevCiz(b) { const o = b.o / (b.w.omur || 1), r = Math.random; Sahne.ates.at(b.x, b.y, 0, b.vx * .35, b.vy * .35, 0, .16 + r() * .16, 2.5 + (1 - o) * 7, 5 + (1 - o) * 7, b.w.renk[0] * .34 * (.4 + o), b.w.renk[1] * .32 * o + .04, b.w.renk[2] * .5 * o, .8); }
 function arkVur(a, w) { // yıldırım, hedeften hedefe atlar
   const M = 165, L = [...gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5), ...kayalar.filter(k => !k.yok), ...(kusatma ? [varlik[kusatma.id]] : [])], aday = (x, y, m, f) => { let e = m, h = null; for (const g of L) if (!vurulan.includes(g) && f(g)) { const d = Math.hypot(g.x - x, g.y - y) - g.r; if (d < e) { e = d; h = g; } } return h; }, vurulan = [];
-  let x = ben.x + Math.cos(ben.a) * ben.R * .8, y = ben.y + Math.sin(ben.a) * ben.R * .8, n = w.hasar * (perkVar('oc') ? 2 : 1), h = hedefG && uzak(hedefG, ben) < M + hedefG.r ? hedefG : aday(x, y, M, g => Math.abs(fark(a, Math.atan2(g.y - ben.y, g.x - ben.x))) < .35); Ses.cal('ark', .8);
+  let x = ben.x + Math.cos(ben.a) * ben.R * .8, y = ben.y + Math.sin(ben.a) * ben.R * .8, n = w.hasar * (perkVar('oc') ? 2 : 1), h = aday(x, y, M, g => Math.abs(fark(a, Math.atan2(g.y - ben.y, g.x - ben.x))) < .35); Ses.cal('ark', .8);
   if (!h) { Sahne.simsek(x, y, x + Math.cos(a) * 70 + rast(-12, 12), y + Math.sin(a) * 70 + rast(-12, 12), w.renk); return; }
   for (let i = 0; i < 4 && h; i++) { Sahne.simsek(x, y, h.x, h.y, w.renk); Sahne.kivilcim(h.x, h.y, rast(0, TAU), w.renk, 5); vurulan.push(h); x = h.x; y = h.y; if (h.mal) kayaVur(h, n, ben, x, y); else hasarVer(h, n, ben, x, y); n *= .65; h = aday(x, y, 75, g => g.mal ? false : g.istasyon || dusman(g, ben)); }
 }
@@ -35,7 +35,7 @@ function kuyuGun(dt) {
   for (const k of kuyular) {
     k.o -= dt; k.t += dt; k.v -= dt; k.m.scale.setScalar(Math.min(7, k.t * 14, Math.max(.1, k.o * 14))); for (let i = 0; i < 3; i++) { const a = rast(0, TAU), r = rast(18, 60); Sahne.ates.at(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r, 0, -Math.cos(a) * r * 1.6 - Math.sin(a) * 34, -Math.sin(a) * r * 1.6 + Math.cos(a) * 34, 0, .55, 2.6, .5, .9, .28, 1.7, .9); }
     const vur = k.v <= 0; if (vur) { k.v = .3; Sahne.halka(k.x, k.y, 24, [.5, .15, .9], .4); }
-    for (const g of [ben, ...gemiler]) { if (g.yok || !(dusman(k.kim, g) || k.kim === ben && g === hedefG)) continue; const d = uzak(g, k); if (d > 135) continue; const q = (g === ben ? 55 : 150) * (1 - d / 150) * dt / Math.max(8, d); g.x += (k.x - g.x) * q; g.y += (k.y - g.y) * q; if (vur && d < 45 + g.r) hasarVer(g, k.h, k.kim, g.x, g.y); if (g.yok) break; }
+    for (const g of [ben, ...gemiler]) { if (g.yok || !dusman(k.kim, g)) continue; const d = uzak(g, k); if (d > 135) continue; const q = (g === ben ? 55 : 150) * (1 - d / 150) * dt / Math.max(8, d); g.x += (k.x - g.x) * q; g.y += (k.y - g.y) * q; if (vur && d < 45 + g.r) hasarVer(g, k.h, k.kim, g.x, g.y); if (g.yok) break; }
     if (k.o <= 0) { Sahne.sc.remove(k.m); Sahne.patla(k.x, k.y, 12, [2, .6, 3.4]); }
   } kuyular = kuyular.filter(k => k.o > 0);
 }
@@ -60,7 +60,6 @@ function kilitle() {
   const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben)), D_ = L.filter(g => dusman(g, ben)), S = D_.length ? D_ : L;
   if (hedefG && (!dk || S.length < 2)) return kilitAyar(null); if (!S.length) { bildir('Yakında kilitlenecek gemi yok.', 'uyari'); return Ses.cal('olmaz'); } kilitAyar(S[(S.indexOf(hedefG) + 1) % S.length]);
 }
-function sonrakiHedef() { hedefG = null; let e = 280; for (const g of gemiler) if (!g.yok && dusman(g, ben) && uzak(g, ben) < e) { e = uzak(g, ben); hedefG = g; } if (hedefG) Ses.cal('kilit'); }
 
 // ---- Aranma ve sabıka ----
 // D.ceza yıldızları belirler ve izini kaybettirince düşer. D.sabika ödenmemiş borçtur, ordular onu unutmaz.
