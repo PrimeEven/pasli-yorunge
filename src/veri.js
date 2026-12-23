@@ -195,8 +195,8 @@ const KRUVAZIYER = { ad: 'Kruvaziyer', m: 'kruvaziyer', govde: 1900, kalkan: 700
 // Haydut ve korsan gücü rastgele. şans, can çarpanı, hasar çarpanı, boy, ödül çarpanı
 const BELA = [ { s: .03, ad: 'Efsane', can: 9, hasar: 2.4, boy: 1.55, odul: 9 }, { s: .11, ad: 'Belalı', can: 3.6, hasar: 1.7, boy: 1.28, odul: 5 }, { s: .32, ad: 'Azılı', can: 1.8, hasar: 1.25, boy: 1.12, odul: 2 } ];
 const LAKAP = ['Kör Rıza', 'Demir Diş', 'Kanlı Selim', 'Yaralı Kurt', 'Deli Nuri', 'Kara Şahin', 'Jilet', 'Çengel Kemal', 'Azrail', 'Topal Baron'];
-const GENERAL = ['Korkmaz', 'Aydın', 'Volkov', 'Santos', 'Tanaka', 'Demirel', 'Okafor', 'Reyes', 'Lindqvist', 'Yıldırım'];
-const ISIMLER = ['Deniz', 'Ada', 'Mert', 'Elif', 'Bora', 'Selin', 'Kaan', 'Zeynep', 'Emre', 'Nil', 'Toprak', 'Yaman', 'Umut', 'Sibel', 'Rüzgâr', 'Ilgaz', 'Mira', 'Tuna', 'Doruk', 'Ece'];
+const GENERAL = ['Kravos', 'Tyrrek', 'Vandrel', 'Ostrak', 'Zhurin', 'Malgren', 'Okhar', 'Serrakis', 'Lindrax', 'Yorvek'];
+const ISIMLER = ['Taryk', 'Ilexa', 'Noveq', 'Sarvo', 'Quillan', 'Ondra', 'Jexa', 'Brannok', 'Velka', 'Ryzo', 'Mirax', 'Kordan', 'Thessa', 'Umbrik', 'Pyrana', 'Dexen', 'Luvek', 'Ashka', 'Orvik', 'Zenna'];
 const ROL = { pilot: { ad: 'Pilot', not: 'Boş gemini uçurur, seninkini çevikleştirir', f: 1.3 }, nisanci: { ad: 'Nişancı', not: 'Hasarı artırır', f: 1 }, muhendis: { ad: 'Mühendis', not: 'Uçarken onarır, kalkanı hızlı doldurur', f: 1.1 }, madenci: { ad: 'Madenci', not: 'Kayadan daha çok maden çıkarır', f: .8 } };
 
 MALLAR.altin = { ad: 'Altın cevheri', baz: 230 }; MALLAR.kristal = { ad: 'Kristal', baz: 360 };

@@ -57,6 +57,14 @@ node blender/parcalar.js parca.json
 DOKU=doku python blender/filo.py parca.json serce katir
 ```
 
+Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `+` gözü kapalı halini çizer.
+
+```bash
+pip install scikit-image scipy
+python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+ riza riza+ vale vale+
+python blender/portre_paket.py portre
+```
+
 Sesler `Arşiv.zip` içindeki Kenney paketlerinden geliyor. Zip'i `ses/ham` klasörüne açıp şu komutu çalıştırınca `src/sesler.js` yenilenir. `ffmpeg` gerekir.
 
 ```bash
