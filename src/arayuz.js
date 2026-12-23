@@ -256,6 +256,14 @@ const Arayuz = (() => {
 })();
 
 // ---- Düğmeler ----
+// Tarayıcı, ekranda başka parmak varken tıklama üretmez. Sol el çubuktayken sağ eldeki düğmeler bu yüzden parmak kalkınca elle tetiklenir.
+{ const P = new Map(), TUT = ['dAtes', 'dHizlan', 'dOzel']; let son = null;
+  addEventListener('pointerdown', e => { const b = e.pointerType != 'mouse' && e.target.closest?.('button'); if (!b || TUT.includes(b.id) || (e.isPrimary && !b.closest('#gosterge'))) return; P.set(e.pointerId, b); b.classList.add('bas'); }, true);
+  addEventListener('pointercancel', e => { P.get(e.pointerId)?.classList.remove('bas'); P.delete(e.pointerId); }, true);
+  addEventListener('pointerup', e => { const b = P.get(e.pointerId); if (!b) return; P.delete(e.pointerId); b.classList.remove('bas'); const r = b.getBoundingClientRect(), x = e.clientX, y = e.clientY; son = { x, y, z: performance.now() }; if (!b.disabled && r.width && x > r.left - 20 && x < r.right + 20 && y > r.top - 20 && y < r.bottom + 20) b.click(); }, true);
+  addEventListener('click', e => { if (e.isTrusted && e.detail && son && performance.now() - son.z < 600 && Math.hypot(e.clientX - son.x, e.clientY - son.y) < 30) { e.stopImmediatePropagation(); e.preventDefault(); son = null; } }, true); // aynı dokunuşun gecikmeli tıklaması ikinci kez sayılmasın
+  for (const t of ['touchmove', 'gesturestart']) document.addEventListener(t, e => { if (durum == 'ucus' && e.cancelable) e.preventDefault(); }, { passive: false }); // iki parmak sayfayı yakınlaştırmasın
+}
 const tik = (id, f) => $(id).addEventListener('click', e => { Ses.basla(); Ses.cal('tik'); if (durum == 'ucus') e.currentTarget.blur(); f(e); });
 tik('devamB', () => oyunaBasla(yukle() || yeniDurum())); tik('yeniB', () => { if (yukle() && !$('yeniB').dataset.emin) { $('yeniB').dataset.emin = 1; $('yeniB').textContent = 'Kaydı sil ve baştan başla'; return; } oyunaBasla(yeniDurum()); });
 tik('surdur', ucusaDon); tik('menuyeB', () => { kaydet(); location.reload(); }); tik('sonK', ucusaDon); tik('indirB', kayitIndir); tik('yukleB', () => $('kayitD').click()); $('kayitD').addEventListener('change', e => { const f = e.target.files[0]; if (f) kayitYukle(f); e.target.value = ''; });
