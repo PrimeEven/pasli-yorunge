@@ -1,0 +1,5 @@
+{
+  "name": "Paslı Yörünge", "short_name": "Paslı Yörünge", "lang": "tr", "start_url": "./", "scope": "./", "display": "fullscreen",
+  "background_color": "#101214", "theme_color": "#101214",
+  "icons": [{ "src": "simge.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

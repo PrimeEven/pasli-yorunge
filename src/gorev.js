@@ -1,0 +1,48 @@
+// ---- Hedefler: ilk uçuştan Dünya'yı geri almaya kadar oyuncuya yol gösterir ----
+// ad, ipucu (bilgisayar), ipucu (telefon, boşsa aynısı), ödül, ölçüm: [şimdi, gereken]
+const say = k => D.say[k] || 0, sahipSay = () => Object.values(D.sahip).filter(v => v == 'ben').length;
+const HEDEF = [
+  ['Gemini uçur', 'W ile ilerle, fareyle yön ver.', 'Ekranın sol yarısında parmağını sürükle.', 50, () => [say('yol'), 120]],
+  ['Üç hurda topla', 'Dünya çevresinde yüzen parçaların yanından geç.', '', 100, () => [say('sandik'), 3]],
+  ['Yörünge 7 istasyonuna yanaş', 'Sarı oku izle, yaklaşınca E tuşuna bas.', 'Sarı oku izle, yaklaşınca çıkan düğmeye dokun.', 100, () => [say('yanas'), 1]],
+  ['Pazarda bir şey sat', 'Pazarda her malın nerede ucuz olduğuna da bak.', '', 100, () => [say('sat'), 1]],
+  ['Bir iş al', 'İstasyondaki İşler sekmesine bak.', '', 100, () => [say('is'), 1]],
+  ['Aldığın işi bitir', 'Q ile hızlı yola gir, sarı oku izle.', 'Hızlı yol düğmesine dokun, sarı oku izle.', 300, () => [say('teslim'), 1]],
+  ['Bir haydut ya da korsan düşür', 'X ile kilitlen, sonra ateş et.', 'Düşmana dokunup kilitlen, sonra ateş et.', 300, () => [D.avlanan, 1]],
+  ['Yeni bir gemi al', 'Serçe 3.500 krediye tersanede.', '', 500, () => [D.filo.filter(f => f.g > 0).length, 1]],
+  ['Dört farklı istasyona uğra', 'Haritadan yer seç, fiyatları öğren.', '', 800, () => [Object.keys(D.ugra).length, 4]],
+  ['Ekibine birini al', 'İstasyondaki Ekip sekmesinde iş arayanlar var.', '', 800, () => [D.ekip.length, 1]],
+  ['On düşman düşür', 'Korsan bölgelerinde çok, Dünya çevresinde az.', '', 1500, () => [D.avlanan, 10]],
+  ['Bir dükkân satın al', 'İstasyondaki Mülk sekmesinde. Sen uçarken para kazandırır.', '', 2000, () => [Object.keys(D.dukkan).length, 1]],
+  ['Bir fraksiyona katıl', 'Mars Birliği ya da Dış Konsorsiyum istasyonlarında.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
+  ['Bir korsan patronunu düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
+  ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, İstasyonu kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
+  ['Aurea\'ya gir', 'VIP izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],
+  ['Fırtına ya da Hükümdar al', 'Dünya\'yı almak için büyük bir gemi lazım.', '', 60000, () => [D.filo.filter(f => f.g > 7).length, 1]],
+  ['Dünya\'yı geri al', 'Yörünge 7\'yi kuşat ve ordunun elinden al.', '', 250000, () => [D.sahip.dunya == 'ben' ? 1 : 0, 1]],
+];
+function hedefKur(d) { // eski kayıtlarda yapılmış işleri ödülsüz geçer
+  if (d.hedef != null) return; d.hedef = 0; if (d.zaman < 30) return; const e = D; D = d; d.hedef = 7; while (d.hedef < HEDEF.length && bittiMi(HEDEF[d.hedef])) d.hedef++; D = e;
+}
+const bittiMi = h => { const [a, b] = h[4](); return a >= b; };
+let hedefT = 0, sonKonum = null;
+function hedefGun(dt) {
+  if (sonKonum && ben) { const u = uzak(ben, sonKonum); if (u < 40) D.say.yol = say('yol') + u; } sonKonum = { x: ben.x, y: ben.y };
+  if ((hedefT -= dt) > 0) return; hedefT = .5; const h = HEDEF[D.hedef]; if (!h || !bittiMi(h)) return;
+  D.hedef++; D.kredi += h[3]; Ses.cal('al'); Ses.cal('kilit'); if (D.hedef == HEDEF.length) return sonAc();
+  bildir(`${h[0]}, tamam. ${para(h[3])} kredi kazandın.`, 'iyi'); kaydet();
+}
+function hedefYaz() { const h = HEDEF[D.hedef], e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
+const yazi = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+function sonAc() { D.temiz = 1; dunyaTemizle(); const s = D.zaman / 60 | 0; $('sonM').textContent = `Hurdadan bir gemiyle başladın, şimdi yörünge senin. İlk iş havayı temizlemek oldu. ${s > 59 ? `${s / 60 | 0} saat ${s % 60}` : s} dakika uçtun, ${para(D.avlanan)} düşman düşürdün, ${D.filo.length} gemin var.`; ac('son'); kaydet(); }
+function dunyaTemizle() { Sahne.dunyaRengi(!!D.temiz); }
+
+// ---- Ayarlar ----
+const AYARK = 'pasli-yorunge-ayar', ayar = Object.assign({ ses: 70, muzik: 60, grafik: 'oto', kamera: 1 }, (() => { try { return JSON.parse(localStorage.getItem(AYARK)); } catch { return null; } })());
+function ayarUygula(kaydetme) {
+  Ses.duzey(ayar.ses / 100, ayar.muzik / 100); Sahne.kalite(ayar.grafik); for (const k of ['ses', 'muzik']) $(k + 'A').value = ayar[k];
+  for (const b of document.querySelectorAll('[data-ayar]')) { const [k, v] = b.dataset.ayar.split('.'); b.setAttribute('aria-pressed', String(ayar[k]) == v.replace(',', '.')); }
+  if (!kaydetme) try { localStorage.setItem(AYARK, JSON.stringify(ayar)); } catch {}
+}
+function kayitIndir() { kaydet(); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([localStorage.getItem(KAYIT)], { type: 'application/json' })); a.download = 'pasli-yorunge-kayit.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+async function kayitYukle(f) { const n = $('kayitN'); try { const d = JSON.parse(await f.text()); if (d.v !== 1 || !GEMILER[d.gemi] || typeof d.kredi != 'number') throw 0; const e = gocet(Object.assign(yeniDurum(), d)); oyunaBasla(e); bildir('Kayıt yüklendi.', 'iyi'); n.textContent = ''; } catch { n.textContent = 'Bu dosya bir Paslı Yörünge kaydı değil.'; } }

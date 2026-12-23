@@ -1,7 +1,8 @@
 // ---------- 3D modeller. İleri yön +X, yukarı (kameraya doğru) +Z ----------
 const Modeller = (() => {
   const T = THREE, cache = {};
-  const rnd = (s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x6D2B79F5 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296))(77);
+  let tohum = 77; const rnd = () => (tohum = Math.imul(tohum ^ tohum >>> 15, 2246822519) + 0x6D2B79F5 | 0, ((tohum ^ tohum >>> 13) >>> 0) / 4294967296); // her tarif aynı tohumdan başlar, Blender modeliyle ışıklar tutar
+  let camK = 1; // kokpit parıltısı
   let P, L, N, G; // parçalar, ışıklar, motorlar, namlular
 
   function ekle(list, geo, renk, x, y, z, rx = 0, ry = 0, rz = 0, kir = .1) {
@@ -21,7 +22,7 @@ const Modeller = (() => {
       ekle(P, new T.ExtrudeGeometry(sh, { depth: kal, bevelEnabled: true, bevelSize: .12, bevelThickness: .1, bevelSegments: 1 }), r, 0, 0, z - kal / 2);
     }
   }
-  const cam = (x, y, z, a, b, c, r = '#7fd8ff') => { const g = new T.SphereGeometry(1, 10, 7); g.scale(a, b, c); ekle(P, g, '#101820', x, y, z); const h = new T.SphereGeometry(1, 8, 5); h.scale(a * .7, b * .45, c * .5); ekle(L, h, r, x + a * .15, y, z + c * .6); };
+  const cam = (x, y, z, a, b, c, r = '#7fd8ff') => { const g = new T.SphereGeometry(1, 10, 7); g.scale(a, b, c); ekle(P, g, '#101820', x, y, z); const h = new T.SphereGeometry(1, 8, 5); h.scale(a * .7, b * .45, c * .5); ekle(L, h, new T.Color(r).multiplyScalar(camK), x + a * .15, y, z + c * .6); };
   const isik = (x, y, z, a, b, c, r) => ekle(L, new T.BoxGeometry(a, b, c), r, x, y, z);
   const motor = (x, y, z, r, renk = '#ff9a4a', boy = 1) => {
     tup(x + r * .5, y, z, r * .8, r * 1.12, r * 1.6, '#2b2a2a');
@@ -247,14 +248,17 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
   // Blender'dan gelen modeller: geometri ve dokular src/model-*.js içinde
   const hazirYap = { hurda() { isik(1.95, .3, 1.16, .1, .1, .06, '#ffc36b'); isik(1.95, -.3, 1.16, .1, .1, .06, '#ffc36b'); isik(3.74, .36, -.06, .08, .16, .12, '#fff0c8'); isik(3.74, -.16, -.06, .08, .16, .12, '#fff0c8'); isik(-.4, 4.2, .1, .3, .1, .14, '#ff4030'); isik(-1.12, -3.02, .02, .24, .1, .12, '#50ff70'); motor(-2.65, .55, 0, .75, '#ff8a3a', .9); motor(-2.5, -.75, -.1, .47, '#ff6a2a', .7); G.push([4.9, -.75]); } };
   // kenar piksellerinde bozulan ışık hesabı ekranda titreme yapmasın
-  const temizle = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if(!(dot(outgoingLight,vec3(1.))>=0.&&dot(outgoingLight,vec3(1.))<1e4))outgoingLight=diffuseColor.rgb*.3;\n#include <opaque_fragment>'); };
+  let bekleyen = 0, bekle = () => {};
+  // bütün dokular açılınca biter, böylece hiçbir gemi ilk karede karanlık görünmez
+  const hazirla = () => new Promise(ok => { for (const k in globalThis.MODEL3D || {}) hazir[k]; bekle = n => n || ok(); bekle(bekleyen); setTimeout(ok, 8000); });
+  const temizle = s => { s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=max(roughnessFactor,.3);'); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if(!(dot(outgoingLight,vec3(1.))>=0.&&dot(outgoingLight,vec3(1.))<1e4))outgoingLight=diffuseColor.rgb*.3;\noutgoingLight=min(outgoingLight,vec3(1.6));\n#include <opaque_fragment>'); };
   function hazirCoz(m) {
     const oku = (s, K) => new K(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), g = new T.BufferGeometry(), p = Float32Array.from(oku(m.p, Int16Array), v => v / 32767 * m.olcek);
     g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(oku(m.n, Int8Array), v => v / 127), 3)); g.setAttribute('uv', new T.BufferAttribute(oku(m.u, Uint16Array), 2, true)); g.setIndex(new T.BufferAttribute(oku(m.i, Uint16Array), 1));
-    const doku = (s, renkli) => { const t = new T.TextureLoader().load('data:image/webp;base64,' + s); if (renkli) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }, orm = doku(m.orm);
+    const doku = (s, renkli) => { const t = new T.TextureLoader().load('data:image/webp;base64,' + s, () => bekle(--bekleyen)); bekleyen++; if (renkli) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }, orm = doku(m.orm);
     const mat = new T.MeshStandardMaterial({ map: doku(m.renk, 1), normalMap: doku(m.normal), roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, envMapIntensity: 1.1 }); mat.onBeforeCompile = temizle; mat.customProgramCacheKey = () => 'hazir'; return { geo: g, mat };
   }
-  const hazir = {}; for (const k in globalThis.MODEL3D || {}) hazir[k] = hazirCoz(MODEL3D[k]);
+  const hazir = new Proxy({}, { get: (o, k) => o[k] ||= globalThis.MODEL3D?.[k] && hazirCoz(MODEL3D[k]) }); // her model ilk kullanıldığında açılır
   function hazirBoya(ad, r) { // boya yalnız boyalı yerlere işler, pas ve çıplak metal kalır
     const a = ad + r, h = hazir[ad]; if (!r) return h.mat; if (boyali[a]) return boyali[a]; const m = h.mat.clone(), c = new T.Color(r);
     m.onBeforeCompile = s => { temizle(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nfloat lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.3+lm*2.2),.85*texture2D(roughnessMap,vMapUv).r);`); };
@@ -263,7 +267,7 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
 
   function tarif(ad) {
     if (cache[ad]) return cache[ad];
-    P = []; L = []; N = []; G = []; (hazir[ad] ? hazirYap : C)[ad]();
+    tohum = 77; P = []; L = []; N = []; G = []; camK = hazir[ad] ? .16 : 1; (hazir[ad] && hazirYap[ad] || C[ad])();
     const govde = hazir[ad] ? hazir[ad].geo : birlestir(P), isikG = L.length ? birlestir(L, 1) : null;
     let R = 0; for (const [i, v] of govde.attributes.position.array.entries()) if (i % 3 < 2) R = Math.max(R, Math.abs(v));
     return cache[ad] = { govde, isik: isikG, alev: N.length ? alevGeo(N) : null, motor: N, namlu: G.length ? G : [[R, 0]], R };
@@ -282,5 +286,5 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
     if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };
   }
-  return { yap, tarif, govdeMat };
+  return { yap, tarif, govdeMat, hazirla };
 })();

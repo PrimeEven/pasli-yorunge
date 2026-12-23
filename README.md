@@ -2,7 +2,11 @@
 
 Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, bir fraksiyona katıl, gezegen ele geçir. Korsan patronlarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
 
+![Paslı Yörünge](kapak.jpg)
+
 **[Oyunu aç](https://primeeven.github.io/pasli-yorunge/)**
+
+Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tarayıcında durur, duraklatma ekranından dosya olarak indirebilirsin.
 
 İstersen `index.html` dosyasını indirip tarayıcıda da açabilirsin.
 
@@ -34,7 +38,7 @@ Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` 
 node birlestir.js
 ```
 
-Paslı Teneke'nin modeli Blender ile üretiliyor. `blender/hurda.py` dosyasını değiştirdikten sonra modeli yenile, ardından yukarıdaki komutu çalıştır.
+Gemi ve istasyon modelleri Blender ile üretiliyor. Paslı Teneke `blender/hurda.py` dosyasında. Diğerleri `src/modeller.js` içindeki tariflerden `blender/filo.py` ile çıkıyor. Bu komut için [Poly Haven](https://polyhaven.com) sitesinden `rusty_metal_02` ve `metal_plate_02` dokularını 1k jpg olarak `doku` klasörüne indir.
 
 ```bash
 pip install bpy pillow
@@ -44,4 +48,12 @@ pip install bpy pillow
 python blender/hurda.py
 ```
 
-3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi kullanıldı.
+```bash
+node blender/parcalar.js parca.json
+```
+
+```bash
+DOKU=doku python blender/filo.py parca.json serce katir
+```
+
+3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi, metal yüzeyler için [Poly Haven](https://polyhaven.com) dokuları (CC0) kullanıldı.

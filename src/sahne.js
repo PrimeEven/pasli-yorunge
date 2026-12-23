@@ -23,7 +23,7 @@ const Sahne = (() => {
   const son = new T.ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, hiz: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform sampler2D tDiffuse;uniform float t,hiz;varying vec2 u;
 void main(){vec2 d=u-.5;float r=dot(d,d);vec2 k=d*r*(.003+hiz*.045);vec3 c=vec3(texture2D(tDiffuse,u+k).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-k).b);
 c=vec3(c.r>=0.?min(c.r,1.):0.,c.g>=0.?min(c.g,1.):0.,c.b>=0.?min(c.b,1.):0.);c=mix(c,c*c*(3.-2.*c),.28);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.14);c+=(1.-l)*vec3(-.004,.002,.012);c*=1.-r*.62;c+=(fract(sin(dot(u*vec2(1920.,1080.)+t,vec2(12.9898,78.233)))*43758.5)-.5)*.018;gl_FragColor=vec4(c,1.);}` }); comp.addPass(son);
-  let W = 1, H = 1, oran = Math.min(devicePixelRatio || 1, 2);
+  let W = 1, H = 1, oran = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.6 : 2);
   function boyut() { W = innerWidth; H = innerHeight; ren.setPixelRatio(oran); ren.setSize(W, H, false); comp.setPixelRatio(oran); comp.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); olc.value = H * oran / (2 * Math.tan(cam.fov * Math.PI / 360)); }
   const olc = { value: 500 };
 
@@ -58,6 +58,9 @@ else if(tur==6){float k=fbm(p*1.9+3.3)+.22*(m-.5);float ks=smoothstep(.505,.52,k
  c=mix(deniz,kara,ks);c=mix(c,vec3(.93,.88,.7),(1.-smoothstep(.0,.012,abs(k-.512)))*.8);c=mix(c,vec3(.95,.97,1.),smoothstep(1.25,1.36,abs(la)+m*.2));a=ks*smoothstep(.5,.62,fbm(p*16.))*smoothstep(.45,.65,fbm(p*70.));}
 else if(tur==9){float y=p.y*5.+(fbm(p*vec3(2.,7.,2.))-.5)*1.1;c=mix(vec3(.10,.22,.62),vec3(.28,.52,.90),.5+.5*sin(y*2.1));c=mix(c,vec3(.80,.90,1.),smoothstep(.62,.78,fbm(p*vec3(3.,22.,3.)+5.))*.7);vec2 g=vec2(lo-.3,(la-.3)*1.9);c=mix(c,vec3(.05,.10,.36),(1.-smoothstep(.14,.24,length(g)))*.85);}
 else if(tur==10){c=mix(vec3(.80,.68,.30),vec3(.58,.38,.16),smoothstep(.35,.65,m));c=mix(c,vec3(.16,.12,.10),smoothstep(.55,.66,n));float v=abs(fbm(p*5.+2.)-.5);a=(1.-smoothstep(.0,.035,v))*smoothstep(.45,.6,n);c=mix(c,vec3(.9,.25,.05),a);}
+else if(tur==11){float k=texture2D(kita,u+(vec2(ince,fbm(p*26.+9.))-.5)*.006).r,e=abs(la);
+ vec3 deniz=mix(vec3(.02,.10,.30),vec3(.04,.26,.48),smoothstep(.35,.7,m));vec3 kara=mix(vec3(.16,.36,.13),vec3(.34,.46,.20),smoothstep(.35,.65,m));kara=mix(kara,vec3(.76,.62,.38),(1.-smoothstep(.12,.22,abs(e-.42)))*smoothstep(.36,.56,n));
+ kara=mix(kara,vec3(.93,.95,.97),smoothstep(1.08,1.2,e+m*.2));c=mix(deniz,kara,smoothstep(.35,.65,k))+smoothstep(.1,.5,k)*(1.-smoothstep(.5,.9,k))*vec3(.0,.12,.12);a=smoothstep(.5,.8,k)*smoothstep(.56,.70,fbm(p*14.+2.))*smoothstep(.45,.7,fbm(p*60.));}
 else if(tur==7){float w=fbm(p*vec3(2.6,4.2,2.6)+fbm(p*4.)*1.6);a=smoothstep(.50,.80,w)*.85;c=mix(vec3(.55,.42,.24),vec3(.78,.68,.48),smoothstep(.5,.8,w));}
 else {float w=fbm(p*vec3(3.,5.,3.)+fbm(p*5.)*1.4);a=smoothstep(.52,.74,w)*.9;c=vec3(1.);}
 gl_FragColor=vec4(c,a);}`;
@@ -86,7 +89,7 @@ float f=pow(1.-clamp(dot(n,v),0.,1.),2.6);s+=hava*f*(gun*.75+.03)+hava*exp(-nl*n
         fragmentShader: GURULTU + 'uniform float r;varying vec3 p;void main(){float d=length(p.xy)/r;float b=n3(vec3(d*38.,0,0))*.6+n3(vec3(d*140.,3.,0))*.4;float a=smoothstep(1.3,1.36,d)*(1.-smoothstep(2.18,2.25,d))*(.25+.75*b);a*=1.-.9*smoothstep(1.86,1.88,d)*(1.-smoothstep(1.93,1.95,d));gl_FragColor=vec4(mix(vec3(.45,.35,.22),vec3(.95,.85,.66),b)*.8,a*.85);}' }));
       rg.rotation.set(-1.02, .28, 0); grup.add(rg);
     }
-    sc.add(grup); gezegenler.push({ ...g, grup, tut: grup.position.clone() });
+    sc.add(grup); gezegenler.push({ ...g, grup, mat, tut: grup.position.clone() });
   }
 
   // --- Arka plan ---
@@ -235,19 +238,26 @@ void main(){vec2 w=smoothstep(.55,1.,u);gl_FragColor=mix(mix(bul(u),bul(u-vec2(1
   }
   // --- Yavaş makinede kaliteyi kendiliğinden düşür ---
   let yavas = 0, kademe = 0;
-  function performans(dt) { yavas = dt > .026 ? yavas + dt : Math.max(0, yavas - dt * 2); if (yavas > 2.5 && kademe < 4) { yavas = 0; kademe++; if (kademe == 1) gun.castShadow = false; if (kademe == 1) oran = Math.min(oran, 1.25); if (kademe == 2) oran = 1; if (kademe == 3) bloom.enabled = false; if (kademe == 4) oran = .7; boyut(); } }
-  return { ren, sc, cam, kur, boyut, guncelle, ciz: () => comp.render(), ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get W() { return W; }, get H() { return H; } };
+  let temizD = null; const eskiD = {};
+  function dunyaRengi(temiz) { // oyunun sonunda Dünya yeniden mavi olur
+    const g = gezegenler.find(q => q.id == 'dunya'), u = g.mat.uniforms, h = g.grup.children.map(m => m.material?.uniforms?.h?.value).find(Boolean); if (!eskiD.d) Object.assign(eskiD, { d: u.d.value, b: u.b.value, hava: u.hava.value.clone(), sehir: u.sehir.value.clone() });
+    if (temiz) temizD ||= { d: gezDoku(11), b: gezDoku(8), hava: new T.Vector3(.35, .65, 1.3), sehir: new T.Vector3(2.4, 1.9, 1) }; const k = temiz ? temizD : eskiD; u.d.value = k.d; u.b.value = k.b; u.hava.value.copy(k.hava); h?.copy(k.hava); u.sehir.value.copy(k.sehir); u.kirli.value = temiz ? 0 : 1; u.su.value = temiz ? 1 : 0;
+  }
+  // oto: yavaşlarsa kendisi düşürür, hizli: baştan hafif, yuksek: hiç düşürmez
+  let mod = 'oto'; const ORAN = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.6 : 2);
+  function kalite(m) { if (m == mod && m != 'hizli') return; mod = m; kademe = yavas = 0; gun.castShadow = m != 'hizli'; bloom.enabled = true; oran = m == 'hizli' ? Math.min(1, ORAN) : ORAN; boyut(); }
+  function performans(dt) { if (mod != 'oto') return; yavas = dt > .026 ? yavas + dt : Math.max(0, yavas - dt * 2); if (yavas > 2.5 && kademe < 4) { yavas = 0; kademe++; if (kademe == 1) gun.castShadow = false; if (kademe == 1) oran = Math.min(oran, 1.25); if (kademe == 2) oran = 1; if (kademe == 3) bloom.enabled = false; if (kademe == 4) oran = .7; boyut(); } }
+  return { ren, sc, cam, kur, boyut, guncelle, ciz: () => comp.render(), ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, kalite, dunyaRengi, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get W() { return W; }, get H() { return H; } };
 })();
 
 // ---------- Ses ----------
 const Ses = (() => {
-  let c, ana, gur, motorG, motorF, acik = true, son = {};
+  let muz, sesD = .5, muzD = .5, akT = 0, akN = 0, gerilim = 0; let c, ana, gur, motorG, motorF, acik = true, son = {};
   function basla() {
     if (c) { c.resume?.(); return; } try {
-      c = new (window.AudioContext || webkitAudioContext)(); ana = c.createGain(); ana.gain.value = acik ? .5 : 0; const k = c.createDynamicsCompressor(); ana.connect(k); k.connect(c.destination);
+      c = new (window.AudioContext || webkitAudioContext)(); ana = c.createGain(); ana.gain.value = sesD; muz = c.createGain(); muz.gain.value = muzD; const k = c.createDynamicsCompressor(); ana.connect(k); muz.connect(k); k.connect(c.destination);
       gur = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = gur.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       const s = c.createBufferSource(); s.buffer = gur; s.loop = true; motorF = c.createBiquadFilter(); motorF.type = 'lowpass'; motorF.frequency.value = 120; motorG = c.createGain(); motorG.gain.value = 0; s.connect(motorF); motorF.connect(motorG); motorG.connect(ana); s.start();
-      const pg = c.createGain(); pg.gain.value = .035; pg.connect(ana); for (const f of [55, 82.4, 110.3, 164.8]) { const o = c.createOscillator(), l = c.createOscillator(), g = c.createGain(), lg = c.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.value = .5; l.frequency.value = .03 + Math.random() * .06; lg.gain.value = .5; l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(pg); o.start(); l.start(); }
     } catch { c = null; }
   }
   function g(v, sure, t = c.currentTime) { const q = c.createGain(); q.gain.setValueAtTime(v, t); q.gain.exponentialRampToValueAtTime(.0008, t + sure); q.connect(ana); return q; }
@@ -260,5 +270,14 @@ const Ses = (() => {
     al: () => { ton(.12, .1, 660, 880, 'sine'); ton(.12, .16, 990, 1320, 'sine', .07); }, tik: () => ton(.06, .05, 520, 440, 'triangle'), olmaz: () => ton(.1, .18, 190, 130, 'square'), alarm: () => { ton(.13, .22, 620, 480, 'square'); ton(.13, .22, 620, 480, 'square', .28); }, yanas: () => { patir(.3, .5, 500, 90); ton(.12, .5, 220, 330, 'sine'); }, yol: () => ton(.2, 1, 80, 420, 'sawtooth'),
   };
   Object.assign(E, { alev: v => patir(.16 * v, .16, 900, 260), ark: v => { patir(.3 * v, .13, 6000, 1800, 'bandpass'); ton(.12 * v, .1, 1400, 200, 'sawtooth'); }, kilit: () => { ton(.08, .06, 880, 880, 'square'); ton(.08, .09, 1320, 1320, 'square', .08); }, nuk: v => { patir(1.2 * v, 2.6, 700, 30); ton(.7 * v, 2, 70, 18, 'sine'); }, siren: () => { for (let i = 0; i < 3; i++) ton(.12, .3, 200, 90, 'sawtooth', i * .34); } });
-  return { basla, cal(ad, v = 1) { if (!c || !acik || v < .03) return; const t = c.currentTime; if (t - (son[ad] || 0) < .035) return; son[ad] = t; E[ad]?.(v); }, motor(k) { if (c && motorG) { motorG.gain.setTargetAtTime(k * .16, c.currentTime, .1); motorF.frequency.setTargetAtTime(90 + k * 330, c.currentTime, .1); } }, degis() { acik = !acik; if (c) ana.gain.value = acik ? .5 : 0; return acik; }, get acik() { return acik; } };
+  // Müzik: yavaş akorlar ve tek tük tınlayan notalar, savaşta altına vuruş girer
+  const AKOR = [[55, 82.4, 130.8, 196], [43.7, 87.3, 130.8, 220], [65.4, 98, 164.8, 246.9], [49, 73.4, 146.8, 220]], NOTA = [440, 523.3, 587.3, 659.3, 784, 880];
+  function nota(f, v, gir, sure, tip, t) { const o = c.createOscillator(), q = c.createGain(), l = c.createBiquadFilter(); o.type = tip; o.frequency.value = f; o.detune.value = Math.random() * 10 - 5; l.type = 'lowpass'; l.frequency.value = tip == 'sawtooth' ? 520 : 2600; q.gain.setValueAtTime(.0001, t); q.gain.linearRampToValueAtTime(v, t + gir); q.gain.setTargetAtTime(.0001, t + gir + sure * .3, sure * .28); o.connect(l); l.connect(q); q.connect(muz); o.start(t); o.stop(t + gir + sure * 1.7); }
+  function muzik(savas, dt) {
+    if (!c || c.state != 'running' || muzD < .01) return; gerilim += ((savas ? 1 : 0) - gerilim) * Math.min(1, dt * .8); if (c.currentTime < akT) return; const t = Math.max(akT, c.currentTime) + .05, A = AKOR[(akN >> 3) % 4], s = akN++ % 8; akT = t + (gerilim > .4 ? .42 : 1.05) - .05;
+    if (s == 0) A.forEach((f, i) => nota(f, [.13, .075, .05, .035][i], gerilim > .4 ? .6 : 2.4, gerilim > .4 ? 3.6 : 8, i < 2 ? 'triangle' : 'sawtooth', t));
+    if (Math.random() < (gerilim > .4 ? .3 : .38)) { const f = NOTA[Math.random() * 6 | 0]; nota(f, .035, .02, 2.6, 'sine', t); nota(f, .014, .02, 2.2, 'sine', t + .33); }
+    if (gerilim > .4) { nota(A[0], .2 * gerilim, .01, .3, 'triangle', t); nota(A[0] * 2, .06 * gerilim, .01, .16, 'sawtooth', t + .21); }
+  }
+  return { basla, cal(ad, v = 1) { if (!c || sesD < .01 || v < .03) return; const t = c.currentTime; if (t - (son[ad] || 0) < .035) return; son[ad] = t; E[ad]?.(v); }, motor(k) { if (c && motorG) { motorG.gain.setTargetAtTime(k * .16, c.currentTime, .1); motorF.frequency.setTargetAtTime(90 + k * 330, c.currentTime, .1); } }, duzey(a, b) { sesD = a * .7; muzD = b * .8; if (c) { ana.gain.setTargetAtTime(sesD, c.currentTime, .05); muz.gain.setTargetAtTime(muzD, c.currentTime, .05); } }, muzik, get acik() { return acik; } };
 })();
