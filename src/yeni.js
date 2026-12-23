@@ -90,7 +90,7 @@ const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
 function bolgeBuyuk(b) {
   const n = b.sev, uygun = () => { for (let i = 0; i < 12; i++) { const a = rast(0, TAU), r = b.r * rast(.45, .8), p = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r }; if (uzak(p, ben) > 330 && uzak(p, ben) < 900) return p; } };
   if (patronVar(n) && !gemiler.some(g => g.patron !== undefined) && uzak(ben, b) < b.r * .85) { const p = uygun(); if (!p) return; const t = PATRON[n], g = gemiEkle('korsan', { ...t, ad: t.gemi }, p.x, p.y, rast(0, TAU), { ev: { ...p, r: 170 }, patron: n, unvan: t.ad, seviye: 3, hk: 1.2, boya: t.boya, ozT: 7 }); g.boy = n == 2 ? 1.35 : 1.1; g.R *= g.boy; g.r *= g.boy; gemiler.push(g); koruma(g, 2 + n); return; }
-  if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvaziyeri', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
+  if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvazörü', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
 }
 function koruma(g, n) { for (let i = 0; i < n; i++) { const a = rast(0, TAU), L = TIPLER.korsan.filter(q => q.sv <= Math.max(bolge(g)?.sev * 1.6 || 0, D.gemi)); gemiler.push(gemiEkle('korsan', sec(L), g.x + Math.cos(a) * (g.R + 18), g.y + Math.sin(a) * (g.R + 18), a, { ev: g.ev })); } }
 function patronGun(dt) {
@@ -104,7 +104,7 @@ function patronGun(dt) {
     else for (let i = 0; i < 6 + n * 2; i++) at(g.a + (i % 2 ? 1 : -1) * (.6 + i * .16), KALIP[2]); Ses.cal('ray', sinirla(1 - d / 400, 0, .8));
   }
 }
-function patronDustu(g) { D.patron[g.patron] = D.zaman; for (let i = 0; i < 12; i++) sandik(g.x + rast(-8, 8), g.y + rast(-8, 8), sec(['eser', 'luks', 'kristal', 'altin', 'silah']), 2 + g.patron * 2, 22, 120); Sahne.halka(g.x, g.y, 170, [1.6, .8, .3], 1.7); Sahne.sars(1.2); setTimeout(() => bildir(`${g.unvan} devrildi. Yükü etrafa saçıldı.`, 'iyi'), 700); }
+function patronDustu(g) { D.patron[g.patron] = D.zaman; for (let i = 0; i < 12; i++) sandik(g.x + rast(-8, 8), g.y + rast(-8, 8), sec(['eser', 'luks', 'kristal', 'altin', 'silah']), 2 + g.patron * 2, 22, 120); Sahne.halka(g.x, g.y, 170, [1.6, .8, .3], 1.7); Sahne.sars(1.2); setTimeout(() => bildir(`${g.unvan} düşürüldü. Yükü etrafa saçıldı.`, 'iyi'), 700); }
 
 // ---- Güneş, kara delik, kuyruklu yıldız, mezarlık ----
 function yerGun(dt) {

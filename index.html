@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Paslı Yörünge</title>
-<meta name="claude:search" content="Paslı Yörünge, Türkçe bir uzay oyunu. Kirli Dünya yörüngesinde hurda bir gemiyle başlanır, it dalaşına girilir, gezegenler arasında ticaret yapılır ve on farklı gemi satın alınır. Filo kurulur, eleman alınır, fraksiyonlara katılıp gezegenler ele geçirilir. Üstten görünen 2D oynanış, 3D gemiler ve gezegenler. Uzay ticaret ve savaş oyunu, Escape Velocity ve Freelancer benzeri.">
+<meta name="claude:search" content="Paslı Yörünge, Türkçe bir uzay oyunu. Kirli Dünya yörüngesinde hurda bir gemiyle başlanır, it dalaşına girilir, gezegenler arasında ticaret yapılır ve on farklı gemi satın alınır. Filo kurulur, ekip toplanır, fraksiyonlara katılıp gezegenler ele geçirilir. Üstten görünen 2D oynanış, 3D gemiler ve gezegenler. Uzay ticaret ve savaş oyunu, Escape Velocity ve Freelancer benzeri.">
 <meta name="description" content="Hurdadan bir gemiyle başla, ticaret yap, korsanlarla savaş, Dünya'yı geri al. Tarayıcıda oynanan uzay oyunu.">
 <meta property="og:title" content="Paslı Yörünge"><meta property="og:description" content="Hurdadan bir gemiyle başla, Dünya'yı geri al."><meta property="og:image" content="https://primeeven.github.io/pasli-yorunge/kapak.jpg"><meta property="og:url" content="https://primeeven.github.io/pasli-yorunge/"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="simge.png"><link rel="apple-touch-icon" href="simge.png"><link rel="manifest" href="uygulama.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101214">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -130,21 +130,21 @@ body:not(.dokun) #sagalt #perkB{width:auto;min-width:76px;padding-inline:8px}@me
   <div id="ustalan"><div id="solust"><div id="yer"></div><div><span>Kredi</span><b id="kredi"></b></div><div><span>Ambar</span><b id="yuk"></b></div><p id="hedef" hidden><b id="hedefA"></b><span id="hedefI"></span></p>
     <section id="aranma" hidden><div id="yildizlar"></div><small id="cezaA"></small><b id="cezaM"></b><div class="dugmeler"><button id="odeB">Cezayı öde</button><button id="teslimB" class="ikinci">Teslim ol</button></div><button id="cezaB" aria-label="Ceza seçenekleri"></button></section></div>
   <div id="olay"></div><div id="bildir" role="status"></div>
-  <div id="sagust"><button id="radarB" aria-label="Haritayı aç"></button><button id="mYol">Hızlı yol</button><button id="mDur" aria-label="Duraklat"><i></i><i></i></button></div></div>
+  <div id="sagust"><button id="radarB" aria-label="Haritayı aç"></button><button id="mYol">Hızlı seyir</button><button id="mDur" aria-label="Duraklat"><i></i><i></i></button></div></div>
   <div id="eylem"><button id="istem" hidden><span id="istemM"></span><span id="istemK">E</span></button><button id="kusatB" hidden><span id="kusatA"></span><kbd>G</kbd></button></div>
-  <div id="barlar"><span>Kalkan</span><div><i id="bKalkan"></i></div><span>Gövde</span><div><i id="bGovde"></i></div><span>Isı</span><div><i id="bIsi"></i></div><span>İtki</span><div><i id="bEnerji"></i></div><span id="mermiA">Mermi</span><b id="mermiS"></b><b id="hiz"></b></div>
+  <div id="barlar"><span>Kalkan</span><div><i id="bKalkan"></i></div><span>Gövde</span><div><i id="bGovde"></i></div><span>Isı</span><div><i id="bIsi"></i></div><span>Turbo</span><div><i id="bEnerji"></i></div><span id="mermiA">Mermi</span><b id="mermiS"></b><b id="hiz"></b></div>
     <div id="dokunma"><button id="dOzel" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 3 4 6 4 9v5H8v-5c0-3 1-6 4-9ZM8 13l-3 5h3M16 13l3 5h-3M12 19v3"/></svg><span id="dOzelA"></span></button><button id="dHizlan"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7M5 19l7-7 7 7"/></svg><span>Hızlan</span></button><button id="dAtes"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg><span>Ateş</span><small id="dMermi"></small></button><div id="cubukY"><i></i></div></div>
-  <div id="sagalt"><span id="ozelB" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 3 4 6 4 9v5H8v-5c0-3 1-6 4-9ZM8 13l-3 5h3M16 13l3 5h-3M12 19v3"/></svg><b id="ozelN"></b><span id="ozelA"></span><kbd>Sağ tık</kbd></span><button id="kilitB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M12 11v2"/></svg><span id="kilitA"></span><kbd>X</kbd></button><button id="perkB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8Z"/></svg><b id="perkN"></b><span id="perkA"></span><kbd>F</kbd></button><button id="yolB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M12 5l7 7-7 7"/></svg><span>Hızlı yol</span><kbd>Q</kbd></button><button id="haritaB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg><span>Harita</span><kbd>M</kbd></button><button id="durB" aria-label="Duraklat"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Dur</span><kbd>Esc</kbd></button></div>
+  <div id="sagalt"><span id="ozelB" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 3 4 6 4 9v5H8v-5c0-3 1-6 4-9ZM8 13l-3 5h3M16 13l3 5h-3M12 19v3"/></svg><b id="ozelN"></b><span id="ozelA"></span><kbd>Sağ tık</kbd></span><button id="kilitB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M12 11v2"/></svg><span id="kilitA"></span><kbd>X</kbd></button><button id="perkB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8Z"/></svg><b id="perkN"></b><span id="perkA"></span><kbd>F</kbd></button><button id="yolB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l7 7-7 7M12 5l7 7-7 7"/></svg><span>Hızlı seyir</span><kbd>Q</kbd></button><button id="haritaB"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></svg><span>Harita</span><kbd>M</kbd></button><button id="durB" aria-label="Duraklat"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Duraklat</span><kbd>Esc</kbd></button></div>
 </div>
 <div id="cubuk" hidden><i></i></div>
 
-<div class="ekran" id="menu" hidden><div><h1>Paslı Yörünge</h1><p>Dünya bitti. Elinde hurdadan bir gemi ve 500 kredi var.</p><div class="dugmeler"><button id="devamB">Oyuna başla</button><button id="yeniB" class="ikinci" hidden>Baştan başla</button></div></div></div>
+<div class="ekran" id="menu" hidden><div><h1>Paslı Yörünge</h1><p>Dünya yaşanmaz halde. Elinde hurdadan bir gemi ve 500 kredi var.</p><div class="dugmeler"><button id="devamB">Oyuna başla</button><button id="yeniB" class="ikinci" hidden>Baştan başla</button></div></div></div>
 
-<div class="ekran orta" id="duraklat" hidden><div><h2>Duraklatıldı</h2><div class="ayar"><label for="sesA">Ses</label><input id="sesA" type="range" min="0" max="100"><label for="muzikA">Müzik</label><input id="muzikA" type="range" min="0" max="100"><span>Görüntü</span><div role="group" aria-label="Görüntü"><button data-ayar="grafik.oto">Otomatik</button><button data-ayar="grafik.yuksek">Yüksek</button><button data-ayar="grafik.hizli">Hızlı</button></div><span>Kamera</span><div role="group" aria-label="Kamera"><button data-ayar="kamera.0,8">Yakın</button><button data-ayar="kamera.1">Normal</button><button data-ayar="kamera.1,3">Uzak</button></div></div><div class="dugmeler"><button id="surdur" class="odak">Devam et</button><button id="menuyeB" class="ikinci">Ana menü</button><button id="indirB" class="ikinci">Kaydı indir</button><button id="yukleB" class="ikinci">Kayıt yükle</button><input type="file" id="kayitD" accept=".json" hidden></div><p id="kayitN" role="status"></p><dl class="tuslar"><dt>Fare</dt><dd>Yön ve nişan</dd><dt>Sol tık, Boşluk</dt><dd>Ateş</dd><dt>Sağ tık, R</dt><dd>Özel silah</dd><dt>X, orta tık</dt><dd>Gemiye kilitlen</dd><dt>F</dt><dd>Gemi yeteneği</dd><dt>G</dt><dd>İstasyonu kuşat</dd><dt>W A S D</dt><dd>İleri, sola, geri, sağa</dd><dt>V, iki kez A ya da D</dt><dd>Yana sıyrıl</dd><dt>Shift</dt><dd>Hızlan, kilitliyken hedefe git</dd><dt>Q</dt><dd>Hızlı yol</dd><dt>E</dt><dd>Yanaş</dd><dt>M</dt><dd>Harita</dd><dt>C</dt><dd>Cezayı öde</dd><dt>T</dt><dd>Teslim ol</dd><dt>Tekerlek</dt><dd>Yakınlaş, uzaklaş</dd></dl></div></div>
+<div class="ekran orta" id="duraklat" hidden><div><h2>Duraklatıldı</h2><div class="ayar"><label for="sesA">Ses</label><input id="sesA" type="range" min="0" max="100"><label for="muzikA">Müzik</label><input id="muzikA" type="range" min="0" max="100"><span>Görüntü</span><div role="group" aria-label="Görüntü"><button data-ayar="grafik.oto">Otomatik</button><button data-ayar="grafik.yuksek">Yüksek</button><button data-ayar="grafik.hizli">Düşük</button></div><span>Kamera</span><div role="group" aria-label="Kamera"><button data-ayar="kamera.0,8">Yakın</button><button data-ayar="kamera.1">Normal</button><button data-ayar="kamera.1,3">Uzak</button></div></div><div class="dugmeler"><button id="surdur" class="odak">Oyuna dön</button><button id="menuyeB" class="ikinci">Ana menü</button><button id="indirB" class="ikinci">Kaydı indir</button><button id="yukleB" class="ikinci">Kaydı yükle</button><input type="file" id="kayitD" accept=".json" hidden></div><p id="kayitN" role="status"></p><dl class="tuslar"><dt>Fare</dt><dd>Yön ve nişan</dd><dt>Sol tık, Boşluk</dt><dd>Ateş</dd><dt>Sağ tık, R</dt><dd>Özel silah</dd><dt>X, orta tık</dt><dd>Hedefe kilitlen</dd><dt>F</dt><dd>Özel yetenek</dd><dt>G</dt><dd>İstasyonu kuşat</dd><dt>W A S D</dt><dd>İleri, sola, geri, sağa</dd><dt>V, iki kez A ya da D</dt><dd>Sıyrıl</dd><dt>Shift</dt><dd>Hızlan, kilitliyken hedefe git</dd><dt>Q</dt><dd>Hızlı seyir</dd><dt>E</dt><dd>Yanaş</dd><dt>M</dt><dd>Harita</dd><dt>C</dt><dd>Cezayı öde</dd><dt>T</dt><dd>Teslim ol</dd><dt>Tekerlek</dt><dd>Yakınlaş, uzaklaş</dd></dl></div></div>
 
 <div class="ekran" id="harita" hidden><div id="haritaA"><canvas id="haritaT"></canvas><div><button id="hYakin" class="ikinci" aria-label="Yakınlaştır">+</button><button id="hUzak" class="ikinci" aria-label="Uzaklaştır">−</button></div></div><aside><h2>Harita</h2><div id="haritaL"></div><button id="haritaK">Kapat</button></aside></div>
 
-<div class="ekran" id="liman" hidden><div><header><div><h2 id="limanAd"></h2><small id="limanNot"></small></div><div class="say"><small>Kredi</small><b id="limanKredi"></b></div><div class="say"><small>Ambar</small><b id="limanYuk"></b></div><button id="ayril">Ayrıl</button></header><div id="sekmeler" role="tablist"></div><div id="icerik"></div></div></div>
+<div class="ekran" id="liman" hidden><div><header><div><h2 id="limanAd"></h2><small id="limanNot"></small></div><div class="say"><small>Kredi</small><b id="limanKredi"></b></div><div class="say"><small>Ambar</small><b id="limanYuk"></b></div><button id="ayril">Kalkış</button></header><div id="sekmeler" role="tablist"></div><div id="icerik"></div></div></div>
 
 <div class="ekran orta" id="cezaE" hidden><div><h2>Aranıyorsun</h2><p id="cezaT"></p><div class="dugmeler"><button id="cezaO"></button><button id="cezaS" class="ikinci">Teslim ol</button><button id="cezaH" class="ikinci odak">Kaçmaya devam et</button></div></div></div>
 <div class="ekran orta" id="teslim" hidden><div><h2>Teslim oluyorsun</h2><p id="teslimMetin"></p><div class="dugmeler"><button id="teslimE">Teslim ol</button><button id="teslimH" class="ikinci odak">Vazgeç</button></div></div></div>
@@ -4298,20 +4298,20 @@ const KITALAR = `-119 -160 -120 -161 -120 -162 -125 -162 -129 -162 -131 -161 -13
 const TAU = Math.PI * 2;
 
 const SILAH = {
-  barut:  { ad: 'Barutlu taramalı', hasar: 5,   hiz: 9,   mermi: 190, sac: .05,  isi: .042, renk: [3.2, 1.7, .5],  boy: 3.2, en: .32, ses: 'barut', duman: 1 },
-  ikiz:   { ad: 'İkiz taramalı',    hasar: 6,   hiz: 14,  mermi: 210, sac: .04,  isi: .03,  renk: [3.2, 2.1, .7],  boy: 3.4, en: .32, ses: 'barut', duman: 1 },
-  top:    { ad: 'Seri top',         hasar: 14,  hiz: 8,   mermi: 220, sac: .025, isi: .045, renk: [3.4, 1.1, .3],  boy: 4,   en: .5,  ses: 'top', duman: 1 },
-  lazer:  { ad: 'Darbeli lazer',    hasar: 14,  hiz: 12,  mermi: 330, sac: .012, isi: .035, renk: [.5, 3, 2.2],    boy: 7,   en: .3,  ses: 'lazer' },
+  barut:  { ad: 'Makineli top',     hasar: 5,   hiz: 9,   mermi: 190, sac: .05,  isi: .042, renk: [3.2, 1.7, .5],  boy: 3.2, en: .32, ses: 'barut', duman: 1 },
+  ikiz:   { ad: 'Çift makineli',    hasar: 6,   hiz: 14,  mermi: 210, sac: .04,  isi: .03,  renk: [3.2, 2.1, .7],  boy: 3.4, en: .32, ses: 'barut', duman: 1 },
+  top:    { ad: 'Otomatik top',     hasar: 14,  hiz: 8,   mermi: 220, sac: .025, isi: .045, renk: [3.4, 1.1, .3],  boy: 4,   en: .5,  ses: 'top', duman: 1 },
+  lazer:  { ad: 'Atımlı lazer',     hasar: 14,  hiz: 12,  mermi: 330, sac: .012, isi: .035, renk: [.5, 3, 2.2],    boy: 7,   en: .3,  ses: 'lazer' },
   plazma: { ad: 'Plazma topu',      hasar: 42,  hiz: 6,   mermi: 240, sac: .015, isi: .06,  renk: [1.2, 1.4, 4],   boy: 4.5, en: 1.1, ses: 'plazma' },
   agir:   { ad: 'Ağır plazma',      hasar: 64,  hiz: 6,   mermi: 250, sac: .015, isi: .055, renk: [2.6, .9, 3.6],  boy: 5.5, en: 1.3, ses: 'plazma' },
-  ray:    { ad: 'Raylı top',        hasar: 150, hiz: 3.6, mermi: 420, sac: .006, isi: .09,  renk: [2.4, 3, 4],     boy: 14,  en: .6,  ses: 'ray' },
+  ray:    { ad: 'Manyetik top',     hasar: 150, hiz: 3.6, mermi: 420, sac: .006, isi: .09,  renk: [2.4, 3, 4],     boy: 14,  en: .6,  ses: 'ray' },
   yildiz: { ad: 'Yıldız topu',      hasar: 230, hiz: 4,   mermi: 340, sac: .008, isi: .08,  renk: [4.5, 2.6, .8],  boy: 10,  en: 1.6, ses: 'ray' },
   taret:  { ad: 'Taret',            hasar: 16,  hiz: 4,   mermi: 270, sac: .04,  isi: 0,    renk: [3, 2.2, .8],    boy: 4,   en: .4,  ses: 'taret' },
 };
 
 // 10 satın alınabilir gemi, zayıftan güçlüye
 const GEMILER = [
-  { ad: 'Paslı Teneke', m: 'hurda',    fiyat: 0,       govde: 90,   kalkan: 20,   hiz: 62,  donus: 2.6, yuk: 10,  silah: 'barut',  taret: 0, not: 'Hurdalıktan toplama. Uçuyor, şimdilik.' },
+  { ad: 'Paslı Teneke', m: 'hurda',    fiyat: 0,       govde: 90,   kalkan: 20,   hiz: 62,  donus: 2.6, yuk: 10,  silah: 'barut',  taret: 0, not: 'Hurdalıktan toplama ama hâlâ uçuyor.' },
   { ad: 'Serçe',        m: 'serce',    fiyat: 3500,    govde: 120,  kalkan: 45,   hiz: 84,  donus: 3.4, yuk: 16,  silah: 'ikiz',   taret: 0, not: 'Küçük, çevik, tek kişilik.' },
   { ad: 'Katır',        m: 'katir',    fiyat: 11000,   govde: 200,  kalkan: 70,   hiz: 70,  donus: 2.5, yuk: 42,  silah: 'ikiz',   taret: 0, not: 'Ticarete başlamak için sağlam bir yük gemisi.' },
   { ad: 'Atmaca',       m: 'atmaca',   fiyat: 26000,   govde: 240,  kalkan: 110,  hiz: 94,  donus: 3.4, yuk: 28,  silah: 'top',    taret: 0, not: 'Eski ordu avcısı. İt dalaşı için yapılmış.' },
@@ -4319,7 +4319,7 @@ const GEMILER = [
   { ad: 'Engerek',      m: 'engerek',  fiyat: 105000,  govde: 430,  kalkan: 260,  hiz: 106, donus: 3.6, yuk: 36,  silah: 'lazer',  taret: 0, not: 'Hızlı ve isabetli. Korsanlar bunu görünce yol değiştirir.' },
   { ad: 'Kartal',       m: 'kartal',   fiyat: 210000,  govde: 640,  kalkan: 400,  hiz: 100, donus: 3.1, yuk: 55,  silah: 'plazma', taret: 0, not: 'Ağır avcı. Plazma topları zırhı eritir.' },
   { ad: 'Muhafız',      m: 'muhafiz',  fiyat: 420000,  govde: 1050, kalkan: 650,  hiz: 86,  donus: 2.5, yuk: 95,  silah: 'agir',   taret: 2, not: 'İki taretli korvet. Tek başına küçük bir filo.' },
-  { ad: 'Fırtına',      m: 'firtina',  fiyat: 850000,  govde: 1700, kalkan: 1100, hiz: 82,  donus: 2.1, yuk: 150, silah: 'ray',    taret: 4, not: 'Raylı topuyla uzaktan delip geçen fırkateyn.' },
+  { ad: 'Fırtına',      m: 'firtina',  fiyat: 850000,  govde: 1700, kalkan: 1100, hiz: 82,  donus: 2.1, yuk: 150, silah: 'ray',    taret: 4, not: 'Dört taretli, uzun menzilli fırkateyn.' },
   { ad: 'Hükümdar',     m: 'hukumdar', fiyat: 1800000, govde: 3200, kalkan: 2200, hiz: 78,  donus: 1.8, yuk: 240, silah: 'yildiz', taret: 6, not: 'Aurea tersanesinin gururu. Karşısında duran kalmaz.' },
 ];
 
@@ -4331,7 +4331,7 @@ const TARAF = {
   korsan:  { ad: 'Korsan',        renk: '#ff4b3e' },
   haydut:  { ad: 'Haydut',        renk: '#ff9448' },
   parali:  { ad: 'Paralı asker',  renk: '#c79bff' },
-  vip:     { ad: 'VIP',           renk: '#ffe9b0' },
+  vip:     { ad: 'Seçkin',        renk: '#ffe9b0' },
 };
 
 // Haritada gezen gemiler. sv = hangi oyuncu gemisi seviyesinden itibaren çıkar
@@ -4358,7 +4358,7 @@ const TIPLER = {
   haydut: [
     { ad: 'Haydut', m: 'haydut', govde: 50, kalkan: 0, hiz: 56, donus: 2, silah: 'barut', odul: 180, sv: 0 },
     { ad: 'Yağmacı', m: 'hurda', govde: 80, kalkan: 20, hiz: 58, donus: 2.1, silah: 'barut', odul: 260, sv: 0 },
-    { ad: 'Kaçak avcı', m: 'serce', govde: 130, kalkan: 50, hiz: 74, donus: 2.6, silah: 'ikiz', odul: 600, sv: 2 },
+    { ad: 'Kanunsuz avcı', m: 'serce', govde: 130, kalkan: 50, hiz: 74, donus: 2.6, silah: 'ikiz', odul: 600, sv: 2 },
     { ad: 'Başıboş avcı', m: 'atmaca', govde: 280, kalkan: 120, hiz: 84, donus: 2.7, silah: 'top', odul: 1600, sv: 4 },
     { ad: 'Kanun kaçağı', m: 'engerek', govde: 480, kalkan: 240, hiz: 86, donus: 2.7, silah: 'lazer', odul: 4800, sv: 6 },
   ],
@@ -4388,7 +4388,7 @@ const MALLAR = {
   elek:   { ad: 'Elektronik', baz: 190 },
   silah:  { ad: 'Silah parçası', baz: 270 },
   luks:   { ad: 'Lüks eşya', baz: 430 },
-  eser:   { ad: 'Eski Dünya eseri', baz: 680 },
+  eser:   { ad: 'Eski Dünya kalıntısı', baz: 680 },
 };
 
 // z ekseninde gemilerin altında durur, o yüzden konum düzlemdeki izdüşümüdür
@@ -4411,15 +4411,15 @@ const ISTASYONLAR = [
     k: { su: 1.2, gida: .62, hurda: 1.6, cevher: .75, yakit: 1.25, ilac: .95, elek: 1.3, silah: .8, luks: 1.15, eser: 1.15 } },
   { id: 'venus', ad: 'Sarı Bulut', yer: 'Venüs', x: -1395, y: -1105, m: 'ist_kule', gemi: 5, not: 'Bulutların üstünde kurulu ilaç laboratuvarları.',
     k: { su: 1.6, gida: 1.35, hurda: 1, cevher: 1.15, yakit: .85, ilac: .6, elek: 1.1, silah: 1.1, luks: 1.1, eser: 1.05 } },
-  { id: 'karakol', ad: 'Kalkan Karakolu', yer: 'Askeri üs', x: -850, y: 820, m: 'ist_asker', gemi: 7, not: 'Ordunun yakıt ve cephane durağı.',
+  { id: 'karakol', ad: 'Kalkan Karakolu', yer: 'Karakol', x: -850, y: 820, m: 'ist_asker', gemi: 7, not: 'Ordunun yakıt ve cephane durağı.',
     k: { su: 1.15, gida: 1.35, hurda: 1.2, cevher: 1.3, yakit: 1.35, ilac: 1.35, elek: 1.1, silah: 1.5, luks: .95, eser: .9 } },
   { id: 'jupiter', ad: 'Büyük Göz', yer: 'Jüpiter', x: 2850, y: 1960, m: 'ist_halka', gemi: 8, not: 'Gaz toplayıcılarının başkenti. Yakıt burada ucuz.',
     k: { su: .95, gida: 1.2, hurda: 1.1, cevher: 1.25, yakit: .48, ilac: 1.15, elek: .7, silah: 1.15, luks: 1.2, eser: 1.3 } },
   { id: 'saturn', ad: 'Halka Kapısı', yer: 'Satürn', x: 3440, y: -1230, m: 'ist_halka', gemi: 9, not: 'Halkalardan buz kesip su satıyorlar.',
     k: { su: .4, gida: 1.1, hurda: .9, cevher: .9, yakit: .9, ilac: 1.3, elek: 1.3, silah: 1.2, luks: .75, eser: 1.2 } },
-  { id: 'aurea', ad: 'Altın Rıhtım', yer: 'Aurea', x: 6930, y: -4140, m: 'ist_altin', gemi: 10, vip: 1, not: 'Temiz hava, mavi deniz ve kapıda silahlı adamlar.',
+  { id: 'aurea', ad: 'Altın Rıhtım', yer: 'Aurea', x: 6930, y: -4140, m: 'ist_altin', gemi: 10, vip: 1, not: 'Temiz hava, mavi deniz ve kapıda silahlı muhafızlar.',
     k: { su: .9, gida: .85, hurda: .5, cevher: .8, yakit: 1.2, ilac: .8, elek: 1, silah: 1.35, luks: 1.8, eser: 2.1 } },
-  { id: 'kara', ad: 'Kara Pazar', yer: 'Kemik Tarlası', x: 1500, y: -2300, m: 'ist_kara', gemi: 6, kara: 1, not: 'Burada kimse adını sormaz.',
+  { id: 'kara', ad: 'Kara Pazar', yer: 'Kemik Tarlası', x: 1500, y: -2300, m: 'ist_kara', gemi: 6, kara: 1, not: 'Soru sorulmaz, kayıt tutulmaz.',
     k: { su: 1.2, gida: 1.2, hurda: 1.3, cevher: 1, yakit: 1, ilac: 1.5, elek: .85, silah: .65, luks: .6, eser: .75 } },
 ];
 
@@ -4435,33 +4435,32 @@ const AUREA_R = 900, VIP_FIYAT = 75000, DUNYA_SINIR = 9800;
 // ---------- Genişleme: silah, fraksiyon, ekip, meslek ----------
 // Oyuncunun takabildiği 8 silah. hasar değeri geminin güç çarpanıyla büyür.
 const ANA = {
-  barut:  { ad: 'Barutlu taramalı', fiyat: 800,   not: 'Ucuz ve güvenilir.', hasar: 5,   hiz: 9,  mermi: 190, sac: .05,  isi: .042, renk: [3.2, 1.7, .5], boy: 3.2, en: .32, ses: 'barut', duman: 1 },
-  top:    { ad: 'Seri top',         fiyat: 6000,  not: 'Ağır mermi, sert tekme.', hasar: 7.8, hiz: 8,  mermi: 220, sac: .025, isi: .045, renk: [3.4, 1.1, .3], boy: 4, en: .5, ses: 'top', duman: 1 },
-  lazer:  { ad: 'Darbeli lazer',    fiyat: 18000, not: 'Hızlı ve isabetli.', hasar: 6.3, hiz: 12, mermi: 330, sac: .012, isi: .035, renk: [.5, 3, 2.2], boy: 7, en: .3, ses: 'lazer' },
-  isin:   { ad: 'Işın lazeri',      fiyat: 34000, not: 'Kesintisiz ışın. Kayaları üç kat hızlı kırar.', hasar: 8.5, hiz: 10, mermi: 330, sac: 0, isi: .04, renk: [3.4, .5, .9], boy: 7, en: .4, ses: 'lazer', isin: 1 },
-  plazma: { ad: 'Plazma topu',      fiyat: 60000, not: 'Yavaş ama çok yakar.', hasar: 17, hiz: 6, mermi: 240, sac: .015, isi: .06, renk: [1.2, 1.4, 4], boy: 4.5, en: 1.1, ses: 'plazma' },
+  barut:  { ad: 'Makineli top',     fiyat: 800,   not: 'Ucuz ve güvenilir.', hasar: 5,   hiz: 9,  mermi: 190, sac: .05,  isi: .042, renk: [3.2, 1.7, .5], boy: 3.2, en: .32, ses: 'barut', duman: 1 },
+  top:    { ad: 'Otomatik top',     fiyat: 6000,  not: 'Ağır mermi, sert tepme.', hasar: 7.8, hiz: 8,  mermi: 220, sac: .025, isi: .045, renk: [3.4, 1.1, .3], boy: 4, en: .5, ses: 'top', duman: 1 },
+  lazer:  { ad: 'Atımlı lazer',     fiyat: 18000, not: 'Hızlı ve isabetli.', hasar: 6.3, hiz: 12, mermi: 330, sac: .012, isi: .035, renk: [.5, 3, 2.2], boy: 7, en: .3, ses: 'lazer' },
+  isin:   { ad: 'Kesintisiz lazer', fiyat: 34000, not: 'Kayaları üç kat hızlı kırar.', hasar: 8.5, hiz: 10, mermi: 330, sac: 0, isi: .04, renk: [3.4, .5, .9], boy: 7, en: .4, ses: 'lazer', isin: 1 },
+  plazma: { ad: 'Plazma topu',      fiyat: 60000, not: 'Yavaş ama yüksek hasarlı.', hasar: 17, hiz: 6, mermi: 240, sac: .015, isi: .06, renk: [1.2, 1.4, 4], boy: 4.5, en: 1.1, ses: 'plazma' },
 };
 const OZEL = {
   fuze:    { ad: 'Güdümlü füze', fiyat: 9000,  not: 'Hedefini kendi bulur.', hasar: 45,  ara: .5,  mermi: 150, omur: 2.6, sac: .1, renk: [3, 1.6, .5], boy: 3, en: .7, ses: 'top', guv: 3.4, alan: 7, duman: 1, cep: 60, mad: 'Füze', mf: 45 },
-  torpido: { ad: 'Torpido',      fiyat: 45000, not: 'İstasyonlara dört kat hasar verir.', hasar: 170, ara: 2.2, mermi: 95, omur: 3.4, sac: 0, renk: [3.6, .7, .4], boy: 5, en: 1.6, ses: 'plazma', guv: .8, alan: 24, duman: 1, cep: 20, mad: 'Torpil', mf: 240 },
-  ray:     { ad: 'Raylı top',    fiyat: 80000, not: 'Önüne geleni delip geçer.', hasar: 120, ara: 1.1, mermi: 460, omur: .55, sac: 0, renk: [2.4, 3, 4], boy: 14, en: .7, ses: 'ray', delici: 1, cep: 40, mad: 'Ray çekirdeği', mf: 130 },
+  torpido: { ad: 'Torpido',      fiyat: 45000, not: 'İstasyonlara dört kat hasar verir.', hasar: 170, ara: 2.2, mermi: 95, omur: 3.4, sac: 0, renk: [3.6, .7, .4], boy: 5, en: 1.6, ses: 'plazma', guv: .8, alan: 24, duman: 1, cep: 20, mad: 'Torpido', mf: 240 },
+  ray:     { ad: 'Manyetik top', fiyat: 80000, not: 'Önüne geleni delip geçer.', hasar: 120, ara: 1.1, mermi: 460, omur: .55, sac: 0, renk: [2.4, 3, 4], boy: 14, en: .7, ses: 'ray', delici: 1, cep: 40, mad: 'Manyetik mermi', mf: 130 },
 };
 const PERK = {
   gaz:     { ad: 'Son gaz', not: 'İki kat hız' },
   hayalet: { ad: 'Hayalet', not: 'Kimse seni hedef alamaz' },
-  zirh:    { ad: 'Zırh kilidi', not: 'Hasarın dörtte biri geçer' },
-  namlu:   { ad: 'Kızgın namlu', not: 'İki kat atış, ısınma yok' },
-  tamir:   { ad: 'Acil tamir', not: 'Gövdenin üçte biri onarılır' },
-  zaman:   { ad: 'Ağır çekim', not: 'Düşmanlar yarı hızda' },
-  oc:      { ad: 'Aşırı yük', not: 'İki kat hasar' },
-  duvar:   { ad: 'Kalkan duvarı', not: 'Hiç hasar almazsın' },
-  emp:     { ad: 'Elektrik şoku', not: 'Yakındakiler ateş edemez' },
+  zirh:    { ad: 'Ağır zırh', not: 'Hasarın dörtte birini alırsın' },
+  namlu:   { ad: 'Seri ateş', not: 'İki kat atış, ısınma yok' },
+  tamir:   { ad: 'Acil tamir', not: 'Gövdenin üçte birini onarır' },
+  zaman:   { ad: 'Yavaşlatma', not: 'Düşmanlar yarı hızda kalır' },
+  oc:      { ad: 'Tam güç', not: 'İki kat hasar' },
+  duvar:   { ad: 'Tam kalkan', not: 'Hiç hasar almazsın' },
+  emp:     { ad: 'EMP dalgası', not: 'Yakındakiler ateş edemez' },
   yaylim:  { ad: 'Yaylım', not: 'Her yöne füze yağdırır' },
 };
 const PERK_SURE = 5, PERK_BEKLE = 28;
 [[1, 'barut', 1, 'gaz'], [1.8, 'barut', 1, 'hayalet'], [1.8, 'barut', 2, 'zirh'], [1.9, 'top', 2, 'namlu'], [1.9, 'top', 3, 'tamir'], [2.3, 'lazer', 2, 'zaman'], [2.5, 'plazma', 3, 'oc'], [3.8, 'plazma', 4, 'duvar'], [5.4, 'plazma', 5, 'emp'], [9, 'plazma', 6, 'yaylim']]
   .forEach(([guc, silah, ekip, perk], i) => Object.assign(GEMILER[i], { guc, silah, ekip, perk, koltuk: 2 + Math.floor(GEMILER[i].yuk * .3) }));
-GEMILER[8].not = 'Dört taretli, uzun menzilli fırkateyn.';
 
 const GELISTIR = {
   motor:  { ad: 'Motor',   not: 'Hız ve dönüş', k: .06 }, zirh: { ad: 'Zırh', not: 'Gövde', k: .14 }, kalkan: { ad: 'Kalkan', not: 'Kalkan gücü', k: .14 },
@@ -4472,20 +4471,20 @@ const ALEVLER = { '#ff8a3a': 'Turuncu', '#6fb4ff': 'Mavi', '#4affa0': 'Yeşil', 
 
 const FRAK = {
   asker:  { ad: 'Dünya Ordusu', asker: 'Dünya askeri', renk: '#8fc56b' },
-  birlik: { ad: 'Mars Birliği', asker: 'Mars askeri', renk: '#f28cb0', not: 'Mars ve Venüs işçilerinin ordusu. Kalabalık ve öfkeliler.' },
-  konsor: { ad: 'Halka Konsorsiyumu', asker: 'Halka askeri', renk: '#5fd8c8', not: 'Jüpiter ve Satürn şirketlerinin ordusu. Az ama iyi donanımlılar.' },
+  birlik: { ad: 'Mars Birliği', asker: 'Mars askeri', renk: '#f28cb0', not: 'Mars ve Venüs işçilerinin ordusu. Kalabalık ve sertler.' },
+  konsor: { ad: 'Halka Konsorsiyumu', asker: 'Konsorsiyum askeri', renk: '#5fd8c8', not: 'Jüpiter ve Satürn şirketlerinin ordusu. Az ama iyi donanımlılar.' },
 };
 const RAKIP = { birlik: 'konsor', konsor: 'birlik' }, SAHIP0 = { dunya: 'asker', ay: 'asker', karakol: 'asker', mars: 'birlik', venus: 'birlik', jupiter: 'konsor', saturn: 'konsor', aurea: 'parali', kara: 'korsan' };
 const RUTBE = [[0, 'Er', 60], [40, 'Onbaşı', 180], [120, 'Teğmen', 450], [300, 'Yüzbaşı', 1100], [700, 'General', 3000]];
 const IST_CAN = { dunya: 30000, ay: 12000, karakol: 34000, mars: 22000, venus: 17000, jupiter: 30000, saturn: 25000, aurea: 110000, kara: 22000 };
-TARAF.asker.ad = 'Dünya askeri'; TARAF.birlik = { ad: 'Mars askeri', renk: FRAK.birlik.renk }; TARAF.konsor = { ad: 'Halka askeri', renk: FRAK.konsor.renk }; TARAF.dost = { ad: 'Filom', renk: '#8affc8' };
+TARAF.asker.ad = 'Dünya askeri'; TARAF.birlik = { ad: 'Mars askeri', renk: FRAK.birlik.renk }; TARAF.konsor = { ad: 'Konsorsiyum askeri', renk: FRAK.konsor.renk }; TARAF.dost = { ad: 'Filom', renk: '#8affc8' };
 TIPLER.birlik = [
   { ad: 'Çekiç', m: 'birlik', govde: 170, kalkan: 30, hiz: 72, donus: 2.4, silah: 'ikiz', odul: 0, sv: 0 }, { ad: 'Balyoz', m: 'birlik', govde: 400, kalkan: 120, hiz: 80, donus: 2.5, silah: 'top', odul: 0, sv: 3 },
   { ad: 'Kızıl Kartal', m: 'kartal', boya: '#a83244', govde: 760, kalkan: 240, hiz: 86, donus: 2.4, silah: 'plazma', odul: 0, sv: 5 }, { ad: 'Kızıl Korvet', m: 'muhafiz', boya: '#a83244', govde: 1600, kalkan: 600, hiz: 66, donus: 1.6, silah: 'agir', taret: 2, odul: 0, sv: 7 } ];
 TIPLER.konsor = [
   { ad: 'İğne', m: 'konsor', govde: 100, kalkan: 110, hiz: 82, donus: 2.7, silah: 'ikiz', odul: 0, sv: 0 }, { ad: 'Neşter', m: 'konsor', govde: 240, kalkan: 280, hiz: 92, donus: 2.8, silah: 'lazer', odul: 0, sv: 3 },
-  { ad: 'Halka Engereği', m: 'engerek', boya: '#2f9f98', govde: 420, kalkan: 520, hiz: 96, donus: 2.8, silah: 'lazer', odul: 0, sv: 5 }, { ad: 'Halka Fırkateyni', m: 'firtina', boya: '#2f9f98', govde: 1300, kalkan: 1300, hiz: 60, donus: 1.4, silah: 'agir', taret: 3, odul: 0, sv: 7 } ];
-TIPLER.parali.unshift({ ad: 'Kiralık silah', m: 'parali', govde: 170, kalkan: 100, hiz: 84, donus: 2.6, silah: 'ikiz', odul: 0, sv: 0, gezgin: 1 });
+  { ad: 'Konsorsiyum Engereği', m: 'engerek', boya: '#2f9f98', govde: 420, kalkan: 520, hiz: 96, donus: 2.8, silah: 'lazer', odul: 0, sv: 5 }, { ad: 'Konsorsiyum Fırkateyni', m: 'firtina', boya: '#2f9f98', govde: 1300, kalkan: 1300, hiz: 60, donus: 1.4, silah: 'agir', taret: 3, odul: 0, sv: 7 } ];
+TIPLER.parali.unshift({ ad: 'Paralı pilot', m: 'parali', govde: 170, kalkan: 100, hiz: 84, donus: 2.6, silah: 'ikiz', odul: 0, sv: 0, gezgin: 1 });
 const KRUVAZIYER = { ad: 'Kruvaziyer', m: 'kruvaziyer', govde: 1900, kalkan: 700, hiz: 26, donus: .5, odul: 0, sv: 0 };
 
 // Haydut ve korsan gücü rastgele. şans, can çarpanı, hasar çarpanı, boy, ödül çarpanı
@@ -4502,15 +4501,15 @@ const MADENLER = [ { ad: 'Ay Kuşağı', x: 1150, y: -420, r: 380, zengin: 0 }, 
 const DUKKAN = { dunya: ['Su bayii', 9000], ay: ['Kazma dükkânı', 12000], mars: ['Sera', 20000], venus: ['Eczane', 26000], karakol: ['Kantin', 30000], jupiter: ['Yakıt istasyonu', 55000], saturn: ['Buz fabrikası', 60000], aurea: ['Mücevherci', 240000], kara: ['Gizli bar', 40000] };
 const PAKET = ['Mühürlü zarf', 'Kan örneği', 'Yedek parça', 'Aile yadigârı', 'Soğuk kutu', 'Şifreli disk', 'Doğum günü paketi', 'Tohum sandığı'];
 
-// ---------- Üçüncü sürüm: silah çeşitleri, yeni yerler, korsan patronları, kara borsa ----------
+// ---------- Üçüncü sürüm: silah çeşitleri, yeni yerler, korsan elebaşıları, kara borsa ----------
 // Çevredeki gemilerin silah kalıpları. Hasar, geminin gücüne göre atış başına dağıtılır.
 const KALIP = [
-  { ad: 'taramalı',        hiz: 9,   mermi: 190, sac: .05,  renk: [3.2, 1.7, .5],  boy: 3.2, en: .32, ses: 'barut', duman: 1 },
+  { ad: 'makineli',        hiz: 9,   mermi: 190, sac: .05,  renk: [3.2, 1.7, .5],  boy: 3.2, en: .32, ses: 'barut', duman: 1 },
   { ad: 'saçma topu',      hiz: 1.5, mermi: 175, sac: .2,   renk: [3.4, 2.3, .9],  boy: 1.8, en: .34, ses: 'top', sayi: 7, menzil: 105, duman: 1 },
   { ad: 'güdümlü füze',    hiz: .8,  mermi: 125, sac: .25,  renk: [3, 1.5, .5],    boy: 3,   en: .7,  ses: 'top', guv: 1.5, alan: 8, omur: 2.4, menzil: 200 },
   { ad: 'plazma küresi',   hiz: 2.6, mermi: 150, sac: .05,  renk: [1.9, .8, 3.8],  boy: 2.2, en: 1.9, ses: 'plazma' },
   { ad: 'gatling',         hiz: 19,  mermi: 230, sac: .09,  renk: [3.4, 2.6, .8],  boy: 2.4, en: .22, ses: 'barut' },
-  { ad: 'alev makinesi',   hiz: 14,  mermi: 105, sac: .2,   renk: [3.4, 1.3, .25], boy: 2,   en: 1.6, ses: 'alev', alev: 1, omur: .75, menzil: 72 },
+  { ad: 'alev püskürtücü', hiz: 14,  mermi: 105, sac: .2,   renk: [3.4, 1.3, .25], boy: 2,   en: 1.6, ses: 'alev', alev: 1, omur: .75, menzil: 72 },
   { ad: 'ağır havan',      hiz: .9,  mermi: 130, sac: .04,  renk: [3.6, .9, .25],  boy: 3.4, en: 1.5, ses: 'top', alan: 12, duman: 1 },
   { ad: 'asit püskürtücü', hiz: 4,   mermi: 140, sac: .08,  renk: [1.1, 3.4, .35], boy: 1.9, en: 1.3, ses: 'alev' },
   { ad: 'çivi tüfeği',     hiz: 3.2, mermi: 330, sac: .015, renk: [2.6, 2.7, 3],   boy: 6,   en: .18, ses: 'top' },
@@ -4519,23 +4518,23 @@ const KALIP = [
 // Bütün askerler lazer kullanır, her ordunun rengi ayrı
 const LAZER_RENK = { asker: [.45, 3.4, .7], birlik: [3.8, .35, .55], konsor: [.4, 2.7, 3.6], parali: [2.2, .6, 3.8] };
 const LAZER = [
-  { ad: 'darbeli lazer', hiz: 8,   mermi: 330, sac: .02, boy: 8,  en: .3, ses: 'lazer' },
-  { ad: 'çift lazer',    hiz: 5,   mermi: 310, sac: .03, boy: 9,  en: .3, ses: 'lazer', sayi: 2, yan: 1.6 },
-  { ad: 'mızrak lazer',  hiz: 1.7, mermi: 430, sac: .01, boy: 24, en: .55, ses: 'ray' },
-  { ad: 'seri lazer',    hiz: 14,  mermi: 350, sac: .05, boy: 5,  en: .22, ses: 'lazer' },
+  { ad: 'atımlı lazer', hiz: 8,   mermi: 330, sac: .02, boy: 8,  en: .3, ses: 'lazer' },
+  { ad: 'çift lazer',   hiz: 5,   mermi: 310, sac: .03, boy: 9,  en: .3, ses: 'lazer', sayi: 2, yan: 1.6 },
+  { ad: 'mızrak lazer', hiz: 1.7, mermi: 430, sac: .01, boy: 24, en: .55, ses: 'ray' },
+  { ad: 'seri lazer',   hiz: 14,  mermi: 350, sac: .05, boy: 5,  en: .22, ses: 'lazer' },
 ];
 const LAZER_TARET = Object.fromEntries(Object.entries(LAZER_RENK).map(([k, renk]) => [k, { ad: 'Lazer taret', hasar: 16, hiz: 4, mermi: 320, sac: .03, isi: 0, renk, boy: 7, en: .28, ses: 'lazer' }]));
 
 // Yalnız kara borsada satılan silahlar
-ANA.alev = { ad: 'Alev makinesi', yasak: 1, fiyat: 48000, not: 'Yakına alev saçar, zırhı eritir.', hasar: 8.5, hiz: 16, mermi: 125, sac: .17, isi: .024, renk: [3.6, 1.5, .3], boy: 2, en: 2, ses: 'alev', alev: 1, omur: .72 };
-ANA.ark = { ad: 'Yıldırım topu', yasak: 1, fiyat: 120000, not: 'Hedeften hedefe atlar.', hasar: 24, hiz: 4.5, mermi: 900, sac: 0, isi: .055, renk: [1.6, 2.2, 4.4], boy: 1, en: .3, ses: 'ark', ark: 1 };
-OZEL.nukleer = { ad: 'Nükleer başlık', yasak: 1, fiyat: 180000, not: 'Geniş bir alanı yok eder.', hasar: 950, ara: 4, mermi: 85, omur: 3.2, sac: 0, renk: [4, 3.4, 1.4], boy: 5, en: 2, ses: 'plazma', guv: .7, alan: 78, duman: 1, cep: 5, mad: 'Atom başlığı', mf: 2600, nuk: 1 };
-OZEL.tekillik = { ad: 'Tekillik bombası', yasak: 1, fiyat: 150000, not: 'Düşmanları içine çekip ezer.', hasar: 60, ara: 5, mermi: 110, omur: 1.1, sac: 0, renk: [2.4, .6, 4], boy: 3, en: 2.2, ses: 'ray', cep: 6, mad: 'Tekillik çekirdeği', mf: 1900, tek: 1 };
+ANA.alev = { ad: 'Alev püskürtücü', yasak: 1, fiyat: 48000, not: 'Yakına alev saçar, zırhı eritir.', hasar: 8.5, hiz: 16, mermi: 125, sac: .17, isi: .024, renk: [3.6, 1.5, .3], boy: 2, en: 2, ses: 'alev', alev: 1, omur: .72 };
+ANA.ark = { ad: 'Ark topu', yasak: 1, fiyat: 120000, not: 'Hedeften hedefe atlar.', hasar: 24, hiz: 4.5, mermi: 900, sac: 0, isi: .055, renk: [1.6, 2.2, 4.4], boy: 1, en: .3, ses: 'ark', ark: 1 };
+OZEL.nukleer = { ad: 'Nükleer başlık', yasak: 1, fiyat: 180000, not: 'Geniş bir alanı yok eder.', hasar: 950, ara: 4, mermi: 85, omur: 3.2, sac: 0, renk: [4, 3.4, 1.4], boy: 5, en: 2, ses: 'plazma', guv: .7, alan: 78, duman: 1, cep: 5, mad: 'Nükleer başlık', mf: 2600, nuk: 1 };
+OZEL.tekillik = { ad: 'Kara delik bombası', yasak: 1, fiyat: 150000, not: 'Düşmanları içine çekip ezer.', hasar: 60, ara: 5, mermi: 110, omur: 1.1, sac: 0, renk: [2.4, .6, 4], boy: 3, en: 2.2, ses: 'ray', cep: 6, mad: 'Çekim çekirdeği', mf: 1900, tek: 1 };
 
 GEZEGENLER.push(
   { id: 'neptun', ad: 'Neptün', x: 6100, y: 1000, r: 110, tur: 9, hava: [.25, .5, 1.3], donus: .012, bas: 0 },
   { id: 'io', ad: 'Io', x: 3260, y: 2330, r: 34, tur: 10, hava: [1.1, .5, .15], donus: .01, bas: 0 });
-ISTASYONLAR.push({ id: 'neptun', ad: 'Derin Mavi', yer: 'Neptün', x: 6220, y: 1060, m: 'ist_kule', gemi: 9, not: 'Güneşten en uzak liman. Kapıyı çalanın hikâyesi uzun olur.',
+ISTASYONLAR.push({ id: 'neptun', ad: 'Derin Mavi', yer: 'Neptün', x: 6220, y: 1060, m: 'ist_kule', gemi: 9, not: 'Güneşten en uzak liman. Buraya gelenin işi büyüktür.',
   k: { su: .7, gida: 1.5, hurda: 1, cevher: 1.1, yakit: .7, ilac: 1.4, elek: 1.2, silah: 1.1, luks: 1.3, eser: 1.4, altin: 1.25, kristal: .7 } });
 SAHIP0.neptun = 'konsor'; IST_CAN.neptun = 26000; DUKKAN.neptun = ['Balıkçı lokantası', 70000];
 MADENLER.push({ ad: 'Filo Mezarlığı', x: -900, y: -2900, r: 520, zengin: 0, enkaz: 1 });
@@ -4545,7 +4544,7 @@ const kuyruklu = { ad: 'Kuyruklu yıldız', x: 0, y: 0, r: 260, a: 0 };
 // Boşluğun rengi bulunduğun yere göre değişir
 const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]] ];
 
-// Korsan bölgelerinin patronları
+// Korsan bölgelerinin elebaşıları
 const PATRON = [
   { ad: 'Kızıl Kaptan', gemi: 'Kan Kalyonu', m: 'kalyon', boya: '#8a1a14', govde: 3200, kalkan: 1200, hiz: 38, donus: .8, silah: 'top', taret: 3, odul: 24000, kat: 1 },
   { ad: 'Kemik Kral', gemi: 'Mezar Taşı', m: 'dretnot', boya: '#b8ac90', govde: 11000, kalkan: 4000, hiz: 34, donus: .7, silah: 'plazma', taret: 4, odul: 90000, kat: 2 },
@@ -4554,14 +4553,14 @@ const PATRON = [
 const KALYON = [
   { ad: 'Çalıntı yolcu gemisi', m: 'kalyon', govde: 1100, kalkan: 300, hiz: 32, donus: .7, silah: 'top', taret: 2, odul: 5200, sv: 0 },
   { ad: 'Zırhlı yolcu gemisi', m: 'kalyon', govde: 2600, kalkan: 900, hiz: 34, donus: .7, silah: 'top', taret: 3, odul: 14000, sv: 0 },
-  { ad: 'Yüzen kale', m: 'kalyon', govde: 6000, kalkan: 2400, hiz: 36, donus: .7, silah: 'plazma', taret: 4, odul: 36000, sv: 0 },
+  { ad: 'Zırhlı kale', m: 'kalyon', govde: 6000, kalkan: 2400, hiz: 36, donus: .7, silah: 'plazma', taret: 4, odul: 36000, sv: 0 },
 ];
 // Haritada gidilebilecek diğer yerler
 const YERLER = [ ...BOLGELER.map(b => ({ ad: b.ad, x: b.x + b.r * .6, y: b.y, not: 'Korsan bölgesi', nokta: 1, renk: '#ff6a58' })), ...MADENLER.map(m => ({ ad: m.ad, x: m.x, y: m.y, not: m.enkaz ? 'Batık gemiler' : 'Maden', nokta: 1, renk: '#d8c49a' })), { ad: 'Güneş', x: GUNES_YER.x + 620, y: GUNES_YER.y - 200, not: 'Fazla yaklaşma', nokta: 1, renk: '#ffb347' }, { ad: 'Kara delik', x: KARADELIK.x + 300, y: KARADELIK.y + 60, not: 'Çevresinde değerli enkaz dönüyor', nokta: 1, renk: '#c79bff' }, Object.assign(kuyruklu, { not: 'Kuyruğundan kristal dökülür', renk: '#9fe0ff' }) ];
 const KACAK = ['Sahte pasaport', 'Mühürsüz sandık', 'Kayıt dışı silah', 'Çalıntı tablo', 'Yasak tohum', 'Sahipsiz robot', 'İsimsiz kasa'];
 
 // Lazer dışındaki ana silahlar mermi harcar. cep: en fazla mermi, mf: bir merminin fiyatı
-for (const [k, mad, cep, mf] of [['barut', 'Taramalı mermisi', 600, .25], ['top', 'Top mermisi', 400, 1.2], ['plazma', 'Plazma hücresi', 260, 5], ['alev', 'Alev yakıtı', 700, 2.5], ['ark', 'Yıldırım aküsü', 200, 9]]) Object.assign(ANA[k], { mad, cep, mf });
+for (const [k, mad, cep, mf] of [['barut', 'Makineli mermisi', 600, .25], ['top', 'Top mermisi', 400, 1.2], ['plazma', 'Plazma hücresi', 260, 5], ['alev', 'Alev yakıtı', 700, 2.5], ['ark', 'Ark pili', 200, 9]]) Object.assign(ANA[k], { mad, cep, mf });
 LAZER_TARET.dost = { ...LAZER_TARET.konsor, renk: [.5, 3, 2.2] }; // taretler de lazerli, mermi istemez
 
 </script>
@@ -5404,7 +5403,7 @@ let kazaT = -99;
 function suc(h, n) {
   h.benHasar += n; if (serbest(h)) return;
   const esik = (h.govdeM + h.kalkanM) * .16;
-  if (h.benHasar < esik && !h.sucSay && !D.ceza) { if (sure - uyariT > 5) { uyariT = sure; bildir(`${TARAF[h.taraf].ad} gemisini vuruyorsun. Devam edersen askerler peşine düşer.`, 'uyari'); } return; }
+  if (h.benHasar < esik && !h.sucSay && !D.ceza) { if (sure - uyariT > 5) { uyariT = sure; bildir('Dost gemiye ateş ediyorsun. Devam edersen aranacaksın.', 'uyari'); } return; }
   if (h.taraf == 'parali' || h.taraf == 'vip') aureaDusman = true;
   if (!h.sucSay) { h.sucSay = 1; cezaEkle(FRAK[h.taraf] || h.taraf == 'parali' ? 600 : 300, sucTaraf(h)); }
   h.kin = ben; h.hal = h.silah ? 'saldir' : 'kac';
@@ -5414,8 +5413,8 @@ function yokEt(h, kim) {
   if (h.yok) return; Sahne.patla(h.x, h.y, sinirla(h.R, 3, 22), h.taraf == 'parali' ? [1.8, 1.1, 3.2] : undefined); Ses.cal('patla', h === ben ? 1 : sinirla(1.1 - uzak(h, ben) / 260, 0, 1)); if (uzak(h, ben) < 160) Sahne.sars(.25 + h.R * .04);
   if (h === ben) { ol(); return; } gemiSil(h); if (h.patron !== undefined) patronDustu(h); if (h === hedefG) hedefG = null; if (h.taraf == 'dost') { dostDustu(h); return; } if (h.kusat && savas && h.taraf == savas.sal) savasKayip(kim);
   if (kim === ben || kim?.taraf == 'dost' || h.benHasar > h.govdeM * .4) { const odul = Math.round((h.tip.odul || 0) * h.ok);
-    if (odul) { const ek = seriOdul(odul); D.kredi += odul + ek; D.avlanan++; const gor = ucan(h.x, h.y, `+${para(odul + ek)}${ek ? `, ${seri}. seri` : ''}`, '#ffd75e'); if (!gor || h.unvan) bildir(`${h.unvan || h.ad} avlandı. ${para(odul)} kredi ödül${ek ? `, ${seri}. seri için ${para(ek)} daha` : ''}.`, 'iyi'); }
-    else if (D.frak && h.taraf == RAKIP[D.frak]) { const p = Math.round((h.govdeM + h.kalkanM) * 1.6); D.kredi += p; liyakat(h.unvan ? 25 : 3); if (!ucan(h.x, h.y, `+${para(p)}`, '#ffd75e')) bildir(`${TARAF[h.taraf].ad} düştü. ${para(p)} kredi savaş primi.`, 'iyi'); }
+    if (odul) { const ek = seriOdul(odul); D.kredi += odul + ek; D.avlanan++; const gor = ucan(h.x, h.y, `+${para(odul + ek)}${ek ? `, ${seri}. seri` : ''}`, '#ffd75e'); if (!gor || h.unvan) bildir(`${h.unvan || h.ad} düşürüldü. ${para(odul)} kredi ödül${ek ? `, ${seri}. seri için +${para(ek)}` : ''}.`, 'iyi'); }
+    else if (D.frak && h.taraf == RAKIP[D.frak]) { const p = Math.round((h.govdeM + h.kalkanM) * 1.6); D.kredi += p; liyakat(h.unvan ? 25 : 3); if (!ucan(h.x, h.y, `+${para(p)}`, '#ffd75e')) bildir(`${TARAF[h.taraf].ad} düşürüldü. ${para(p)} kredi savaş primi.`, 'iyi'); }
     else if (!serbest(h)) cezaEkle({ sivil: 1200, tuccar: 2000, yolcu: 3500, asker: 1800, parali: 2500, vip: 5000 }[h.taraf] || 1800, sucTaraf(h)); if (h.taraf == D.frak) frakAyril('Kendi askerini vurduğun için fraksiyondan atıldın.');
   }
   if (kim === ben && h.silah) mermiTopla(.05);
@@ -5526,7 +5525,7 @@ function dokSifirla() { dok.id = null; dok.t = null; dok.dx = dok.dy = dok.ates 
 for (const [id, k] of [['dAtes', 'ates'], ['dHizlan', 'hizlan'], ['dOzel', 'ozel']]) { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); dok[k] = 1; Ses.basla(); }); for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, () => dok[k] = 0); }
 
 function hizliDegis() {
-  if (hizliYol) return hizliDur(); if (gemiler.some(g => uzak(g, ben) < 210 && dusman(g, ben))) { bildir('Yakında düşman varken hızlı yola geçemezsin.', 'uyari'); Ses.cal('olmaz'); return; }
+  if (hizliYol) return hizliDur(); if (gemiler.some(g => uzak(g, ben) < 210 && dusman(g, ben))) { bildir('Yakında düşman varken hızlı seyir açılmaz.', 'uyari'); Ses.cal('olmaz'); return; }
   hizliH = hedefG && uzak(hedefG, ben) > 200 ? hedefG : null; hizliYol = .01; Ses.cal('yol');
 }
 function hizliDur() { hizliYol = 0; const v = Math.hypot(ben.vx, ben.vy), m = ben.hiz * 1.3; if (v > m) { ben.vx *= m / v; ben.vy *= m / v; } }
@@ -5544,7 +5543,7 @@ function benGun(dt) {
   if (turbo) { const d = uzak(hg, ben), y = 44 + hg.r + ben.r; aci = Math.atan2(hg.y + hg.vy * .3 - ben.y, hg.x + hg.vx * .3 - ben.x); if (d > y) gaz = sinirla((d - y) / 45, .35, 1); else { gaz = 0; yaninda = 1; } }
   if (hizliYol) {
     if (hizliH?.yok) hizliH = null; const hy = hizliH || hedefYol; hizliYol = Math.min(1, hizliYol + dt * .8); if (hy) { aci = Math.atan2(hy.y - ben.y, hy.x - ben.x); if (uzak(ben, hy) < 85 + hizliYol * 40 + (hy.r && !hy.m ? hy.r * .6 : 0)) { hizliDur(); if (hy === hizliH) hizliH = null; else if (hy.nokta) hedefYol = null; } } if (gaz < 0 || ates) hizliDur();
-    if (hizliYol && gemiler.some(g => dusman(g, ben) && uzak(g, ben) < 170 && g.silah && g.olcek > .6)) { hizliDur(); bildir('Önünü kestiler. Hızlı yol kapandı.', 'uyari'); Ses.cal('alarm'); }
+    if (hizliYol && gemiler.some(g => dusman(g, ben) && uzak(g, ben) < 170 && g.silah && g.olcek > .6)) { hizliDur(); bildir('Önünü kestiler. Hızlı seyir kapandı.', 'uyari'); Ses.cal('alarm'); }
   }
   const f = fark(ben.a, aci), d = sinirla(f * 6, -ben.donus, ben.donus); ben.a += d * dt; ben.yat += (sinirla(-d / ben.donus - yan * .5, -1, 1) * .7 - ben.yat) * Math.min(1, dt * 6);
   let carp = perkVar('gaz') ? 2 : 1; if (hiz && enerji > 0 && gaz > 0 && !hizliYol) { carp *= turbo ? 2 : 1.5; enerji = Math.max(0, enerji - dt * (turbo ? .13 : .3)); } else enerji = Math.min(1, enerji + dt * .16);
@@ -5583,7 +5582,7 @@ function mermiGun(dt) {
 function kurallar(dt) {
   const b = bolge(), au = aureada(), i = yakinIst(), sg = uzak(ben, SIGINAK) < 260, gz = GEZEGENLER.find(g => uzak(g, ben) < 420 + g.r);
   const ad = b ? b.ad : au ? 'Aurea' : sg ? 'Sığınak' : gz ? gz.ad : uzak(i, ben) < 400 ? i.ad : (MADENLER.find(m => uzak(m, ben) < m.r)?.ad || 'Açık uzay'); if (ad != suBolge) { suBolge = ad; $('yer').textContent = ad; if (b) { bildir(`${b.ad} korsan bölgesi.`, 'uyari'); Ses.cal('alarm'); } }
-  if (au && !D.vip && !aureaDusman && D.sahip.aurea != 'ben') { if (!izinsiz) { izinsiz = 10; bildir('Burası özel bölge. VIP iznin yoksa geri dön.', 'kotu'); Ses.cal('alarm'); } izinsiz -= dt; if (izinsiz <= 0) { aureaDusman = true; izinsiz = 0; bildir('Paralı askerler ateş açıyor.', 'kotu'); } } else if (!au) { izinsiz = 0; if (aureaDusman && uzak(ben, GEZEGENLER[6]) > AUREA_R + 350) aureaDusman = false; }
+  if (au && !D.vip && !aureaDusman && D.sahip.aurea != 'ben') { if (!izinsiz) { izinsiz = 10; bildir('Burası özel bölge. Aurea geçiş iznin yoksa geri dön.', 'kotu'); Ses.cal('alarm'); } izinsiz -= dt; if (izinsiz <= 0) { aureaDusman = true; izinsiz = 0; bildir('Paralı askerler ateş açıyor.', 'kotu'); } } else if (!au) { izinsiz = 0; if (aureaDusman && uzak(ben, GEZEGENLER[6]) > AUREA_R + 350) aureaDusman = false; }
   sinirGun(i);
 }
 function ucusKare(dt) {
@@ -5607,7 +5606,7 @@ function yanas() {
   const i = yanasilacak(); if (!i) return; if (i !== SIGINAK && gemiler.some(g => dusman(g, ben) && g.hedef === ben && uzak(g, ben) < 130) && !D.ceza) { bildir('Peşinde düşman varken kapıyı açmıyorlar.', 'uyari'); Ses.cal('olmaz'); return; }
   if (kusatma === i || (D.frak && D.sahip[i.id] == RAKIP[D.frak])) { bildir('Düşman istasyonu seni içeri almıyor.', 'kotu'); Ses.cal('olmaz'); return; }
   if (i !== SIGINAK && yasakli(i)) { bildir(`${sahipAd(i.id)} seni unutmadı. Cezanı ödemeden içeri almazlar.`, 'kotu'); Ses.cal('olmaz'); return; }
-  if (i.vip && !D.vip && D.sahip.aurea != 'ben') { bildir('Altın Rıhtım yalnızca VIP kişileri alıyor.', 'kotu'); Ses.cal('olmaz'); return; }
+  if (i.vip && !D.vip && D.sahip.aurea != 'ben') { bildir('Altın Rıhtım yalnızca geçiş izni olanları alıyor.', 'kotu'); Ses.cal('olmaz'); return; }
   dokSifirla(); hizliDur(); hedefG = null; Ses.cal('yanas'); Ses.motor(0); if (i !== SIGINAK && !i.kara) D.son = i.id; D.say.yanas = (D.say.yanas || 0) + 1; if (i !== SIGINAK) D.ugra[i.id] = 1; isTeslim(i); Arayuz.limanAc(i); D.sonYan = i.id; OY.liman = 1; oykuGun(0); setTimeout(() => { if (durum == 'liman') oykuGun(0); }, 450); kaydet();
 }
 function ayril() { kaydet(); { const { x, y, a } = ben; benKur(x, y, a); } ben.vx = ben.vy = 0; ben.kalkan = ben.kalkanM; ucusaDon(); Ses.cal('kalkis'); }
@@ -5667,7 +5666,7 @@ function dalgaGun(dt) {
   if (!dalga) { if (dalgaT <= 0) { if (savas?.canli || aureada() || siginakta() || kusatma || D.ceza) dalgaT = 30; else { dalgaT = rast(280, 440); dalgaKur(); } } return; }
   const k = dalgaKalan(); dalga.T -= dt; if (k) { dalga.T = 5; return; } if (dalga.T > 0) return;
   if (siginakta() || aureada()) { dalga = null; return; }
-  if (dalga.no >= dalga.top) { const o = 1500 * dalga.top * (1 + D.gemi); D.kredi += o; bildir(`Dalgayı temizledin. ${para(o)} kredi ödül.`, 'iyi'); Ses.cal('al'); dalga = null; return; }
+  if (dalga.no >= dalga.top) { const o = 1500 * dalga.top * (1 + D.gemi); D.kredi += o; bildir(`Korsan dalgası püskürtüldü. ${para(o)} kredi ödül.`, 'iyi'); Ses.cal('al'); dalga = null; return; }
   dalga.no++; const n = 1 + dalga.no + (D.gemi / 3 | 0), a = rast(0, TAU); for (let i = 0; i < n; i++) { const u = a + rast(-.4, .4), g = belali('korsan', seviyeTip('korsan', D.gemi), ben.x + Math.cos(u) * 300, ben.y + Math.sin(u) * 300, u + Math.PI, { avci: 1 }); g.dalga = dalga; gemiler.push(g); }
   if (dalga.no == dalga.top) { const g = guclendir(gemiEkle('korsan', TIPLER.korsan[Math.min(3, 1 + D.gemi / 2 | 0)], ben.x + Math.cos(a) * 320, ben.y + Math.sin(a) * 320, a + Math.PI, { avci: 1 }), 2.6, 1.5, 1.35, `Reis ${sec(LAKAP)}`); g.ok = 6; g.seviye = 2; g.dalga = dalga; gemiler.push(g); }
   Ses.cal('alarm');
@@ -5680,7 +5679,7 @@ function aranmaGun(dt) {
 }
 
 // ---- Fraksiyon savaşı ve kuşatma ----
-const istById = id => ISTASYONLAR.find(i => i.id == id), sahipAd = id => D.sahip[id] == 'ben' ? 'Senin' : FRAK[D.sahip[id]]?.ad || (id == 'aurea' ? 'Aurea muhafızları' : 'Korsanlar'), sahipRenk = id => D.sahip[id] == 'ben' ? '#8affc8' : TARAF[D.sahip[id]].renk;
+const istById = id => ISTASYONLAR.find(i => i.id == id), sahipAd = id => D.sahip[id] == 'ben' ? 'senin kontrolünde' : FRAK[D.sahip[id]]?.ad || (id == 'aurea' ? 'Aurea muhafızları' : 'Korsanlar'), sahipRenk = id => D.sahip[id] == 'ben' ? '#8affc8' : TARAF[D.sahip[id]].renk;
 const varlik = Object.fromEntries(ISTASYONLAR.map(i => [i.id, { istasyon: 1, i, x: i.x, y: i.y, r: 19, R: 22, vx: 0, vy: 0, a: 0, olcek: 1, get taraf() { return D.sahip[i.id]; } }]));
 const canOran = i => (istCan[i.id] ?? IST_CAN[i.id]) / IST_CAN[i.id];
 function kusatHedef(g) { if (g.kusat && D.sahip[g.kusat.id] != g.taraf) return varlik[g.kusat.id]; if (g.dost && kusatma && uzak(g, kusatma) < 420) return varlik[kusatma.id]; return null; }
@@ -5758,7 +5757,7 @@ function kayaVur(k, n, kim, x, y) {
 function sabitVur(b, ox, oy) { // kaya ve istasyon isabeti
   const dx = b.x - ox, dy = b.y - oy, l = dx * dx + dy * dy || 1, carp = (h, r) => { const t = sinirla(((h.x - ox) * dx + (h.y - oy) * dy) / l, 0, 1), px = ox + dx * t, py = oy + dy * t; return (h.x - px) ** 2 + (h.y - py) ** 2 < r * r ? [px, py] : null; };
   if (b.kim === ben || b.kim.taraf == 'dost') for (const k of kayalar) { const p = !k.yok && carp(k, k.r + b.w.en); if (p) { b.o = 0; kayaVur(k, b.h, b.kim, ...p); return; } }
-  const i = b.kim === ben || b.kim.taraf == 'dost' ? kusatma : b.kim.kusat; if (i && !b.kim.istasyon) { const p = carp(i, 19); if (p) { b.o = 0; Sahne.kivilcim(...p, b.a, b.w.renk, 8); if (b.w.alan) Sahne.patla(...p, b.w.alan * .3); istVur(varlik[i.id], b.h * (b.w.mad == 'Torpil' ? 4 : 1) * (b.kim === ben || b.kim.taraf == 'dost' ? 1 : 9), b.kim, ...p); } }
+  const i = b.kim === ben || b.kim.taraf == 'dost' ? kusatma : b.kim.kusat; if (i && !b.kim.istasyon) { const p = carp(i, 19); if (p) { b.o = 0; Sahne.kivilcim(...p, b.a, b.w.renk, 8); if (b.w.alan) Sahne.patla(...p, b.w.alan * .3); istVur(varlik[i.id], b.h * (b.w.mad == 'Torpido' ? 4 : 1) * (b.kim === ben || b.kim.taraf == 'dost' ? 1 : 9), b.kim, ...p); } }
 }
 
 // ---- Işın, özel silah, perk ----
@@ -5879,7 +5878,7 @@ const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
 function bolgeBuyuk(b) {
   const n = b.sev, uygun = () => { for (let i = 0; i < 12; i++) { const a = rast(0, TAU), r = b.r * rast(.45, .8), p = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r }; if (uzak(p, ben) > 330 && uzak(p, ben) < 900) return p; } };
   if (patronVar(n) && !gemiler.some(g => g.patron !== undefined) && uzak(ben, b) < b.r * .85) { const p = uygun(); if (!p) return; const t = PATRON[n], g = gemiEkle('korsan', { ...t, ad: t.gemi }, p.x, p.y, rast(0, TAU), { ev: { ...p, r: 170 }, patron: n, unvan: t.ad, seviye: 3, hk: 1.2, boya: t.boya, ozT: 7 }); g.boy = n == 2 ? 1.35 : 1.1; g.R *= g.boy; g.r *= g.boy; gemiler.push(g); koruma(g, 2 + n); return; }
-  if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvaziyeri', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
+  if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvazörü', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
 }
 function koruma(g, n) { for (let i = 0; i < n; i++) { const a = rast(0, TAU), L = TIPLER.korsan.filter(q => q.sv <= Math.max(bolge(g)?.sev * 1.6 || 0, D.gemi)); gemiler.push(gemiEkle('korsan', sec(L), g.x + Math.cos(a) * (g.R + 18), g.y + Math.sin(a) * (g.R + 18), a, { ev: g.ev })); } }
 function patronGun(dt) {
@@ -5893,7 +5892,7 @@ function patronGun(dt) {
     else for (let i = 0; i < 6 + n * 2; i++) at(g.a + (i % 2 ? 1 : -1) * (.6 + i * .16), KALIP[2]); Ses.cal('ray', sinirla(1 - d / 400, 0, .8));
   }
 }
-function patronDustu(g) { D.patron[g.patron] = D.zaman; for (let i = 0; i < 12; i++) sandik(g.x + rast(-8, 8), g.y + rast(-8, 8), sec(['eser', 'luks', 'kristal', 'altin', 'silah']), 2 + g.patron * 2, 22, 120); Sahne.halka(g.x, g.y, 170, [1.6, .8, .3], 1.7); Sahne.sars(1.2); setTimeout(() => bildir(`${g.unvan} devrildi. Yükü etrafa saçıldı.`, 'iyi'), 700); }
+function patronDustu(g) { D.patron[g.patron] = D.zaman; for (let i = 0; i < 12; i++) sandik(g.x + rast(-8, 8), g.y + rast(-8, 8), sec(['eser', 'luks', 'kristal', 'altin', 'silah']), 2 + g.patron * 2, 22, 120); Sahne.halka(g.x, g.y, 170, [1.6, .8, .3], 1.7); Sahne.sars(1.2); setTimeout(() => bildir(`${g.unvan} düşürüldü. Yükü etrafa saçıldı.`, 'iyi'), 700); }
 
 // ---- Güneş, kara delik, kuyruklu yıldız, mezarlık ----
 function yerGun(dt) {
@@ -5914,21 +5913,21 @@ function fonRenk(p) { let r = [.03, .025, .05]; for (const [x, y, m, c] of FON) 
 const say = k => D.say[k] || 0, sahipSay = () => Object.values(D.sahip).filter(v => v == 'ben').length;
 const HEDEF = [
   ['Gemini uçur', 'W ile ilerle, fareyle yön ver.', 'Ekranın sol yarısında parmağını sürükle.', 50, () => [say('yol'), 120]],
-  ['Üç hurda topla', 'Dünya çevresinde yüzen parçaların yanından geç.', '', 100, () => [say('sandik'), 3]],
-  ['Yörünge 7 istasyonuna yanaş', 'Sarı oku izle, yaklaşınca E tuşuna bas.', 'Sarı oku izle, yaklaşınca çıkan düğmeye dokun.', 100, () => [say('yanas'), 1]],
-  ['Pazarda bir şey sat', 'Pazarda her malın nerede ucuz olduğuna da bak.', '', 100, () => [say('sat'), 1]],
-  ['Bir iş al', 'İstasyondaki İşler sekmesine bak.', '', 100, () => [say('is'), 1]],
-  ['Aldığın işi bitir', 'Q ile hızlı yola gir, sarı oku izle.', 'Hızlı yol düğmesine dokun, sarı oku izle.', 300, () => [say('teslim'), 1]],
+  ['Üç hurda topla', 'Dünya çevresindeki yüzen parçaların yanından geç.', '', 100, () => [say('sandik'), 3]],
+  ['Yörünge 7\'ye yanaş', 'Sarı oku izle, yaklaşınca E tuşuna bas.', 'Sarı oku izle, yaklaşınca Yanaş düğmesine dokun.', 100, () => [say('yanas'), 1]],
+  ['Pazarda mal sat', 'Ucuz alıp pahalı yerde sat.', '', 100, () => [say('sat'), 1]],
+  ['Bir iş al', 'İşler sekmesinden bir görev seç.', '', 100, () => [say('is'), 1]],
+  ['Aldığın işi bitir', 'Q ile hızlı seyre geç, sarı oku izle.', 'Hızlı seyir düğmesine dokun, sarı oku izle.', 300, () => [say('teslim'), 1]],
   ['Bir haydut ya da korsan düşür', 'Fareyle nişan al, sol tıkla ateş et.', 'Burnunu düşmana çevir, Ateş düğmesini basılı tut.', 300, () => [D.avlanan, 1]],
   ['Yeni bir gemi al', 'Serçe 3.500 krediye tersanede.', '', 500, () => [D.filo.filter(f => f.g > 0).length, 1]],
-  ['Dört farklı istasyona uğra', 'Haritadan yer seç, fiyatları öğren.', '', 800, () => [Object.keys(D.ugra).length, 4]],
-  ['Ekibine birini al', 'İstasyondaki Ekip sekmesinde iş arayanlar var.', '', 800, () => [D.ekip.length, 1]],
+  ['Dört farklı istasyona uğra', 'Haritadan rota seç, fiyatları öğren.', '', 800, () => [Object.keys(D.ugra).length, 4]],
+  ['Ekibine birini al', 'Ekip sekmesinden bir aday seç.', '', 800, () => [D.ekip.length, 1]],
   ['On düşman düşür', 'Korsan bölgelerinde çok, Dünya çevresinde az.', '', 1500, () => [D.avlanan, 10]],
-  ['Bir dükkân satın al', 'İstasyondaki Mülk sekmesinde. Sen uçarken para kazandırır.', '', 2000, () => [Object.keys(D.dukkan).length, 1]],
-  ['Bir fraksiyona katıl', 'Mars Birliği ya da Halka Konsorsiyumu istasyonlarında.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
-  ['Bir korsan patronunu düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
-  ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, İstasyonu kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
-  ['Aurea\'ya gir', 'VIP izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],
+  ['Bir dükkân satın al', 'Mülk sekmesinden al, uçarken düzenli gelir getirsin.', '', 2000, () => [Object.keys(D.dukkan).length, 1]],
+  ['Bir fraksiyona katıl', 'Mars Birliği ya da Halka Konsorsiyumu limanlarında.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
+  ['Bir korsan elebaşını düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
+  ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, Kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
+  ['Aurea\'ya gir', 'Aurea geçiş izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],
   ['Fırtına ya da Hükümdar al', 'Dünya\'yı almak için büyük bir gemi lazım.', '', 60000, () => [D.filo.filter(f => f.g > 7).length, 1]],
   ['Dünya\'yı geri al', 'Yörünge 7\'yi kuşat ve ordunun elinden al.', '', 250000, () => [D.sahip.dunya == 'ben' ? 1 : 0, 1]],
 ];
@@ -5941,7 +5940,7 @@ function hedefGun(dt) {
   if (sonKonum && ben) { const u = uzak(ben, sonKonum); if (u < 40) D.say.yol = say('yol') + u; } sonKonum = { x: ben.x, y: ben.y };
   if ((hedefT -= dt) > 0) return; hedefT = .5; const h = HEDEF[D.hedef]; if (!h || !bittiMi(h)) return;
   D.hedef++; D.kredi += h[3]; Ses.cal('al'); Ses.cal('kilit'); if (D.hedef == HEDEF.length) return sonAc();
-  bildir(`${h[0]}, tamam. ${para(h[3])} kredi kazandın.`, 'iyi'); kaydet();
+  bildir(`${h[0]} tamamlandı. ${para(h[3])} kredi kazandın.`, 'iyi'); kaydet();
 }
 function hedefYaz() { const o = oykuAdim(); if (o?.h) { $('hedef').hidden = false; yazi('hedefA', o.h); yazi('hedefI', typeof o.i == 'function' ? o.i() : o.i); return; } const h = HEDEF[D.hedef], e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
 const yazi = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
@@ -6032,29 +6031,29 @@ const rizaKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: 300 + 
 const OYKU = [
   { t: 'bekle', kos: () => D.hedef > 5 },
   { t: 'konus', L: [['nazli', 'Yörünge 7 hurdalığından Nezra ben. Uçurduğun tenekeyi ben kaynakladım. Dağılmadığına göre iyi iş çıkarmışım.'], ['nazli', 'Üç gün önce buraya yakın bir mekik düştü. İçindeki kayıt Dünya\'nın havasıyla ilgiliymiş. Haydutlar enkazı sökmeden sen al.']],
-    sec: [['Gidip alırım', 'tavir', 'iyi', [['nazli', 'Aferin. Yerini haritana koydum.']]], ['Karşılığında ne var?', 'tavir', 'para', [['nazli', 'Daha uçmadan pazarlık. Al sana üç yüz, gerisi iş bitince.']], () => odul_(300)]] },
+    sec: [['Gidip alırım', 'tavir', 'iyi', [['nazli', 'Aferin. Yerini haritana işaretledim.']]], ['Karşılığında ne var?', 'tavir', 'para', [['nazli', 'Daha uçmadan pazarlık. Al sana üç yüz, gerisi iş bitince.']], () => odul_(300)]] },
   { t: 'git', yer: ENKAZ, r: 130, h: 'Düşen mekiği bul', i: 'Sarı oku izle.' },
-  { t: 'vur', yer: ENKAZ, kur: y => haydutlar(D.gemi ? 3 : 2, y), h: 'Haydutları temizle', i: 'Enkazın başından ayrılmıyorlar.' },
+  { t: 'vur', yer: ENKAZ, kur: y => haydutlar(D.gemi ? 3 : 2, y), h: 'Haydutları düşür', i: 'Enkazın başından ayrılmıyorlar.' },
   { t: 'git', yer: ENKAZ, r: 26, h: 'Kaydı al', i: 'Enkazın üstünden geç.' },
-  { t: 'konus', L: [['selin', 'Kayıt on dört. Ben Kaeli Orrin. Filtre çalıştı. Tek bir odada, on dakika, ama çalıştı.'], ['selin', 'Dünya\'nın havası temizlenebilir. Aurea bunu duyarsa beni susturur. Bu kaydı bulan, lütfen bana ulaşsın.'], ['nazli', 'Yaşıyor demek. Ordu da bu kayda iyi para verir, bunu bil. Karar senin.']],
-    sec: [['Kaydı Kaeli\'ye götür', 'kayit', 'selin', [['nazli', 'Ben de öyle yapardım.']]], ['Kaydı orduya sat', 'kayit', 'ordu', [['arikan', 'Altı bin kredi hesabında. Bu konuşma hiç olmadı.'], ['nazli', 'Duydum ne yaptığını. Hiç değilse Kaeli\'yi uyar, artık ordu da peşinde.']], () => odul_(6000)]] },
-  { t: 'yanas', yer: selinYer, h: 'Kaeli ile buluş', i: () => `${selinYer().ad} istasyonuna yanaş.` },
-  { t: 'konus', L: () => [sc('kayit') == 'ordu' ? ['selin', 'Kaydı satmışsın. Yine de beni uyarmaya geldin. İkisini de unutmam.'] : ['selin', 'Kaydı getirdin. Bunu yapan ilk kişisin.'], ['selin', 'Filtrenin çekirdeği bende değil. Paslı Morrok diye bir korsan çaldı, ne olduğunu bile bilmiyor.'], ['selin', 'Üstüne gitmek için bu gemi yetmez. Hazır olunca Nezra seni arar.']], son: () => odul_(2500) },
+  { t: 'konus', L: [['selin', '14. kayıt. Ben Kaeli Orrin. Filtre çalıştı. Tek bir odada, on dakika, ama çalıştı.'], ['selin', 'Dünya\'nın havası temizlenebilir. Aurea bunu duyarsa beni susturur. Bu kaydı bulan lütfen bana ulaşsın.'], ['nazli', 'Yaşıyor demek. Ordu da bu kayda iyi para verir, haberin olsun. Karar senin.']],
+    sec: [['Kaydı Kaeli\'ye götür', 'kayit', 'selin', [['nazli', 'Ben de öyle yapardım.']]], ['Kaydı orduya sat', 'kayit', 'ordu', [['arikan', 'Altı bin kredi hesabında. Bunu kimse bilmeyecek.'], ['nazli', 'Duydum ne yaptığını. Hiç değilse Kaeli\'yi uyar, artık ordu da peşinde.']], () => odul_(6000)]] },
+  { t: 'yanas', yer: selinYer, h: 'Kaeli ile buluş', i: () => `${selinYer().ad} limanına yanaş.` },
+  { t: 'konus', L: () => [sc('kayit') == 'ordu' ? ['selin', 'Kaydı satmışsın. Yine de beni uyarmaya geldin. İkisini de unutmam.'] : ['selin', 'Kaydı getirdin. Sözünde duran ilk kişi sensin.'], ['selin', 'Filtrenin çekirdeği bende değil. Paslı Morrok diye bir korsan çaldı, ne olduğunu bile bilmiyor.'], ['selin', 'Bu gemiyle karşısına çıkamazsın. Hazır olunca Nezra seni arar.']], son: () => odul_(2500) },
   { t: 'bekle', kos: () => gemiSv() >= 2 && D.gemi >= 1 },
-  { t: 'konus', L: [['nazli', 'Morrok\'un inini buldum. Yanında iki adamı var. Gemisi pas içinde ama topları sağlam.'], ['nazli', 'Çekirdek ambarında. Gemiyi tamamen dağıtma, sonra parçalarını toplarız.']] },
-  { t: 'git', yer: INI, r: 170, h: 'Morrok\'un inine git', i: 'Mermini ve gövdeni önce tamamla.' },
+  { t: 'konus', L: [['nazli', 'Morrok\'un inini buldum. Yanında iki adamı var. Gemisi pas içinde ama topları sağlam.'], ['nazli', 'Çekirdek ambarında. Gemiyi tamamen dağıtma, parçalarını sonra toplarız.']] },
+  { t: 'git', yer: INI, r: 170, h: 'Morrok\'un inine git', i: 'Önce mermini doldur, gemini onar.' },
   { t: 'vur', yer: INI, kur: rizaKur, h: 'Morrok\'u durdur', i: 'Gövdesi azalınca teslim olur.' },
   { t: 'konus', L: [['riza', 'Tamam, tamam! Kes ateşi. O tuhaf metal topu istiyorsan al, zaten geceleri uğulduyordu.'], ['riza', 'Bırak gideyim. Morrok borcunu unutmaz.']],
-    sec: [['Bırak gitsin', 'riza', 'dost', [['riza', 'Bir gün başın sıkışırsa topları sayarım. Söz.']], () => rizaGit(0)], ['Gemisini parçala', 'riza', 'oldu', [['nazli', 'Çekirdeği aldık. Gerisini sormuyorum.']], () => { rizaGit(1); odul_(8000); }]] },
+    sec: [['Bırak gitsin', 'riza', 'dost', [['riza', 'Bir gün başın sıkışırsa arkandayım. Söz.']], () => rizaGit(0)], ['Gemisini yok et', 'riza', 'oldu', [['nazli', 'Çekirdeği aldık. Nasıl aldığını sormuyorum.']], () => { rizaGit(1); odul_(8000); }]] },
   { t: 'bekle', kos: () => gemiSv() >= 3 && D.gemi >= 2 },
-  { t: 'konus', L: [['selin', 'Çekirdeği taktım, filtre hazır. Onu Yörünge 7\'ye götürmem lazım. Mekiğimin silahı yok.'], ['selin', 'Aurea yolumu kesmesi için korsan tutmuş. Yanımda uçar mısın?']] },
+  { t: 'konus', L: [['selin', 'Çekirdeği taktım, filtre hazır. Onu Yörünge 7\'ye götürmem lazım ama mekiğim silahsız.'], ['selin', 'Aurea yolumu kesmesi için korsan tutmuş. Bana eşlik eder misin?']] },
   { t: 'git', yer: nokta_(-1230, -960, 'Kaeli\'nin mekiği'), r: 120, h: 'Kaeli\'nin yanına git', i: 'Venüs yakınında bekliyor.' },
   { t: 'eslik', h: 'Kaeli\'yi Yörünge 7\'ye götür', i: 'Mekiğin yanından ayrılma.' },
   { t: 'konus', L: [['selin', 'Vardık. Ellerim hâlâ titriyor. Teşekkür ederim.'], ['nazli', 'Filtreyi hurdalığa sakladım. Yörünge ordunun elindeyken çalıştıramayız. Sen güçlen, ben beklerim.']], son: () => odul_(15000) },
   { t: 'bekle', kos: () => gemiSv() >= 5 && D.gemi >= 4 },
-  { t: 'konus', L: [['vale', 'Aurea\'dan Lord Vaelith. Bir filtre etrafında koşturduğunu duydum. Ne kadar dokunaklı.'], ['vale', 'Dünya kirli kaldıkça insanlar bana temiz hava için para ödüyor. Yüz elli bin kredi. Filtrenin yerini söyle, sonra unut.']],
-    sec: [['Teklifi reddet', 'vale', 'red', [['vale', 'Yazık. Adamlarım zaten yola çıkmıştı.']]], ['Parayı al', 'vale', 'kabul', [['vale', 'Akıllı insanlarla çalışmak ne güzel.'], ['selin', 'Filtreyi son anda kaçırdım. Bana bir daha yazma.']], () => odul_(150000)]] },
-  { t: 'vur', kos: () => sc('vale') == 'red', yer: () => OY.y ||= { x: ben.x, y: ben.y, ad: 'Vaelith\'in adamları' }, kur: y => [0, 1, 2].map(i => gemiEkle('haydut', { ...TIPLER.parali[i ? 0 : 1], ad: 'Vaelith\'in adamı', odul: 6000 }, ben.x + Math.cos(i * 2.1) * 230, ben.y + Math.sin(i * 2.1) * 230, 0, { oyku: 1, kin: ben, tarz: ['arka', 'uzak', 'dal'][i] })), h: 'Vaelith\'in adamlarını yen', i: 'Üç gemi. Birini kuyruğuna alma.' },
+  { t: 'konus', L: [['vale', 'Aurea\'dan Lord Vaelith. Bir filtreyle dünyayı kurtarmaya çalışıyormuşsun. Ne hoş.'], ['vale', 'Dünya kirli kaldıkça insanlar temiz hava için bana para ödüyor. Yüz elli bin kredi veriyorum. Filtrenin yerini söyle, gerisini unut.']],
+    sec: [['Teklifi reddet', 'vale', 'red', [['vale', 'Yazık. Adamlarım zaten yola çıkmıştı.']]], ['Parayı al', 'vale', 'kabul', [['vale', 'Mantıklı insanlarla anlaşmak kolay oluyor.'], ['selin', 'Filtreyi son anda kaçırdım. Bir daha telsizime çıkma.']], () => odul_(150000)]] },
+  { t: 'vur', kos: () => sc('vale') == 'red', yer: () => OY.y ||= { x: ben.x, y: ben.y, ad: 'Vaelith\'in adamları' }, kur: y => [0, 1, 2].map(i => gemiEkle('haydut', { ...TIPLER.parali[i ? 0 : 1], ad: 'Vaelith\'in adamı', odul: 6000 }, ben.x + Math.cos(i * 2.1) * 230, ben.y + Math.sin(i * 2.1) * 230, 0, { oyku: 1, kin: ben, tarz: ['arka', 'uzak', 'dal'][i] })), h: 'Vaelith\'in adamlarını düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
   { t: 'konus', L: () => [['nazli', 'Geriye tek iş kaldı. Yörünge 7\'yi ordunun elinden alacaksın. O gün gelince telsizi açık tut.'], sc('vale') == 'red' ? ['selin', 'Kuşatma başlayınca istasyonun kalkanlarını içeriden kapatırım.'] : ['nazli', 'Kaeli\'den ses yok. Filtre onda, umarım döner.']] },
   { t: 'bekle', kos: () => false },
 ];
@@ -6085,14 +6084,14 @@ function eslikGun(s) {
 // Seçimlerin karşılığı son kuşatmada gelir
 function kusatmaYardim() {
   if (durum != 'ucus' || kusatma?.id != 'dunya' || OY.yardim || D.temiz) return; OY.yardim = 1; const vur = (o, t, k, m) => setTimeout(() => { if (kusatma?.id != 'dunya') return; istCan.dunya = Math.max(2000, (istCan.dunya ?? IST_CAN.dunya) - IST_CAN.dunya * o); telsiz(k, m); Sahne.patla(kusatma.x + rast(-14, 14), kusatma.y + rast(-14, 14), 12); Ses.cal('patla', .7); }, t * 1000);
-  if (D.oyku.n < OYKU.length - 1) return; if (sc('vale') == 'red') vur(.3, 5, 'selin', 'Kalkanlar kapandı. Şimdi vur!'); if (sc('riza') == 'dost') vur(.22, 12, 'riza', 'Morrok borcunu ödüyor! Arka topları biz aldık.'); if (sc('kayit') == 'ordu') vur(.1, 19, 'arikan', 'Bir kayıt için sana borcum vardı. Kuzey bataryası susacak. Ödeştik.');
+  if (D.oyku.n < OYKU.length - 1) return; if (sc('vale') == 'red') vur(.3, 5, 'selin', 'Kalkanlar kapandı. Şimdi vur!'); if (sc('riza') == 'dost') vur(.22, 12, 'riza', 'Morrok borcunu ödüyor! Arka topları biz aldık.'); if (sc('kayit') == 'ordu') vur(.1, 19, 'arikan', 'O kayıt işimize çok yaradı. Üst kuleleri kapatıyorum, ödeştik.');
 }
 function sonYazi() { return [D.oyku.n < OYKU.length - 1 ? '' : sc('vale') == 'kabul' ? 'Vaelith\'in parasıyla aldığın gemi, Vaelith\'in düzenini bitirdi. Kaeli filtreyi getirdi ama yüzüne bakmadı.' : 'Kaeli filtreyi çalıştırdı. Nezra hurdalıktan çıkıp gökyüzüne baktı ve ilk kez mavi gördü.', sc('riza') == 'dost' ? 'Paslı Morrok şimdi yörüngede yolcu taşıyor.' : ''].filter(Boolean).join(' '); }
 function telsiz(k, m) { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = KISI[k].ad; const r = document.createElement('img'), d = document.createElement('span'); r.src = PORTRE[k].a; r.alt = ''; p.className = 'telsiz'; d.append(b, m); p.append(r, d); $('bildir').append(p); Ses.cal('kilit'); setTimeout(() => p.classList.add('git'), 5600); setTimeout(() => p.remove(), 6200); }
 function konus(s) { konusma = { s, L: [...(typeof s.L == 'function' ? s.L() : s.L)], i: 0, geri: durum, sec: s.sec }; durum == 'liman' ? (durum = 'konusma', Arayuz.goster('konusma')) : ac('konusma'); konusCiz(); }
 function konusCiz() {
   const k = konusma, [kim, m] = k.L[k.i], son = k.i == k.L.length - 1, sec = son && k.sec; if ($('kYuz').dataset.k !== kim) { $('kYuz').dataset.k = kim; $('kYuz').innerHTML = yuz(kim); } $('kAd').textContent = KISI[kim].ad; $('kMetin').textContent = m; Ses.cal('tik');
-  $('kDugme').replaceChildren(...(sec ? sec.map((q, i) => [q[0], () => { D.oyku.s[q[1]] = q[2]; q[4]?.(); k.sec = null; k.L = q[3]; k.i = 0; konusCiz(); }, i]) : [[son ? 'Telsizi kapat' : 'Dinle', () => { if (!son) { k.i++; return konusCiz(); } k.s.son?.(); konusma = null; oykuIleri(); if (k.geri == 'liman') { Arayuz.limanDon(); } else ucusaDon(); }, 0]]).map(([t, f, i]) => { const b = document.createElement('button'); b.textContent = t; if (i) b.className = 'ikinci'; b.addEventListener('click', () => { Ses.basla(); f(); }); return b; })); if (!sec && !document.body.classList.contains('dokun')) $('kDugme').firstChild.focus({ preventScroll: true });
+  $('kDugme').replaceChildren(...(sec ? sec.map((q, i) => [q[0], () => { D.oyku.s[q[1]] = q[2]; q[4]?.(); k.sec = null; k.L = q[3]; k.i = 0; konusCiz(); }, i]) : [[son ? 'Telsizi kapat' : 'Sonraki', () => { if (!son) { k.i++; return konusCiz(); } k.s.son?.(); konusma = null; oykuIleri(); if (k.geri == 'liman') { Arayuz.limanDon(); } else ucusaDon(); }, 0]]).map(([t, f, i]) => { const b = document.createElement('button'); b.textContent = t; if (i) b.className = 'ikinci'; b.addEventListener('click', () => { Ses.basla(); f(); }); return b; })); if (!sec && !document.body.classList.contains('dokun')) $('kDugme').firstChild.focus({ preventScroll: true });
 }
 
 </script>
@@ -6110,7 +6109,7 @@ const Arayuz = (() => {
   function limanAc(i) { dokSifirla(); $('liman').dataset.ist = i.id; liman = i; D.govde = ben.govde; if (hedefYol === i) hedefYol = null; sekme = i === SIGINAK ? 'depo' : 'pazar'; durum = 'liman'; if (i !== SIGINAK) for (const m in MALLAR) (D.fiyat[m] ||= {})[i.id] = satis(i, m); goster('liman'); ciz(); $('icerik').scrollTop = 0; }
   function enIyi(m) { let b = null; for (const [id, f] of Object.entries(D.fiyat[m] || {})) if (id != liman.id && (!b || f > b.f)) b = { id, f }; return b && { f: b.f, yer: ISTASYONLAR.find(i => i.id == b.id).yer }; }
   function ciz() {
-    const sg = liman === SIGINAK; $('limanAd').textContent = liman.ad; $('limanNot').textContent = sg ? 'Burayı senden başka bilen yok.' : `${liman.yer}. Yönetim ${sahipAd(liman.id)}. ${liman.not}`; $('limanKredi').textContent = para(D.kredi); $('limanYuk').textContent = `${yukTop()} / ${gemim().yuk}`;
+    const sg = liman === SIGINAK; $('limanAd').textContent = liman.ad; $('limanNot').textContent = sg ? 'Burayı senden başka bilen yok.' : `${liman.yer}. ${D.sahip[liman.id] == 'ben' ? 'Kontrol sende' : `${sahipAd(liman.id)} kontrolünde`}. ${liman.not}`; $('limanKredi').textContent = para(D.kredi); $('limanYuk').textContent = `${yukTop()} / ${gemim().yuk}`;
     const S = sg ? [['depo', 'Depo'], ['kasa', 'Kasa'], ['filo', 'Filo'], ['gemim_', 'Gemim']] : [['pazar', 'Pazar'], ['is', 'İşler'], ['tersane', 'Tersane'], ['gemim_', 'Gemim'], ['filo', 'Filo'], ['ekip', 'Ekip'], ['mulk', 'Mülk'], ...(liman.kara ? [['borsa', 'Kara borsa']] : []), ...(RAKIP[D.sahip[liman.id]] ? [['frak', 'Fraksiyon']] : [])]; $('sekmeler').innerHTML = S.map(([k, a]) => `<button role="tab" data-s="${k}" aria-selected="${k == sekme}">${a}</button>`).join('');
     $('icerik').innerHTML = (!sg && engel() || '') || ({ pazar, tersane, depo, kasa, is: isler_, gemim_, filo, ekip, mulk, frak, borsa })[sekme]();
   }
@@ -6131,14 +6130,14 @@ const Arayuz = (() => {
   function isler_() {
     const L = isler(liman), dolu = koltukDolu(), kol = gemim().koltuk; const sat = (j, n, al) => `<div class="mal isl"><div class="mad"><b>${j.tur == 'yolcu' ? `${j.kisi} yolcu` : j.ad}</b><small>${yerAd(j.hedef)}${j.sn ? `, süre ${sureY(j.sn)}` : ''}${j.yer ? `, ${j.yer} birim yer kaplar` : ''}</small></div><div class="mf"><b>${para(j.odul * mesKat(j.tur) * (1 - (j.korku || 0)))}</b><small>kredi</small></div>${al ? `<button data-isal="${n}" ${kapali(D.isler.length < 4 && (j.kisi ? dolu + j.kisi <= kol : bosYer() >= j.yer))}>Kabul et</button>` : `<button class="ikinci" data-isbirak="${n}">Vazgeç</button>`}</div>`;
     const kac2 = L.map((j, n) => j.tur == 'kacak' ? sat(j, n, 1) : '').join('');
-    return `${D.isler.length ? `<h3 class="ara">Üstündeki işler</h3>${D.isler.map((j, n) => sat(j, n)).join('')}` : ''}${kac2 ? `<h3 class="ara">Kaçak işler <small>Askerlerin yanından geçme, gemini tararlar.</small></h3>${kac2}` : ''}<h3 class="ara">Yolcular <small>${dolu} / ${kol} koltuk dolu. Hasar alırsan ödeme düşer.</small></h3>${L.map((j, n) => j.tur == 'yolcu' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen yolcu yok. Birazdan yenileri gelir.</p>'}<h3 class="ara">Kurye paketleri</h3>${L.map((j, n) => j.tur == 'kurye' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen paket yok. Birazdan yenileri gelir.</p>'}
-    <h3 class="ara">Mesleklerin</h3><div class="kasa uc">${[['maden', 'Madencilik'], ['kurye', 'Kuryelik'], ['yolcu', 'Yolcu taşıma'], ['kacak', 'Kaçakçılık']].map(([k, a]) => `<div><small>${a}</small><b>Seviye ${mesSv(k)}</b><small>Kazanç yüzde ${Math.round(mesKat(k) * 100 - 100)} fazla</small></div>`).join('')}</div><p class="dipnot">Maden için Ay Kuşağı ya da Buz Halkası'na git. Kayaları vurup parçaladıkça maden çıkar.</p>`;
+    return `${D.isler.length ? `<h3 class="ara">Aktif işlerin</h3>${D.isler.map((j, n) => sat(j, n)).join('')}` : ''}${kac2 ? `<h3 class="ara">Kaçak işler <small>Askerlerin yanından geçme, gemini tararlar.</small></h3>${kac2}` : ''}<h3 class="ara">Yolcular <small>${dolu} / ${kol} koltuk dolu. Hasar alırsan ödeme düşer.</small></h3>${L.map((j, n) => j.tur == 'yolcu' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen yolcu yok. Başka bir istasyona uğra.</p>'}<h3 class="ara">Kurye paketleri</h3>${L.map((j, n) => j.tur == 'kurye' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen paket yok. Başka bir istasyona uğra.</p>'}
+    <h3 class="ara">Mesleklerin</h3><div class="kasa uc">${[['maden', 'Madencilik'], ['kurye', 'Kuryelik'], ['yolcu', 'Yolcu taşıma'], ['kacak', 'Kaçakçılık']].map(([k, a]) => `<div><small>${a}</small><b>Seviye ${mesSv(k)}</b><small>+%${Math.round(mesKat(k) * 100 - 100)} kazanç</small></div>`).join('')}</div><p class="dipnot">Maden için Ay Kuşağı ya da Buz Halkası'na git. Kayaları vurup parçaladıkça maden çıkar.</p>`;
   }
   const gelF = (f, k) => Math.round((400 + GEMILER[f.g].fiyat * .045) * Math.pow((f.gel[k] || 0) + 1, 1.5) / 10) * 10;
   function gemim_() {
     const f = akt(), o = gemim(), sg = liman === SIGINAK, on = onarim(), y = Math.round(D.govde / o.govde * 100), kis = Math.min(on, D.kredi); resim ||= Sahne.kucukResimler();
-    const sil = (T, yuva) => Object.entries(T).filter(([k, w]) => !w.yasak || f[yuva] == k || D.silahlar[k]).map(([k, w]) => { const t = f[yuva] == k, v = D.silahlar[k] || 0; return `<div class="mal isl"><div class="mad"><b>${w.ad}</b><small>${w.not}${w.mad ? ` ${w.mad} harcar.` : ''}</small></div><div class="mf"><b>${para(w.hasar * o.hc * (w.hiz || (w.tek ? 15 : 1) / w.ara))}</b><small>hasar/sn</small></div>${t ? (yuva == 'ozel' ? `<button class="ikinci" data-sok="ozel">Çıkar</button>` : '<strong class="sonuk">Takılı</strong>') : v ? `<button data-tak="${yuva}:${k}">Tak</button>` : sg ? '<span></span>' : `<button data-silal="${yuva}:${k}" ${kapali(D.kredi >= w.fiyat)}>${para(w.fiyat)} al, tak</button>`}</div>`; }).join('');
-    return `<div class="kutu"><img src="${Sahne.gemiResim(GEMILER[f.g].m, f.boya, f.alev)}" alt=""><div><h3>${o.ad}</h3><p>${o.taret ? `${o.taret} taret. ` : ''}Yeteneği ${PERK[o.perk].ad}, ${PERK[o.perk].not.toLocaleLowerCase('tr')}. ${PERK_SURE} saniye sürer.</p><p>${on ? `Gövde yüzde ${y} sağlam.` : 'Gövdede hasar yok.'}</p></div>${on && !sg ? `<button data-is="onar" ${kapali(kis >= 1)}>${kis < on ? `${para(kis)} kredilik onar` : `${para(on)} krediye onar`}</button>` : ''}</div>
+    const sil = (T, yuva) => Object.entries(T).filter(([k, w]) => !w.yasak || f[yuva] == k || D.silahlar[k]).map(([k, w]) => { const t = f[yuva] == k, v = D.silahlar[k] || 0; return `<div class="mal isl"><div class="mad"><b>${w.ad}</b><small>${w.not}${w.mad ? ` ${w.mad} harcar.` : ''}</small></div><div class="mf"><b>${para(w.hasar * o.hc * (w.hiz || (w.tek ? 15 : 1) / w.ara))}</b><small>hasar/sn</small></div>${t ? (yuva == 'ozel' ? `<button class="ikinci" data-sok="ozel">Çıkar</button>` : '<strong class="sonuk">Takılı</strong>') : v ? `<button data-tak="${yuva}:${k}">Tak</button>` : sg ? '<span></span>' : `<button data-silal="${yuva}:${k}" ${kapali(D.kredi >= w.fiyat)}>${para(w.fiyat)} krediye al</button>`}</div>`; }).join('');
+    return `<div class="kutu"><img src="${Sahne.gemiResim(GEMILER[f.g].m, f.boya, f.alev)}" alt=""><div><h3>${o.ad}</h3><p>${o.taret ? `${o.taret} taret. ` : ''}Yeteneği ${PERK[o.perk].ad}, ${PERK[o.perk].not.toLocaleLowerCase('tr')}. ${PERK_SURE} saniye sürer.</p><p>${on ? `Gövde %${y}.` : 'Gövde sağlam.'}</p></div>${on && !sg ? `<button data-is="onar" ${kapali(kis >= 1)}>${kis < on ? `${para(kis)} kredilik onar` : `${para(on)} krediye onar`}</button>` : ''}</div>
     ${sg ? '' : `<h3 class="ara">Geliştirme</h3><div class="gel">${Object.entries(GELISTIR).map(([k, g]) => { const s = f.gel[k] || 0, u = gelF(f, k); return `<div><b>${g.ad}</b><small>${g.not}</small><span class="nokta">${[0, 1, 2, 3, 4].map(i => `<i class="${i < s ? 'v' : ''}"></i>`).join('')}</span>${s < 5 ? `<button data-gel="${k}" ${kapali(D.kredi >= u)}>${para(u)}</button>` : '<strong class="sonuk">Son seviye</strong>'}</div>`; }).join('')}</div>`}
     <h3 class="ara">Ana silah</h3>${sil(ANA, 'ana')}<h3 class="ara">Özel silah</h3>${sil(OZEL, 'ozel')}
     <h3 class="ara">Gövde boyası</h3><div class="renkler"><button data-boya="" aria-pressed="${!f.boya}">Fabrika</button>${Object.entries(BOYALAR).map(([r, a]) => `<button data-boya="${r}" aria-pressed="${f.boya == r}" aria-label="${a}" title="${a}" style="background:${r}"></button>`).join('')}</div>
@@ -6146,30 +6145,30 @@ const Arayuz = (() => {
   }
   function borsa() {
     const f = akt(), o = gemim(), S = [...Object.entries(ANA).map(q => ['ana', ...q]), ...Object.entries(OZEL).map(q => ['ozel', ...q])].filter(q => q[2].yasak), b = Math.round(borc() * 1.25);
-    return `<h3 class="ara">Yasaklı silahlar <small>Askerler kullandığını görürse ceza yersin.</small></h3>${S.map(([y, k, w]) => `<div class="mal isl"><div class="mad"><b>${w.ad}</b><small>${w.not}${w.mad ? ` ${w.mad} harcar.` : ''}</small></div><div class="mf"><b>${para(w.hasar * o.hc * (w.hiz || (w.tek ? 15 : 1) / w.ara))}</b><small>hasar/sn</small></div>${f[y] == k ? '<strong class="sonuk">Takılı</strong>' : D.silahlar[k] ? `<button data-tak="${y}:${k}">Tak</button>` : `<button data-silal="${y}:${k}" ${kapali(D.kredi >= w.fiyat)}>${para(w.fiyat)} al, tak</button>`}</div>`).join('')}
+    return `<h3 class="ara">Yasaklı silahlar <small>Askerler kullandığını görürse ceza yersin.</small></h3>${S.map(([y, k, w]) => `<div class="mal isl"><div class="mad"><b>${w.ad}</b><small>${w.not}${w.mad ? ` ${w.mad} harcar.` : ''}</small></div><div class="mf"><b>${para(w.hasar * o.hc * (w.hiz || (w.tek ? 15 : 1) / w.ara))}</b><small>hasar/sn</small></div>${f[y] == k ? '<strong class="sonuk">Takılı</strong>' : D.silahlar[k] ? `<button data-tak="${y}:${k}">Tak</button>` : `<button data-silal="${y}:${k}" ${kapali(D.kredi >= w.fiyat)}>${para(w.fiyat)} krediye al</button>`}</div>`).join('')}
     <h3 class="ara">Yasaklı mühimmat</h3>${adetler()}<div class="liste">${muhimmat_(true)}</div>
     <h3 class="ara">Gizli işler</h3><div class="kutu"><div><h3>Gizli bölme</h3><p>${D.bolme ? 'Takılı. Kaçak malını bulmaları çok daha uzun sürüyor.' : 'Askerlerin kaçak malını bulması çok daha uzun sürer.'}</p></div>${D.bolme ? '' : `<button data-bolme="1" ${kapali(D.kredi >= 45000)}>45.000 krediye al</button>`}</div><div class="kutu"><div><h3>Sabıka kaydı</h3><p>${b ? `${arayanAd()} seni unutur, bölgelerine yeniden girebilirsin.` : 'Kaydın temiz.'}</p></div>${b ? `<button data-temiz="${b}" ${kapali(D.kredi >= b)}>${para(b)} krediye sildir</button>` : ''}</div>`;
   }
   const isAd = { aktif: 'Sen kullanıyorsun', koruma: 'Yanında uçuyor', hangar: 'Sığınakta', yagma: 'Yağmada' }, onarF = f => Math.ceil((ozellik(f).govde - (f.id == D.aktif ? D.govde : f.govde)) * (1.2 + f.g * .45));
   function filo() {
     resim ||= Sahne.kucukResimler(); const bos = D.ekip.filter(e => !e.g), kor = D.filo.filter(f => f.is == 'koruma').length;
-    return `<p class="dipnot">Pilotu olan gemi yanında uçar ya da yağmaya çıkar. En çok 3 gemi yanında uçabilir.</p><div class="gemiler genis">${D.filo.map(f => { const o = ozellik(f), e = ekibi(f), pil = rolGuc(f, 'pilot'), a = f.is == 'aktif', on = onarF(f); return `<article class="${a ? 'benim' : ''}"><img src="${Sahne.gemiResim(GEMILER[f.g].m, f.boya, f.alev)}" alt=""><h3>${o.ad}</h3><p>${isAd[f.is]}. Gövde yüzde ${Math.max(1, Math.round((a ? D.govde : f.govde) / o.govde * 100))}. ${ANA[f.ana].ad}.${pil && !a ? ` Yağma geliri dakikada ${para(yagmaGelir(f))}.` : ''}</p>
-      <div class="ekipler">${e.map(q => `<button class="ikinci" data-indir="${q.id}" title="Gemiden indir">${kac(q.ad)}, ${ROL[q.rol].ad} ${q.sv} ×</button>`).join('')}${e.length < o.ekip ? bos.length ? `<select id="ata${f.id}" data-ata="${f.id}" aria-label="Eleman yerleştir"><option value="">Eleman yerleştir</option>${bos.map(q => `<option value="${q.id}">${kac(q.ad)}, ${ROL[q.rol].ad} ${q.sv}</option>`).join('')}</select>` : `<small>${o.ekip - e.length} kişilik yer boş</small>` : ''}</div>
-      <div class="dugmeler">${a ? '' : f.is == 'hangar' ? `<button data-gec="${f.id}" ${kapali(yukTop() <= o.yuk && koltukDolu() <= o.koltuk)}>Buna geç</button><button class="ikinci" data-koru="${f.id}" ${kapali(pil && kor < 3)}>Yanımda uçsun</button><button class="ikinci" data-yagma="${f.id}" ${kapali(pil)}>Yağmaya yolla</button><button class="ikinci" data-gsat="${f.id}">${GEMILER[f.g].fiyat ? `Sat, ${para(GEMILER[f.g].fiyat * .7)}` : 'Elden çıkar'}</button>` : `<button class="ikinci" data-hangar="${f.id}">Sığınağa çek</button>`}${on > 0 && !a ? `<button data-fonar="${f.id}" ${kapali(D.kredi >= on)}>Onar, ${para(on)}</button>` : ''}</div></article>`; }).join('')}</div>`;
+    return `<p class="dipnot">Pilot atadığın gemiler seninle uçar (en fazla 3) ya da yağmaya çıkar.</p><div class="gemiler genis">${D.filo.map(f => { const o = ozellik(f), e = ekibi(f), pil = rolGuc(f, 'pilot'), a = f.is == 'aktif', on = onarF(f); return `<article class="${a ? 'benim' : ''}"><img src="${Sahne.gemiResim(GEMILER[f.g].m, f.boya, f.alev)}" alt=""><h3>${o.ad}</h3><p>${isAd[f.is]}. Gövde %${Math.max(1, Math.round((a ? D.govde : f.govde) / o.govde * 100))}. ${ANA[f.ana].ad}.${pil && !a ? ` Yağma geliri dakikada ${para(yagmaGelir(f))}.` : ''}</p>
+      <div class="ekipler">${e.map(q => `<button class="ikinci" data-indir="${q.id}" title="Gemiden indir">${kac(q.ad)}, ${ROL[q.rol].ad} ${q.sv} ×</button>`).join('')}${e.length < o.ekip ? bos.length ? `<select id="ata${f.id}" data-ata="${f.id}" aria-label="Gemiye ata"><option value="">Gemiye ata</option>${bos.map(q => `<option value="${q.id}">${kac(q.ad)}, ${ROL[q.rol].ad} ${q.sv}</option>`).join('')}</select>` : `<small>${o.ekip - e.length} kişilik yer boş</small>` : ''}</div>
+      <div class="dugmeler">${a ? '' : f.is == 'hangar' ? `<button data-gec="${f.id}" ${kapali(yukTop() <= o.yuk && koltukDolu() <= o.koltuk)}>Bu gemiye geç</button><button class="ikinci" data-koru="${f.id}" ${kapali(pil && kor < 3)}>Korumaya al</button><button class="ikinci" data-yagma="${f.id}" ${kapali(pil)}>Yağmaya yolla</button><button class="ikinci" data-gsat="${f.id}">${GEMILER[f.g].fiyat ? `Sat (${para(GEMILER[f.g].fiyat * .7)})` : 'Hurdaya ayır'}</button>` : `<button class="ikinci" data-hangar="${f.id}">Sığınağa çek</button>`}${on > 0 && !a ? `<button data-fonar="${f.id}" ${kapali(D.kredi >= on)}>Onar (${para(on)})</button>` : ''}</div></article>`; }).join('')}</div>`;
   }
   function ekip() {
-    const L = adaylar(liman); return `<h3 class="ara">İş arayanlar</h3>${L.map((e, n) => `<div class="mal isl"><div class="mad"><b>${kac(e.ad)}, ${ROL[e.rol].ad} ${e.sv}</b><small>${ROL[e.rol].not}</small></div><div class="mf"><b>${para(e.f)}</b><small>kredi</small></div><button data-ise="${n}" ${kapali(D.kredi >= e.f)}>İşe al</button></div>`).join('') || '<p class="bos">Şu an iş arayan yok. Birazdan yenileri gelir.</p>'}
-    <h3 class="ara">Elemanların</h3>${D.ekip.map(e => { const f = D.filo.find(q => q.id == e.g); return `<div class="mal isl"><div class="mad"><b>${kac(e.ad)}, ${ROL[e.rol].ad} ${e.sv}</b><small>${f ? `${GEMILER[f.g].ad} gemisinde` : 'Görev bekliyor'}</small></div><span></span>${f ? `<button class="ikinci" data-indir="${e.id}">Gemiden indir</button>` : ekibi(akt()).length < gemim().ekip ? `<button data-bindir="${e.id}">Gemime al</button>` : `<button class="ikinci" data-kov="${e.id}">İşten çıkar</button>`}</div>`; }).join('') || '<p class="bos">Henüz elemanın yok.</p>'}`;
+    const L = adaylar(liman); return `<h3 class="ara">Adaylar</h3>${L.map((e, n) => `<div class="mal isl"><div class="mad"><b>${kac(e.ad)}, ${ROL[e.rol].ad} ${e.sv}</b><small>${ROL[e.rol].not}</small></div><div class="mf"><b>${para(e.f)}</b><small>kredi</small></div><button data-ise="${n}" ${kapali(D.kredi >= e.f)}>Ekibe al</button></div>`).join('') || '<p class="bos">Şu an aday yok. Başka bir istasyona uğra.</p>'}
+    <h3 class="ara">Ekibin</h3>${D.ekip.map(e => { const f = D.filo.find(q => q.id == e.g); return `<div class="mal isl"><div class="mad"><b>${kac(e.ad)}, ${ROL[e.rol].ad} ${e.sv}</b><small>${f ? `${GEMILER[f.g].ad} gemisinde` : 'Görev bekliyor'}</small></div><span></span>${f ? `<button class="ikinci" data-indir="${e.id}">Gemiden indir</button>` : ekibi(akt()).length < gemim().ekip ? `<button data-bindir="${e.id}">Gemime al</button>` : `<button class="ikinci" data-kov="${e.id}">Ekipten çıkar</button>`}</div>`; }).join('') || '<p class="bos">Henüz ekibinde kimse yok.</p>'}`;
   }
   function mulk() {
     const id = liman.id, [a, f] = DUKKAN[id], s = D.dukkan[id] || 0, u = Math.round(f * (1 + s * .8)), L = Object.keys(DUKKAN).filter(k => D.dukkan[k] || D.sahip[k] == 'ben');
     return `<div class="kutu"><div><h3>${a}</h3><p>${s ? `Seviye ${s}. Dakikada ${para(dukkanGelir(id))} kredi getiriyor.` : `Alırsan dakikada ${para(f * .045)} kredi getirir.`}</p></div>${s < 5 ? `<button data-dukkan="1" ${kapali(D.kredi >= u)}>${s ? `${para(u)} krediye büyüt` : `${para(u)} krediye al`}</button>` : '<strong class="sonuk">Son seviye</strong>'}</div>
-    ${liman.kara ? '' : `<div class="kutu"><div><h3>Aurea VIP izni</h3><p>${D.vip ? 'İznin var. Aurea kapıları sana açık.' : 'Aurea gezegenine girmek ve orada alışveriş yapmak için gerekli.'}</p></div>${D.vip ? '' : `<button data-is="vip" ${kapali(D.kredi >= VIP_FIYAT)}>${para(VIP_FIYAT)} krediye al</button>`}</div>`}
+    ${liman.kara ? '' : `<div class="kutu"><div><h3>Aurea geçiş izni</h3><p>${D.vip ? 'İznin var. Aurea kapıları sana açık.' : 'Aurea gezegenine girmek ve orada alışveriş yapmak için gerekli.'}</p></div>${D.vip ? '' : `<button data-is="vip" ${kapali(D.kredi >= VIP_FIYAT)}>${para(VIP_FIYAT)} krediye al</button>`}</div>`}
     <h3 class="ara">Düzenli gelirin</h3><div class="kasa"><div><small>Dakikada toplam</small><b>${para(gelirToplam())}</b></div></div>${L.map(k => `<div class="mal isl"><div class="mad"><b>${istById(k).yer}</b><small>${[D.dukkan[k] && `${DUKKAN[k][0]}, seviye ${D.dukkan[k]}`, D.sahip[k] == 'ben' && 'Vergi'].filter(Boolean).join(' ve ')}</small></div><div class="mf"><b>${para(dukkanGelir(k) + vergi(k))}</b></div><span></span></div>`).join('')}`;
   }
   function frak() {
     const t = D.sahip[liman.id], F = FRAK[t], ben_ = D.frak == t, r = rutbem(), s = RUTBE[RUTBE.indexOf(r) + 1];
-    return `<div class="kutu"><div><h3>${F.ad}</h3><p>${F.not} ${FRAK[RAKIP[t]].ad} ile savaştalar.</p></div>${ben_ ? '<button class="ikinci" data-ayrilf="1">Fraksiyondan ayrıl</button>' : D.frak ? `<strong class="sonuk">${FRAK[D.frak].ad} üyesisin</strong>` : '<button data-katil="1">Katıl</button>'}</div>${ben_ ? `<div class="kasa"><div><small>Rütben</small><b>${r[1]}</b><small>${s ? `${s[1]} için ${s[0] - D.liyakat} liyakat daha` : 'En yüksek rütbe'}</small></div><div><small>Dakikada maaş</small><b>${para(r[2])}</b></div></div><p class="dipnot">Düşman askeri vur, savunmaya katıl, düşman bölgesi ele geçir. Liyakatin artar.</p>` : `<p class="dipnot">Katılırsan maaş alırsın, askerleri yanında savaşır. ${FRAK[RAKIP[t]].ad} seni düşman sayar ve istasyonlarına almaz.</p>`}`;
+    return `<div class="kutu"><div><h3>${F.ad}</h3><p>${F.not} ${FRAK[RAKIP[t]].ad} ile savaştalar.</p></div>${ben_ ? '<button class="ikinci" data-ayrilf="1">Fraksiyondan ayrıl</button>' : D.frak ? `<strong class="sonuk">${FRAK[D.frak].ad} üyesisin</strong>` : '<button data-katil="1">Katıl</button>'}</div>${ben_ ? `<div class="kasa"><div><small>Rütben</small><b>${r[1]}</b><small>${s ? `${s[1]} için ${s[0] - D.liyakat} liyakat daha` : 'En yüksek rütbe'}</small></div><div><small>Dakikada maaş</small><b>${para(r[2])}</b></div></div><p class="dipnot">Düşman askeri düşür, savunmaya katıl, düşman bölgesi ele geçir. Liyakatin artar.</p>` : `<p class="dipnot">Katılırsan maaş alırsın, askerleri yanında savaşır. ${FRAK[RAKIP[t]].ad} seni düşman sayar ve istasyonlarına almaz.</p>`}`;
   }
   $('liman').addEventListener('change', e => { const s = e.target.closest('select[data-ata]'); if (!s || !s.value) return; D.ekip.find(q => q.id == s.value).g = +s.dataset.ata; Ses.cal('al'); kaydet(); ciz(); });
   function yeniEylem(d) { // true dönerse işlem yapılmıştır
@@ -6191,7 +6190,7 @@ const Arayuz = (() => {
     const M = Object.keys(MALLAR).filter(m => D.yuk[m] || D.depo[m]); if (!M.length) return '<p class="bos">Depo da ambar da boş. Getirdiğin yükü burada saklayabilirsin.</p>';
     return adetler() + `<div class="liste">${M.map(m => `<div class="mal depo"><div class="mad"><b>${MALLAR[m].ad}</b></div><div class="mv"><b>${D.yuk[m] || 0}</b><small>ambarda</small></div><button data-koy="${m}" ${D.yuk[m] ? '' : 'disabled'}>Depoya koy</button><div class="mv"><b>${D.depo[m] || 0}</b><small>depoda</small></div><button class="ikinci" data-cek="${m}" ${D.depo[m] && bosYer() > 0 ? '' : 'disabled'}>Gemiye al</button></div>`).join('')}</div>`;
   }
-  const kasa = () => `<div class="kasa"><div><small>Üzerinde</small><b>${para(D.kredi)}</b></div><div><small>Kasada</small><b>${para(D.kasa)}</b></div></div><div class="kutu"><label for="tutar">Tutar</label><input id="tutar" type="number" inputmode="numeric" min="1" step="1" placeholder="1000"><button data-is="yatir">Kasaya koy</button><button class="ikinci" data-is="cekp">Kasadan al</button></div><div class="kutu"><button data-is="yatirH" ${D.kredi ? '' : 'disabled'}>Hepsini kasaya koy</button><button class="ikinci" data-is="cekH" ${D.kasa ? '' : 'disabled'}>Hepsini kasadan al</button></div>`;
+  const kasa = () => `<div class="kasa"><div><small>Gemide</small><b>${para(D.kredi)}</b></div><div><small>Kasada</small><b>${para(D.kasa)}</b></div></div><div class="kutu"><label for="tutar">Tutar</label><input id="tutar" type="number" inputmode="numeric" min="1" step="1" placeholder="1000"><button data-is="yatir">Yatır</button><button class="ikinci" data-is="cekp">Çek</button></div><div class="kutu"><button data-is="yatirH" ${D.kredi ? '' : 'disabled'}>Hepsini yatır</button><button class="ikinci" data-is="cekH" ${D.kasa ? '' : 'disabled'}>Hepsini çek</button></div>`;
   const kac_ = (m, max) => Math.max(0, Math.min(adet == 'hepsi' ? 1e9 : adet, max)), tasi = (a, b, m, n) => { a[m] = (a[m] || 0) - n; if (!a[m]) delete a[m]; b[m] = (b[m] || 0) + n; };
   $('liman').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b || b.disabled) return; Ses.basla(); const d = b.dataset; let ses = 'tik';
@@ -6265,7 +6264,7 @@ const Arayuz = (() => {
     // oyuncu
     { const q = (t * .6) % 1; x.strokeStyle = '#fff'; x.globalAlpha = (1 - q) * .7; x.lineWidth = 1.5; x.beginPath(); x.arc(ox, oy, 8 + q * 22, 0, TAU); x.stroke(); x.globalAlpha = 1; x.save(); x.translate(ox, oy); x.rotate(-ben.a); x.fillStyle = '#fff'; x.strokeStyle = '#08090d'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(13, 0); x.lineTo(-8, 8); x.lineTo(-4, 0); x.lineTo(-8, -8); x.closePath(); x.stroke(); x.fill(); x.restore(); }
     // yönetimlerin renkleri
-    x.textAlign = 'left'; x.font = '600 14px "Saira Semi Condensed",sans-serif'; const L = W < 560 || H < 300 ? [] : [...Object.keys(FRAK).map(f => [FRAK[f].ad, FRAK[f].renk]), ['Korsan', '#ff4b3e'], ...(Object.values(D.sahip).includes('ben') ? [['Senin', '#8affc8']] : [])]; L.forEach(([m, c], i) => { const yy = H - 14 - (L.length - 1 - i) * 20; x.fillStyle = c; x.fillRect(12, yy - 10, 11, 11); x.lineWidth = 3; x.strokeStyle = '#08090dd0'; x.strokeText(m, 30, yy); x.fillStyle = '#e9e4d6'; x.fillText(m, 30, yy); });
+    x.textAlign = 'left'; x.font = '600 14px "Saira Semi Condensed",sans-serif'; const L = W < 560 || H < 300 ? [] : [...Object.keys(FRAK).map(f => [FRAK[f].ad, FRAK[f].renk]), ['Korsan', '#ff4b3e'], ...(Object.values(D.sahip).includes('ben') ? [['Senin bölgen', '#8affc8']] : [])]; L.forEach(([m, c], i) => { const yy = H - 14 - (L.length - 1 - i) * 20; x.fillStyle = c; x.fillRect(12, yy - 10, 11, 11); x.lineWidth = 3; x.strokeStyle = '#08090dd0'; x.strokeText(m, 30, yy); x.fillStyle = '#e9e4d6'; x.fillText(m, 30, yy); });
   }
   const yakinlas = (k, px, py) => { haritaOlc(); if (hv.z == 1) { hv.x = (HX[0] + HX[1]) / 2; hv.y = (HY[0] + HY[1]) / 2; haritaOlc(); } const a = ho.x(px), b = ho.y(py); hv.z = sinirla(hv.z * k, 1, 6); const s = ho.s; haritaOlc(); if (hv.z > 1) { hv.x = a - (px - hr.width / 2) / ho.s; hv.y = b + (py - hr.height / 2) / ho.s; } haritaCiz(); };
   hk.addEventListener('wheel', e => { e.preventDefault(); yakinlas(e.deltaY < 0 ? 1.25 : .8, e.clientX - hr.left, e.clientY - hr.top); }, { passive: false }); for (const [id, k] of [['hYakin', 1.6], ['hUzak', .625]]) $(id).addEventListener('click', () => { Ses.basla(); if (hv.z == 1 && k > 1) { hv.z = 1.6; hv.x = ben.x; hv.y = ben.y; haritaCiz(); } else yakinlas(k, hr.width / 2, hr.height / 2); });
@@ -6307,16 +6306,16 @@ const Arayuz = (() => {
     // DOM
     hedefYaz(); yaz('kredi', para(D.kredi)); yaz('yuk', `${yukTop()} / ${gemim().yuk}`); gen('bGovde', ben.govde / ben.govdeM); gen('bKalkan', ben.kalkan / ben.kalkanM); gen('bIsi', isi); gen('bEnerji', enerji); $('bIsi').classList.toggle('dolu', kilitli); { const c = ben.silah.cep, v = D.muhimmat[akt().ana] || 0; $('mermiA').hidden = $('mermiS').hidden = !c; if (c) { yaz('mermiS', `${v} / ${c}`); $('mermiS').classList.toggle('az', v < c * .2); } } if (dokM()) { yaz('dMermi', ben.silah.cep ? `${D.muhimmat[akt().ana] || 0}` : ''); halka('dAtes', isi); halka('dHizlan', enerji); $('dAtes').classList.toggle('dolu', kilitli); $('kilitB').hidden = !hedefG && !gemiler.some(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420); } yaz('hiz', `${Math.round(Math.hypot(ben.vx, ben.vy))} km/sn`);
     const pr = gemim(), pg = sure - perkT; const pk = PERK[pr.perk].ad, ps = pg < PERK_SURE ? Math.ceil(PERK_SURE - pg) : pg < PERK_BEKLE ? Math.ceil(PERK_BEKLE - pg) : ''; yaz('perkA', dokM() && ps ? `${pk} ${ps}` : pk); yaz('perkN', `${ps}`); halka('perkB', pg < PERK_SURE ? 1 - pg / PERK_SURE : pg < PERK_BEKLE ? (pg - PERK_SURE) / (PERK_BEKLE - PERK_SURE) : 1); $('perkB').setAttribute('aria-pressed', pg < PERK_SURE); $('perkB').classList.toggle('bekle', pg >= PERK_SURE && pg < PERK_BEKLE);
-    const oz = akt().ozel; $('ozelB').hidden = $('dOzel').hidden = !oz; if (oz) { const n = D.muhimmat[oz] || 0; yaz('ozelA', OZEL[oz].mad.replace('Ray ç', 'Ç')); yaz('ozelN', `${n}`); yaz('dOzelA', `${OZEL[oz].mad.split(' ')[0]} ${n}`); }
-    const ol_ = []; if (dalga) ol_.push(['kotu', dalga.no ? `Korsan dalgası ${dalga.no} / ${dalga.top}, kalan ${dalgaKalan()}` : 'Korsan dalgası yaklaşıyor']); if (kusatma) ol_.push(['kotu', `${kusatma.yer} kuşatması yüzde ${Math.round(100 - canOran(kusatma) * 100)}`]); if (savas) ol_.push(['', `${savas.hedef.yer} saldırı altında${savas.canli ? `, düşman ${savas.guc}` : savas.kalan > 0 ? ` ${sureY(savas.kalan)}` : ''}`]); for (const j of D.isler) ol_.push(['', `${j.kisi ? `${j.kisi} yolcu` : j.ad}, ${yerAd(j.hedef)}${j.sn ? ` ${sureY(j.sn)}` : ''}`]);
+    const oz = akt().ozel; $('ozelB').hidden = $('dOzel').hidden = !oz; if (oz) { const n = D.muhimmat[oz] || 0; yaz('ozelA', OZEL[oz].mad); yaz('ozelN', `${n}`); yaz('dOzelA', `${OZEL[oz].mad.split(' ')[0]} ${n}`); }
+    const ol_ = []; if (dalga) ol_.push(['kotu', dalga.no ? `Korsan dalgası ${dalga.no}/${dalga.top} · ${dalgaKalan()} gemi kaldı` : 'Korsan dalgası yaklaşıyor']); if (kusatma) ol_.push(['kotu', `${kusatma.yer} kuşatması %${Math.round(100 - canOran(kusatma) * 100)}`]); if (savas) ol_.push(['', `${savas.hedef.yer} saldırı altında${savas.canli ? ` · ${savas.guc} düşman` : savas.kalan > 0 ? ` · ${sureY(savas.kalan)}` : ''}`]); for (const j of D.isler) ol_.push(['', `${j.kisi ? `${j.kisi} yolcu` : j.ad}, ${yerAd(j.hedef)}${j.sn ? ` · ${sureY(j.sn)}` : ''}`]);
     if (taraK || tara > .05) ol_.unshift(['kotu', taraK ? 'Devriye gemini tarıyor' : 'Devriyeden uzaklaştın']);
     const os = ol_.map(q => q.join()).join('|'); if (os !== sonM) { sonM = os; $('olay').replaceChildren(...ol_.map(([c, t]) => { const p = document.createElement('p'); p.className = c; p.textContent = t; return p; })); }
     const ks = durum == 'ucus' && D.hedef > 6 && kusatilacak(); $('kusatB').hidden = !ks; if (ks) yaz('kusatA', dokM() ? 'Kuşat' : 'İstasyonu kuşat');
     const y = yildiz(), bc = borc(); $('aranma').hidden = !bc; $('yildizlar').hidden = !y; $('yildizlar').classList.toggle('kayip', izKayip()); if (bc) { yaz('cezaM', `${para(bc)} kredi ceza`); yaz('cezaA', !y ? `${arayanAd()} seni unutmadı` : izKayip() ? 'İzini kaybettiler' : 'Peşindeler'); $('yildizlar').innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= y ? 'v' : ''}"></i>`).join(''); $('odeB').disabled = D.kredi < bc; } kilitGoster(W, H, F, ok, dt);
-    const i = durum == 'ucus' && yanasilacak(), m = i ? i.ad : izinsiz > 0 ? 'cik' : ''; const p = $('istem'); p.hidden = !m; if (i) yaz('istemM', i.vip && !D.vip && D.sahip.aurea != 'ben' ? 'VIP izni gerekli' : i === SIGINAK ? 'Sığınağa gir' : dokM() ? 'Yanaş' : `${i.ad} istasyonuna yanaş`); else if (m) yaz('istemM', `${Math.ceil(izinsiz)} saniye içinde bölgeden çık`); $('istemK').hidden = !i; for (const k of ['yolB', 'mYol']) $(k).setAttribute('aria-pressed', hizliYol > 0);
+    const i = durum == 'ucus' && yanasilacak(), m = i ? i.ad : izinsiz > 0 ? 'cik' : ''; const p = $('istem'); p.hidden = !m; if (i) yaz('istemM', i.vip && !D.vip && D.sahip.aurea != 'ben' ? 'Aurea geçiş izni gerekli' : i === SIGINAK ? 'Sığınağa gir' : dokM() ? 'Yanaş' : `Yanaş (${i.ad})`); else if (m) yaz('istemM', `${Math.ceil(izinsiz)} saniye içinde bölgeden çık`); $('istemK').hidden = !i; for (const k of ['yolB', 'mYol']) $(k).setAttribute('aria-pressed', hizliYol > 0);
   }
   function kilitGoster(W, H, F, ok, dt) {
-    const g = hedefG; $('kilitB').setAttribute('aria-pressed', !!g); yaz('kilitA', g ? 'Kilidi bırak' : 'Kilitlen');
+    const g = hedefG; $('kilitB').setAttribute('aria-pressed', !!g); yaz('kilitA', g ? 'Kilidi çöz' : 'Kilitlen');
     if (g && !g.yok) {
       const p = Sahne.ekrana(g.x, g.y, g.z), ic = p.x > 30 && p.x < W - 30 && p.y > 40 && p.y < H - 40, c = dusman(g, ben) ? '#ff5b45' : '#ffd75e', ad = g.unvan || g.ad;
       if (!ic) ok(g, c, ad); else {
@@ -6339,7 +6338,7 @@ const Arayuz = (() => {
 
 // ---- Düğmeler ----
 const tik = (id, f) => $(id).addEventListener('click', e => { Ses.basla(); Ses.cal('tik'); if (durum == 'ucus') e.currentTarget.blur(); f(e); });
-tik('devamB', () => oyunaBasla(yukle() || yeniDurum())); tik('yeniB', () => { if (yukle() && !$('yeniB').dataset.emin) { $('yeniB').dataset.emin = 1; $('yeniB').textContent = 'Eski kayıt silinsin mi? Evet, baştan başla'; return; } oyunaBasla(yeniDurum()); });
+tik('devamB', () => oyunaBasla(yukle() || yeniDurum())); tik('yeniB', () => { if (yukle() && !$('yeniB').dataset.emin) { $('yeniB').dataset.emin = 1; $('yeniB').textContent = 'Kaydı sil ve baştan başla'; return; } oyunaBasla(yeniDurum()); });
 tik('surdur', ucusaDon); tik('menuyeB', () => { kaydet(); location.reload(); }); tik('sonK', ucusaDon); tik('indirB', kayitIndir); tik('yukleB', () => $('kayitD').click()); $('kayitD').addEventListener('change', e => { const f = e.target.files[0]; if (f) kayitYukle(f); e.target.value = ''; });
 for (const k of ['ses', 'muzik']) $(k + 'A').addEventListener('input', e => { ayar[k] = +e.target.value; ayarUygula(); if (k == 'ses') Ses.cal('tik'); }); document.querySelectorAll('[data-ayar]').forEach(b => b.addEventListener('click', () => { const [k, v] = b.dataset.ayar.split('.'); ayar[k] = k == 'kamera' ? +v.replace(',', '.') : v; ayarUygula(); Ses.cal('tik'); }));
 tik('haritaB', () => durum == 'ucus' && ac('harita')); tik('haritaK', ucusaDon); tik('durB', () => durum == 'ucus' && ac('duraklat')); for (const [a, b] of [['mDur', 'durB'], ['mYol', 'yolB'], ['radarB', 'haritaB']]) tik(a, () => $(b).click()); tik('cezaB', () => durum == 'ucus' && ac('cezaE')); tik('cezaO', () => { ucusaDon(); cezaOde(); }); tik('cezaS', () => ac('teslim')); tik('cezaH', ucusaDon);

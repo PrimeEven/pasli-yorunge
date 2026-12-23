@@ -1,6 +1,6 @@
 # Paslı Yörünge
 
-Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, bir fraksiyona katıl, gezegen ele geçir. Korsan patronlarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, bir fraksiyona katıl, gezegen ele geçir. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
 
 ![Paslı Yörünge](kapak.jpg)
 
@@ -18,18 +18,18 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | Sol tık, Boşluk | Ateş |
 | W A S D | Uçuş |
 | Sağ tık, R | Özel silah |
-| X, orta tık | Gemiye kilitlen |
-| F | Gemi yeteneği |
+| X, orta tık | Hedefe kilitlen |
+| F | Özel yetenek |
 | G | İstasyonu kuşat |
 | Shift | Hızlan, kilitliyken hedefe git |
-| V, iki kez A ya da D | Yana sıyrıl |
-| Q | Hızlı yol |
+| V, iki kez A ya da D | Sıyrıl |
+| Q | Hızlı seyir |
 | E | Yanaş |
 | M | Harita |
 | C | Cezayı öde |
 | T | Teslim ol |
 
-Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana sıyrılır.
+Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar.
 
 ## Kodu değiştirmek
 

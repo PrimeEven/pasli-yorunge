@@ -40,7 +40,7 @@ function dalgaGun(dt) {
   if (!dalga) { if (dalgaT <= 0) { if (savas?.canli || aureada() || siginakta() || kusatma || D.ceza) dalgaT = 30; else { dalgaT = rast(280, 440); dalgaKur(); } } return; }
   const k = dalgaKalan(); dalga.T -= dt; if (k) { dalga.T = 5; return; } if (dalga.T > 0) return;
   if (siginakta() || aureada()) { dalga = null; return; }
-  if (dalga.no >= dalga.top) { const o = 1500 * dalga.top * (1 + D.gemi); D.kredi += o; bildir(`Dalgayı temizledin. ${para(o)} kredi ödül.`, 'iyi'); Ses.cal('al'); dalga = null; return; }
+  if (dalga.no >= dalga.top) { const o = 1500 * dalga.top * (1 + D.gemi); D.kredi += o; bildir(`Korsan dalgası püskürtüldü. ${para(o)} kredi ödül.`, 'iyi'); Ses.cal('al'); dalga = null; return; }
   dalga.no++; const n = 1 + dalga.no + (D.gemi / 3 | 0), a = rast(0, TAU); for (let i = 0; i < n; i++) { const u = a + rast(-.4, .4), g = belali('korsan', seviyeTip('korsan', D.gemi), ben.x + Math.cos(u) * 300, ben.y + Math.sin(u) * 300, u + Math.PI, { avci: 1 }); g.dalga = dalga; gemiler.push(g); }
   if (dalga.no == dalga.top) { const g = guclendir(gemiEkle('korsan', TIPLER.korsan[Math.min(3, 1 + D.gemi / 2 | 0)], ben.x + Math.cos(a) * 320, ben.y + Math.sin(a) * 320, a + Math.PI, { avci: 1 }), 2.6, 1.5, 1.35, `Reis ${sec(LAKAP)}`); g.ok = 6; g.seviye = 2; g.dalga = dalga; gemiler.push(g); }
   Ses.cal('alarm');
@@ -53,7 +53,7 @@ function aranmaGun(dt) {
 }
 
 // ---- Fraksiyon savaşı ve kuşatma ----
-const istById = id => ISTASYONLAR.find(i => i.id == id), sahipAd = id => D.sahip[id] == 'ben' ? 'Senin' : FRAK[D.sahip[id]]?.ad || (id == 'aurea' ? 'Aurea muhafızları' : 'Korsanlar'), sahipRenk = id => D.sahip[id] == 'ben' ? '#8affc8' : TARAF[D.sahip[id]].renk;
+const istById = id => ISTASYONLAR.find(i => i.id == id), sahipAd = id => D.sahip[id] == 'ben' ? 'senin kontrolünde' : FRAK[D.sahip[id]]?.ad || (id == 'aurea' ? 'Aurea muhafızları' : 'Korsanlar'), sahipRenk = id => D.sahip[id] == 'ben' ? '#8affc8' : TARAF[D.sahip[id]].renk;
 const varlik = Object.fromEntries(ISTASYONLAR.map(i => [i.id, { istasyon: 1, i, x: i.x, y: i.y, r: 19, R: 22, vx: 0, vy: 0, a: 0, olcek: 1, get taraf() { return D.sahip[i.id]; } }]));
 const canOran = i => (istCan[i.id] ?? IST_CAN[i.id]) / IST_CAN[i.id];
 function kusatHedef(g) { if (g.kusat && D.sahip[g.kusat.id] != g.taraf) return varlik[g.kusat.id]; if (g.dost && kusatma && uzak(g, kusatma) < 420) return varlik[kusatma.id]; return null; }
@@ -131,7 +131,7 @@ function kayaVur(k, n, kim, x, y) {
 function sabitVur(b, ox, oy) { // kaya ve istasyon isabeti
   const dx = b.x - ox, dy = b.y - oy, l = dx * dx + dy * dy || 1, carp = (h, r) => { const t = sinirla(((h.x - ox) * dx + (h.y - oy) * dy) / l, 0, 1), px = ox + dx * t, py = oy + dy * t; return (h.x - px) ** 2 + (h.y - py) ** 2 < r * r ? [px, py] : null; };
   if (b.kim === ben || b.kim.taraf == 'dost') for (const k of kayalar) { const p = !k.yok && carp(k, k.r + b.w.en); if (p) { b.o = 0; kayaVur(k, b.h, b.kim, ...p); return; } }
-  const i = b.kim === ben || b.kim.taraf == 'dost' ? kusatma : b.kim.kusat; if (i && !b.kim.istasyon) { const p = carp(i, 19); if (p) { b.o = 0; Sahne.kivilcim(...p, b.a, b.w.renk, 8); if (b.w.alan) Sahne.patla(...p, b.w.alan * .3); istVur(varlik[i.id], b.h * (b.w.mad == 'Torpil' ? 4 : 1) * (b.kim === ben || b.kim.taraf == 'dost' ? 1 : 9), b.kim, ...p); } }
+  const i = b.kim === ben || b.kim.taraf == 'dost' ? kusatma : b.kim.kusat; if (i && !b.kim.istasyon) { const p = carp(i, 19); if (p) { b.o = 0; Sahne.kivilcim(...p, b.a, b.w.renk, 8); if (b.w.alan) Sahne.patla(...p, b.w.alan * .3); istVur(varlik[i.id], b.h * (b.w.mad == 'Torpido' ? 4 : 1) * (b.kim === ben || b.kim.taraf == 'dost' ? 1 : 9), b.kim, ...p); } }
 }
 
 // ---- Işın, özel silah, perk ----
