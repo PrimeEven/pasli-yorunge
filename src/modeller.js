@@ -244,10 +244,27 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
     vertexShader: 'attribute float k;attribute vec3 color;uniform float g,rk;uniform vec3 ren;varying vec4 c;void main(){vec3 p=position;p.x-=k*g;c=vec4(mix(color,ren*dot(color,vec3(.55)),rk),k>0.?0.:1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
     fragmentShader: 'varying vec4 c;uniform float g;void main(){gl_FragColor=vec4(c.rgb*2.2,c.a*c.a*min(1.,g*1.6));}' });
 
+  // Blender'dan gelen modeller: geometri ve dokular src/model-*.js içinde
+  const hazirYap = { hurda() { isik(1.95, .3, 1.16, .1, .1, .06, '#ffc36b'); isik(1.95, -.3, 1.16, .1, .1, .06, '#ffc36b'); isik(3.74, .36, -.06, .08, .16, .12, '#fff0c8'); isik(3.74, -.16, -.06, .08, .16, .12, '#fff0c8'); isik(-.4, 4.2, .1, .3, .1, .14, '#ff4030'); isik(-1.12, -3.02, .02, .24, .1, .12, '#50ff70'); motor(-2.65, .55, 0, .75, '#ff8a3a', .9); motor(-2.5, -.75, -.1, .47, '#ff6a2a', .7); G.push([4.9, -.75]); } };
+  // kenar piksellerinde bozulan ışık hesabı ekranda titreme yapmasın
+  const temizle = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if(!(dot(outgoingLight,vec3(1.))>=0.&&dot(outgoingLight,vec3(1.))<1e4))outgoingLight=diffuseColor.rgb*.3;\n#include <opaque_fragment>'); };
+  function hazirCoz(m) {
+    const oku = (s, K) => new K(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), g = new T.BufferGeometry(), p = Float32Array.from(oku(m.p, Int16Array), v => v / 32767 * m.olcek);
+    g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(oku(m.n, Int8Array), v => v / 127), 3)); g.setAttribute('uv', new T.BufferAttribute(oku(m.u, Uint16Array), 2, true)); g.setIndex(new T.BufferAttribute(oku(m.i, Uint16Array), 1));
+    const doku = (s, renkli) => { const t = new T.TextureLoader().load('data:image/webp;base64,' + s); if (renkli) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }, orm = doku(m.orm);
+    const mat = new T.MeshStandardMaterial({ map: doku(m.renk, 1), normalMap: doku(m.normal), roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, envMapIntensity: 1.1 }); mat.onBeforeCompile = temizle; mat.customProgramCacheKey = () => 'hazir'; return { geo: g, mat };
+  }
+  const hazir = {}; for (const k in globalThis.MODEL3D || {}) hazir[k] = hazirCoz(MODEL3D[k]);
+  function hazirBoya(ad, r) { // boya yalnız boyalı yerlere işler, pas ve çıplak metal kalır
+    const a = ad + r, h = hazir[ad]; if (!r) return h.mat; if (boyali[a]) return boyali[a]; const m = h.mat.clone(), c = new T.Color(r);
+    m.onBeforeCompile = s => { temizle(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nfloat lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.3+lm*2.2),.85*texture2D(roughnessMap,vMapUv).r);`); };
+    m.customProgramCacheKey = () => 'hazir' + a; return boyali[a] = m;
+  }
+
   function tarif(ad) {
     if (cache[ad]) return cache[ad];
-    P = []; L = []; N = []; G = []; C[ad]();
-    const govde = birlestir(P), isikG = L.length ? birlestir(L, 1) : null;
+    P = []; L = []; N = []; G = []; (hazir[ad] ? hazirYap : C)[ad]();
+    const govde = hazir[ad] ? hazir[ad].geo : birlestir(P), isikG = L.length ? birlestir(L, 1) : null;
     let R = 0; for (const [i, v] of govde.attributes.position.array.entries()) if (i % 3 < 2) R = Math.max(R, Math.abs(v));
     return cache[ad] = { govde, isik: isikG, alev: N.length ? alevGeo(N) : null, motor: N, namlu: G.length ? G : [[R, 0]], R };
   }
@@ -260,7 +277,7 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
   const podG = new T.CylinderGeometry(.35, .35, 2.6, 8).rotateZ(Math.PI / 2), podM = { fuze: new T.MeshPhongMaterial({ color: '#b0502e' }), torpido: new T.MeshPhongMaterial({ color: '#8a2a2a' }), ray: new T.MeshPhongMaterial({ color: '#9fc4e0' }), nukleer: new T.MeshPhongMaterial({ color: '#e0c040' }), tekillik: new T.MeshPhongMaterial({ color: '#5a2a80' }) };
   function yap(ad, boya, alevR, ozel) {
     const t = tarif(ad), g = new T.Group(), ic = new T.Group(); g.add(ic);
-    { const h = new T.Mesh(t.govde, boyaMat(boya)); h.castShadow = h.receiveShadow = true; ic.add(h); } if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
+    { const h = new T.Mesh(t.govde, hazir[ad] ? hazirBoya(ad, boya) : boyaMat(boya)); h.castShadow = h.receiveShadow = true; ic.add(h); } if (t.isik) ic.add(new T.Mesh(t.isik, isikMat));
     let alev = null; if (t.alev) { alev = new T.Mesh(t.alev, alevMat.clone()); alev.frustumCulled = false; ic.add(alev); if (alevR) { alev.material.uniforms.ren.value = new T.Color(alevR); alev.material.uniforms.rk.value = 1; } }
     if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };

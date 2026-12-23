@@ -34,4 +34,14 @@ Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` 
 node birlestir.js
 ```
 
+Paslı Teneke'nin modeli Blender ile üretiliyor. `blender/hurda.py` dosyasını değiştirdikten sonra modeli yenile, ardından yukarıdaki komutu çalıştır.
+
+```bash
+pip install bpy pillow
+```
+
+```bash
+python blender/hurda.py
+```
+
 3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi kullanıldı.

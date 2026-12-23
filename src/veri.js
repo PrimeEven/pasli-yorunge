@@ -263,3 +263,7 @@ const KALYON = [
 // Haritada gidilebilecek diğer yerler
 const YERLER = [ ...BOLGELER.map(b => ({ ad: b.ad, x: b.x + b.r * .6, y: b.y, not: 'Korsan bölgesi', nokta: 1, renk: '#ff6a58' })), ...MADENLER.map(m => ({ ad: m.ad, x: m.x, y: m.y, not: m.enkaz ? 'Batık gemiler' : 'Maden', nokta: 1, renk: '#d8c49a' })), { ad: 'Güneş', x: GUNES_YER.x + 620, y: GUNES_YER.y - 200, not: 'Fazla yaklaşma', nokta: 1, renk: '#ffb347' }, { ad: 'Kara delik', x: KARADELIK.x + 300, y: KARADELIK.y + 60, not: 'Çevresinde değerli enkaz dönüyor', nokta: 1, renk: '#c79bff' }, Object.assign(kuyruklu, { not: 'Kuyruğundan kristal dökülür', renk: '#9fe0ff' }) ];
 const KACAK = ['Sahte pasaport', 'Mühürsüz sandık', 'Kayıt dışı silah', 'Çalıntı tablo', 'Yasak tohum', 'Sahipsiz robot', 'İsimsiz kasa'];
+
+// Lazer dışındaki ana silahlar mermi harcar. cep: en fazla mermi, mf: bir merminin fiyatı
+for (const [k, mad, cep, mf] of [['barut', 'Taramalı mermisi', 600, .25], ['top', 'Top mermisi', 400, 1.2], ['plazma', 'Plazma hücresi', 260, 5], ['alev', 'Alev yakıtı', 700, 2.5], ['ark', 'Yıldırım aküsü', 200, 9]]) Object.assign(ANA[k], { mad, cep, mf });
+LAZER_TARET.dost = { ...LAZER_TARET.konsor, renk: [.5, 3, 2.2] }; // taretler de lazerli, mermi istemez

@@ -40,6 +40,11 @@ function kuyuGun(dt) {
   } kuyular = kuyular.filter(k => k.o > 0);
 }
 
+// ---- Mermi ----
+let bosT = -99;
+const bosMuhimmat = () => Object.fromEntries(Object.keys(ANA).filter(k => ANA[k].cep).map(k => [k, k == 'barut' ? ANA[k].cep : 0]));
+function mermiTopla(oran) { const k = akt().ana, c = ANA[k].cep; if (c) D.muhimmat[k] = Math.min(c, (D.muhimmat[k] || 0) + Math.ceil(c * oran)); } // vurulan gemiden biraz mermi çıkar
+
 // ---- Motor izi ----
 function izle(g, c, s) {
   if (sure - (g.izT || 0) < .028) return; g.izT = sure; const q = g.m.t.motor[0]; if (!q) return; g.iz ||= [];
