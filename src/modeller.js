@@ -237,7 +237,7 @@ float gur(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(
 vec2 q=abs(fract(vYer.xy*vec2(.9,1.1)+.13)-.5); float cz=smoothstep(.46,.49,max(q.x,q.y)); diffuseColor.rgb*=1.-.32*cz;
 vec2 q2=abs(fract(vYer.xy*vec2(2.7,3.1)+.4)-.5); diffuseColor.rgb*=1.-.13*smoothstep(.45,.49,max(q2.x,q2.y));
 diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(.55+.95*gur(vYer*1.9+7.))+.25*cz,.12,1.);');
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*(.55+.95*gur(vYer*1.9+7.))+.25*cz,.34,1.);');
   };
   const isikMat = new T.MeshBasicMaterial({ vertexColors: true });
   const alevMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { g: { value: 0 }, ren: { value: new T.Color(1, 1, 1) }, rk: { value: 0 } },
