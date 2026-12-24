@@ -309,8 +309,8 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
   const hazir = new Proxy({}, { get: (o, k) => o[k] ||= globalThis.MODEL3D?.[k] && hazirCoz(MODEL3D[k]) }); // her model ilk kullanıldığında açılır
   function hazirBoya(ad, r) { // boya yalnız boyalı yerlere işler, pas ve çıplak metal kalır
     const a = ad + r, h = hazir[ad]; if (!r) return h.mat; if (boyali[a]) return boyali[a]; const m = h.mat.clone(), c = new T.Color(r);
-    m.onBeforeCompile = s => { temizle(s); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nfloat lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.3+lm*2.2),.85*texture2D(roughnessMap,vMapUv).r);`); };
-    m.customProgramCacheKey = () => 'hazir' + a; return boyali[a] = m;
+    m.onBeforeCompile = s => { temizle(s); s.uniforms.boyaR = { value: c }; s.fragmentShader = 'uniform vec3 boyaR;\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nfloat lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,boyaR*(.3+lm*2.2),.85*texture2D(roughnessMap,vMapUv).r);`); };
+    m.customProgramCacheKey = () => 'hazirBoya'; return boyali[a] = m;
   }
 
   function tarif(ad) {
@@ -323,8 +323,8 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
   const boyali = {};
   function boyaMat(r) { // gemi boyası, renk başına bir malzeme
     if (!r) return govdeMat; if (boyali[r]) return boyali[r]; const m = govdeMat.clone(), c = new T.Color(r);
-    m.onBeforeCompile = s => { govdeMat.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('vec2 q=abs(', `float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})*(.35+lm*1.7),.66);\nvec2 q=abs(`); };
-    m.customProgramCacheKey = () => 'boya' + r; return boyali[r] = m;
+    m.onBeforeCompile = s => { govdeMat.onBeforeCompile(s); s.uniforms.boyaR = { value: c }; s.fragmentShader = 'uniform vec3 boyaR;\n' + s.fragmentShader.replace('vec2 q=abs(', `float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(diffuseColor.rgb,boyaR*(.35+lm*1.7),.66);\nvec2 q=abs(`); };
+    m.customProgramCacheKey = () => 'boya'; return boyali[r] = m;
   }
   const podG = new T.CylinderGeometry(.35, .35, 2.6, 8).rotateZ(Math.PI / 2), podM = { fuze: new T.MeshPhongMaterial({ color: '#b0502e' }), torpido: new T.MeshPhongMaterial({ color: '#8a2a2a' }), ray: new T.MeshPhongMaterial({ color: '#9fc4e0' }), nukleer: new T.MeshPhongMaterial({ color: '#e0c040' }), tekillik: new T.MeshPhongMaterial({ color: '#5a2a80' }) };
   function yap(ad, boya, alevR, ozel) {
