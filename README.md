@@ -18,7 +18,8 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | Sol tık, Boşluk | Ateş |
 | W A S D | Uçuş |
 | Sağ tık, R | Özel silah |
-| X, orta tık | Hedefe kilitlen |
+| X, orta tık | Hedefe kilitlen, basılı tutunca hedefe dön |
+| Tekerlek, + ve - | Yakınlaş, uzaklaş |
 | F | Özel yetenek |
 | G | İstasyonu kuşat |
 | Shift | Hızlan, kilitliyken hedefe git |
@@ -29,11 +30,11 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | C | Cezayı öde |
 | T | Teslim ol |
 
-Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar.
+Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar. İki parmakla yakınlaşıp uzaklaşırsın.
 
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js
@@ -108,3 +109,19 @@ python3 ses/hazirla.py ses/ham
 ```bash
 node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 240 1600 1000
 ```
+
+`--yerel` eklersen yayındaki oyun yerine klasördeki `index.html` açılır.
+
+```bash
+node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 240 1600 1000 --yerel
+```
+
+## Yayından önce denemek
+
+`araclar/dene.mjs`, klasördeki `index.html` dosyasını masaüstü ve telefon boyutunda açar, yeni oyun başlatır ve kısa bir süre uçar. Hata çıkarsa ne olduğunu yazar. Görüntüler `araclar/deneme` klasörüne gider. Önce `node birlestir.js` çalıştır.
+
+```bash
+node araclar/dene.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+GitHub aynı denemeyi her pull request'te ve `main` dalına giden her değişiklikte çalıştırır. `main` dalındaki sürüm ancak denemeyi geçerse yayına çıkar. Yayına yeni bir dosya gerekirse `.github/workflows/dene.yml` içindeki listeye ekle.
