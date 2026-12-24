@@ -5706,7 +5706,7 @@ function yz(g, dt) {
   if (g.varis) { g.olcek -= dt * .8; if (g.olcek < .05) gemiSil(g); return sur(g, Math.atan2(g.dest.y - g.y, g.dest.x - g.x), .35, dt); }
   if (g.kararT <= 0) {
     g.kararT = rast(.35, .7); if (g.kin && (g.kin.yok || uzak(g, g.kin) > 420 || (g.kin === ben && (siginakta() || durum != 'ucus')))) g.kin = null;
-    if (g.dost && hizliYol) g.hedef = null, g.hal = 'gez'; else if (w) { let en = null, ed = 1e9; const men = g.avci || g.baskin ? 520 : D.sabika[g.taraf] > 0 ? 420 : FRAK[g.taraf] || g.taraf == 'parali' ? 320 : 230; for (const h of [ben, ...gemiler]) if (h.olcek > .6 && !(h === ben && perkVar('hayalet')) && dusman(g, h)) { let d = uzak(g, h); if (h === ben && KANUNSUZ[g.taraf]) d *= .8; if (h === g.kin) d *= .5; if (d < men && d < ed) { ed = d; en = h; } }
+    if (g.dost && hizliYol) g.hedef = null, g.hal = 'gez'; else if (w) { let en = null, ed = 1e9; const men = g.avci || g.baskin ? 520 : D.sabika[g.taraf] > 0 ? 420 : FRAK[g.taraf] || g.taraf == 'parali' ? 320 : 230; const oyk = OY.L?.includes(g); /* hikâye düşmanı yoldan geçenlerin peşine takılmaz */ for (const h of [ben, ...gemiler]) if (h.olcek > .6 && !(oyk && h !== ben && !BIZDEN[h.taraf]) && !(h === ben && perkVar('hayalet')) && dusman(g, h)) { let d = uzak(g, h); if (h === ben && KANUNSUZ[g.taraf]) d *= .8; if (h === g.kin) d *= .5; if (d < men && d < ed) { ed = d; en = h; } }
       if ((g.taraf == 'tuccar' || g.taraf == 'vip' || g.taraf == 'sivil') && !g.kin) en = null; if (g.dost) en = filoDusman(g, en); if (!en) en = kusatHedef(g); g.hedef = en; if (en && g.hal == 'gez') g.hal = 'saldir'; if (!en) g.hal = 'gez'; }
     else g.hal = g.kin || sure - g.vurT < 6 ? 'kac' : 'gez';
   }
@@ -5841,7 +5841,7 @@ function cezaBitti() { D.ceza = 0; D.sabika = {}; kusatma = null; aureaDusman = 
 function cezaOde() { const b = borc(); if (!b) return; if (D.kredi < b) { bildir(`Cezayı ödemek için ${para(b - D.kredi)} kredi daha lazım.`, 'kotu'); Ses.cal('olmaz'); return; } D.kredi -= b; bildir(`${para(b)} kredi ceza ödedin. Kimse seni aramıyor.`, 'iyi'); cezaBitti(); Ses.cal('al'); kaydet(); }
 function sahneyiBosalt() { gemiler.forEach(gemiSil); gemiler = []; mermiler = []; sandiklar.forEach(s => Sahne.sc.remove(s.m)); sandiklar = []; kayalar.forEach(k => Sahne.sc.remove(k.m)); kayalar = []; dalga = null; kusatma = null; hedefG = null; hizliH = null; tara = 0; kuyuSil(); Sahne.isinCiz(0, 0, 0, 0); haydutT = 30; izinsiz = 0; dogurT = 0; mafyaKin = -99; baskinN = baskinVar = 0; baskinT = 28; yerSon = ''; }
 function teslimOl() { for (const f of D.filo) if (f.oy == 'korvet') f.is = 'hangar'; D.filo = D.filo.filter(f => f.is == 'hangar' || DISARI[f.is]); for (const e of D.ekip) if (e.g && !D.filo.some(f => f.id == e.g)) e.g = null; const yeni = yeniGemi(0); yeni.is = 'aktif'; D.filo.push(yeni); D.aktif = yeni.id; D.gemi = 0; D.dron = []; D.isler = []; D.muhimmat = bosMuhimmat(); D.govde = GEMILER[0].govde; D.yuk = {}; D.kredi = 0; cezaBitti(); sahneyiBosalt(); D.son = 'dunya'; hedefYol = null; benKur(60, -28); isinla(); ucusaDon(); bildir('Seni Dünya yörüngesine, eski gemine bıraktılar.'); kaydet(); }
-function ol() { durum = 'olum'; olumT = 1.7; dokSifirla(); ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || [...ISTASYONLAR].filter(q => (q.baris || q.kara) && !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
+function ol() { if (OY.L && oykuAdim()?.t == 'vur') D.oyku.yen = (D.oyku.yen || 0) + 1; durum = 'olum'; olumT = 1.7; dokSifirla(); ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || [...ISTASYONLAR].filter(q => (q.baris || q.kara) && !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
 function yenidenBasla() { sahneyiBosalt(); aureaDusman = false; ben = null; benKur(D.x, D.y, -Math.PI / 2); isinla(); askerT = 14; ucusaDon(); }
 function isinla() { tasit.x = ben.x; tasit.y = ben.y; for (let i = 0; i < 9; i++) dogur(); }
 
@@ -6928,8 +6928,11 @@ const fedailer = (n, y, r = 60) => cember(n, y, r, (x, z) => { const t = TIPLER.
 const avciAd = () => gectik('itiraf') ? 'Vaelith\'in avcısı' : 'Kimliksiz avcı';
 // hasim: tarafı ne olursa olsun oyuncunun düşmanı
 const avcilar = (n, y, r) => cember(n, y, r, (x, z, i) => { const t = TIPLER.parali[Math.min(2, (duzey() / 3 | 0) + (i ? 0 : 1))], k = Math.min(1.3, .25 + .1 * duzey()); return gemiEkle('parali', { ...t, govde: t.govde * k, kalkan: t.kalkan * k, ad: avciAd(), odul: 1500 + 700 * duzey() }, x, z, 0, { oyku: 1, hk: Math.min(1, .4 + .08 * duzey()), kin: ben, hasim: 1, unvan: avciAd(), tarz: ['arka', 'uzak', 'dal'][i % 3] }); });
+// Grubun vuruş gücü, oyuncunun gövdesi ve kalkanı hiç kaçmadan sn saniye dayanacak kadar olur. Zayıf gemiyle gelen de kazanabilsin diye
+const dayanir = (L, sn) => { const v = L.reduce((t, g) => t + .52 * (g.silah.hasar * g.silah.hiz * (g.silah.sayi || 1) + (g.taret || 0) * SILAH.taret.hasar * 2.4), 0), k = sinirla((ben.govdeM + ben.kalkanM) / (v * sn), .15, 1); for (const g of L) g.hk = Math.min(g.hk, k); return L; };
+const yenildikce = L => { const n = Math.min(3, D.oyku.yen || 0); if (n) for (const g of L) { g.hk *= .8 ** n; g.govde = g.govdeM *= .88 ** n; g.kalkan = g.kalkanM *= .88 ** n; } return L; }; // her yenilgiden sonra aynı dövüş biraz kolaylaşır
 const gucum = sn => dpsHesap(akt()) * sn; // oyuncunun bu kadar saniyede vereceği hasar
-const morrokKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: Math.max(600 + 200 * duzey(), gucum(11)), kalkan: Math.max(200 + 90 * duzey(), gucum(3)), hiz: 62, donus: 1.8, silah: duzey() > 3 ? 'plazma' : 'top', taret: 1, odul: 0 }; return [gemiEkle('korsan', t, y.x + 30, y.y + 20, 2, { oyku: 1, olmez: 1, kin: ben, hk: .6, unvan: 'Paslı Morrok' }), ...haydutlar(duzey() > 2 ? 2 : 1, y, 'korsan').map(g => Object.assign(g, { kin: ben, hk: .75 }))]; };
+const morrokKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: Math.max(600 + 200 * duzey(), gucum(11)), kalkan: Math.max(200 + 90 * duzey(), gucum(3)), hiz: 62, donus: 1.8, silah: duzey() > 3 ? 'plazma' : 'top', taret: 1, odul: 0 }; return dayanir([gemiEkle('korsan', t, y.x + 30, y.y + 20, 2, { oyku: 1, olmez: 1, kin: ben, unvan: 'Paslı Morrok' }), ...haydutlar(duzey() > 2 ? 2 : 1, y, 'korsan').map(g => Object.assign(g, { kin: ben }))], duzey() > 4 ? 12 : 7); };
 const amiralKur = y => { const g = gemiEkle('parali', { ad: 'Altın Hüküm', m: 'hukumdar', boya: '#c9a24a', govde: Math.max(9000, gucum(22)), kalkan: Math.max(4000, gucum(7)), hiz: 50, donus: 1, silah: 'agir', taret: 5, odul: 0 }, y.x + 40, y.y - 30, 2.5, { oyku: 1, olmez: 1, unvan: 'Lord Vaelith', kin: ben, hasim: 1, hk: 1.1, seviye: 3 }); g.boy = 1.2; g.R *= 1.2; g.r *= 1.2; return [g, ...avcilar(4, y, 110)]; };
 
 // ---- Bölümler ----
@@ -6968,14 +6971,14 @@ const OYKU = [
   { t: 'vur', acik: 1, kur: y => fedailer(2, y, 230), h: 'Mafyanın adamlarını düşür', i: 'Baron seni durdurmak istiyor.' },
   { t: 'konus', L: [['sael', 'Olanları duydum. Zifir\'e gittim. Orada kimse bir pasifistten şüphelenmez.'], ['sael', 'Kaeli yaşıyor. Onu gezegenin arkasındaki konteyner tarlasında tutuyorlar. Zifir\'in içinden geçme, etrafından dolaş.']] },
   { t: 'git', yer: TARLA, r: 170, h: 'Konteyner tarlasına git', i: 'Zifir\'in çevresinden dolaş.' },
-  { t: 'vur', yer: TARLA, kur: y => fedailer(3, y), h: 'Kaeli\'nin başındakileri düşür', i: 'Üç fedai var.' },
+  { t: 'vur', yer: TARLA, kur: y => dayanir(fedailer(3, y), 7), h: 'Kaeli\'nin başındakileri düşür', i: 'Üç fedai var.' },
   { t: 'git', yer: TARLA, r: 30, h: 'Kaeli\'yi çıkar', i: 'Konteynerlerin üstünden geç.' },
   { t: 'eslik', bas: { x: 1400, y: -4500 }, bit: { x: 2650, y: -3900 }, h: 'Kaeli\'yi buradan uzaklaştır', i: 'Mekiğinin yanından ayrılma.' },
   { t: 'konus', L: [['selin', 'Kurtulduk. Ellerim hâlâ titriyor. Teşekkür ederim kanka.'], ['selin', 'Baron filtreyi kendisi için istemiyordu. Bir alıcısı var, adını söylerken sesini kısıyordu.'], ['nazli', 'Kaeli bundan sonra hurdalıkta kalacak. Sen de güçlen, bu iş bitmedi.']], son: () => odul_(12000) },
   // 5. Kimliksiz avcılar
   { t: 'bekle', kos: () => gemiSv() >= 3 && duzey() >= 2 },
   { t: 'konus', L: [['nazli', 'Peşinde birileri var. Mafya olamaz, gemileri fazla temiz.'], ['nazli', 'Çok yakınındalar. Hazır ol!']] },
-  { t: 'vur', acik: 1, ad: 'avci', kur: y => avcilar(3, y, 230), h: 'Kimliksiz avcıları düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
+  { t: 'vur', acik: 1, ad: 'avci', kur: y => dayanir(avcilar(3, y, 230), 7), h: 'Kimliksiz avcıları düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
   { t: 'konus', L: [['selin', 'Enkazlarına baktım. Ne plaka var ne işaret. Bu kadar iyi donanımı ancak çok zengin biri alır.'], ['nazli', 'Yine gelirler. Kim olduklarını Dask biliyordur. Saklandığı yeri arıyorum, sen gemini güçlendir.']] },
   // 6. Skarn
   { t: 'bekle', kos: () => gemiSv() >= 4 && duzey() >= 3 },
@@ -7066,7 +7069,7 @@ function yardimGun(dt) {
 }
 
 // ---- Adımların işleyişi ----
-function oykuIleri() { D.oyku.n++; OY = {}; kaydet(); }
+function oykuIleri() { D.oyku.n++; delete D.oyku.yen; OY = {}; kaydet(); }
 function oykuAdim() { return OYKU[D.oyku.n]; }
 const adimYer = s => s.elci && !elcide() ? istById('uzayli') : s.yer(); // elçi gemisi kaybedildiyse yenisi Vaelis'ten alınır
 function oykuGun(dt) {
@@ -7089,7 +7092,7 @@ function oykuGun(dt) {
 }
 function vurGun(s, dt) {
   if (durum != 'ucus') return; if (s.acik && !OY.L) { if (sakin() || bolge() || uzak(yakinIst(), ben) < 300) return; hizliDur(); OY.y = { x: ben.x, y: ben.y, ad: s.h }; } const y = OY.y || s.yer();
-  if (!OY.L) { if (uzak(ben, y) < 330) { OY.L = s.kur(y); gemiler.push(...OY.L); Ses.cal('alarm'); } else hedefYol ||= y; return; }
+  if (!OY.L) { if (uzak(ben, y) < 330) { OY.L = yenildikce(s.kur(y)); gemiler.push(...OY.L); Ses.cal('alarm'); } else hedefYol ||= y; return; }
   s.her?.(dt); const r = OY.L.find(g => g.olmez);
   if (r && r.govde < r.govdeM * .25 && !r.yok) {
     for (const g of OY.L) if (g !== r && !g.yok) { g.korkak = true; g.oyku = 0; g.govde = Math.min(g.govde, g.govdeM * .3); }

@@ -29,8 +29,11 @@ const fedailer = (n, y, r = 60) => cember(n, y, r, (x, z) => { const t = TIPLER.
 const avciAd = () => gectik('itiraf') ? 'Vaelith\'in avcısı' : 'Kimliksiz avcı';
 // hasim: tarafı ne olursa olsun oyuncunun düşmanı
 const avcilar = (n, y, r) => cember(n, y, r, (x, z, i) => { const t = TIPLER.parali[Math.min(2, (duzey() / 3 | 0) + (i ? 0 : 1))], k = Math.min(1.3, .25 + .1 * duzey()); return gemiEkle('parali', { ...t, govde: t.govde * k, kalkan: t.kalkan * k, ad: avciAd(), odul: 1500 + 700 * duzey() }, x, z, 0, { oyku: 1, hk: Math.min(1, .4 + .08 * duzey()), kin: ben, hasim: 1, unvan: avciAd(), tarz: ['arka', 'uzak', 'dal'][i % 3] }); });
+// Grubun vuruş gücü, oyuncunun gövdesi ve kalkanı hiç kaçmadan sn saniye dayanacak kadar olur. Zayıf gemiyle gelen de kazanabilsin diye
+const dayanir = (L, sn) => { const v = L.reduce((t, g) => t + .52 * (g.silah.hasar * g.silah.hiz * (g.silah.sayi || 1) + (g.taret || 0) * SILAH.taret.hasar * 2.4), 0), k = sinirla((ben.govdeM + ben.kalkanM) / (v * sn), .15, 1); for (const g of L) g.hk = Math.min(g.hk, k); return L; };
+const yenildikce = L => { const n = Math.min(3, D.oyku.yen || 0); if (n) for (const g of L) { g.hk *= .8 ** n; g.govde = g.govdeM *= .88 ** n; g.kalkan = g.kalkanM *= .88 ** n; } return L; }; // her yenilgiden sonra aynı dövüş biraz kolaylaşır
 const gucum = sn => dpsHesap(akt()) * sn; // oyuncunun bu kadar saniyede vereceği hasar
-const morrokKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: Math.max(600 + 200 * duzey(), gucum(11)), kalkan: Math.max(200 + 90 * duzey(), gucum(3)), hiz: 62, donus: 1.8, silah: duzey() > 3 ? 'plazma' : 'top', taret: 1, odul: 0 }; return [gemiEkle('korsan', t, y.x + 30, y.y + 20, 2, { oyku: 1, olmez: 1, kin: ben, hk: .6, unvan: 'Paslı Morrok' }), ...haydutlar(duzey() > 2 ? 2 : 1, y, 'korsan').map(g => Object.assign(g, { kin: ben, hk: .75 }))]; };
+const morrokKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: Math.max(600 + 200 * duzey(), gucum(11)), kalkan: Math.max(200 + 90 * duzey(), gucum(3)), hiz: 62, donus: 1.8, silah: duzey() > 3 ? 'plazma' : 'top', taret: 1, odul: 0 }; return dayanir([gemiEkle('korsan', t, y.x + 30, y.y + 20, 2, { oyku: 1, olmez: 1, kin: ben, unvan: 'Paslı Morrok' }), ...haydutlar(duzey() > 2 ? 2 : 1, y, 'korsan').map(g => Object.assign(g, { kin: ben }))], duzey() > 4 ? 12 : 7); };
 const amiralKur = y => { const g = gemiEkle('parali', { ad: 'Altın Hüküm', m: 'hukumdar', boya: '#c9a24a', govde: Math.max(9000, gucum(22)), kalkan: Math.max(4000, gucum(7)), hiz: 50, donus: 1, silah: 'agir', taret: 5, odul: 0 }, y.x + 40, y.y - 30, 2.5, { oyku: 1, olmez: 1, unvan: 'Lord Vaelith', kin: ben, hasim: 1, hk: 1.1, seviye: 3 }); g.boy = 1.2; g.R *= 1.2; g.r *= 1.2; return [g, ...avcilar(4, y, 110)]; };
 
 // ---- Bölümler ----
@@ -69,14 +72,14 @@ const OYKU = [
   { t: 'vur', acik: 1, kur: y => fedailer(2, y, 230), h: 'Mafyanın adamlarını düşür', i: 'Baron seni durdurmak istiyor.' },
   { t: 'konus', L: [['sael', 'Olanları duydum. Zifir\'e gittim. Orada kimse bir pasifistten şüphelenmez.'], ['sael', 'Kaeli yaşıyor. Onu gezegenin arkasındaki konteyner tarlasında tutuyorlar. Zifir\'in içinden geçme, etrafından dolaş.']] },
   { t: 'git', yer: TARLA, r: 170, h: 'Konteyner tarlasına git', i: 'Zifir\'in çevresinden dolaş.' },
-  { t: 'vur', yer: TARLA, kur: y => fedailer(3, y), h: 'Kaeli\'nin başındakileri düşür', i: 'Üç fedai var.' },
+  { t: 'vur', yer: TARLA, kur: y => dayanir(fedailer(3, y), 7), h: 'Kaeli\'nin başındakileri düşür', i: 'Üç fedai var.' },
   { t: 'git', yer: TARLA, r: 30, h: 'Kaeli\'yi çıkar', i: 'Konteynerlerin üstünden geç.' },
   { t: 'eslik', bas: { x: 1400, y: -4500 }, bit: { x: 2650, y: -3900 }, h: 'Kaeli\'yi buradan uzaklaştır', i: 'Mekiğinin yanından ayrılma.' },
   { t: 'konus', L: [['selin', 'Kurtulduk. Ellerim hâlâ titriyor. Teşekkür ederim kanka.'], ['selin', 'Baron filtreyi kendisi için istemiyordu. Bir alıcısı var, adını söylerken sesini kısıyordu.'], ['nazli', 'Kaeli bundan sonra hurdalıkta kalacak. Sen de güçlen, bu iş bitmedi.']], son: () => odul_(12000) },
   // 5. Kimliksiz avcılar
   { t: 'bekle', kos: () => gemiSv() >= 3 && duzey() >= 2 },
   { t: 'konus', L: [['nazli', 'Peşinde birileri var. Mafya olamaz, gemileri fazla temiz.'], ['nazli', 'Çok yakınındalar. Hazır ol!']] },
-  { t: 'vur', acik: 1, ad: 'avci', kur: y => avcilar(3, y, 230), h: 'Kimliksiz avcıları düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
+  { t: 'vur', acik: 1, ad: 'avci', kur: y => dayanir(avcilar(3, y, 230), 7), h: 'Kimliksiz avcıları düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
   { t: 'konus', L: [['selin', 'Enkazlarına baktım. Ne plaka var ne işaret. Bu kadar iyi donanımı ancak çok zengin biri alır.'], ['nazli', 'Yine gelirler. Kim olduklarını Dask biliyordur. Saklandığı yeri arıyorum, sen gemini güçlendir.']] },
   // 6. Skarn
   { t: 'bekle', kos: () => gemiSv() >= 4 && duzey() >= 3 },
@@ -167,7 +170,7 @@ function yardimGun(dt) {
 }
 
 // ---- Adımların işleyişi ----
-function oykuIleri() { D.oyku.n++; OY = {}; kaydet(); }
+function oykuIleri() { D.oyku.n++; delete D.oyku.yen; OY = {}; kaydet(); }
 function oykuAdim() { return OYKU[D.oyku.n]; }
 const adimYer = s => s.elci && !elcide() ? istById('uzayli') : s.yer(); // elçi gemisi kaybedildiyse yenisi Vaelis'ten alınır
 function oykuGun(dt) {
@@ -190,7 +193,7 @@ function oykuGun(dt) {
 }
 function vurGun(s, dt) {
   if (durum != 'ucus') return; if (s.acik && !OY.L) { if (sakin() || bolge() || uzak(yakinIst(), ben) < 300) return; hizliDur(); OY.y = { x: ben.x, y: ben.y, ad: s.h }; } const y = OY.y || s.yer();
-  if (!OY.L) { if (uzak(ben, y) < 330) { OY.L = s.kur(y); gemiler.push(...OY.L); Ses.cal('alarm'); } else hedefYol ||= y; return; }
+  if (!OY.L) { if (uzak(ben, y) < 330) { OY.L = yenildikce(s.kur(y)); gemiler.push(...OY.L); Ses.cal('alarm'); } else hedefYol ||= y; return; }
   s.her?.(dt); const r = OY.L.find(g => g.olmez);
   if (r && r.govde < r.govdeM * .25 && !r.yok) {
     for (const g of OY.L) if (g !== r && !g.yok) { g.korkak = true; g.oyku = 0; g.govde = Math.min(g.govde, g.govdeM * .3); }
