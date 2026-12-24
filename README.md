@@ -1,6 +1,6 @@
 # Paslı Yörünge
 
-Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, generallerin görevlerini yapıp bir fraksiyona katıl, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve pasifistlerin gezegeni Vaelis'e uğra. Saldırgan Gorzan ırkına dikkat et. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on dört yeni gemiyi satın al. Filonu kur, generallerin görevlerini yapıp bir fraksiyona katıl, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve pasifistlerin gezegeni Vaelis'e uğra. Saldırgan Gorzan ırkına dikkat et. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
 
 ![Paslı Yörünge](kapak.jpg)
 
@@ -35,7 +35,7 @@ Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca g
 
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js
@@ -43,7 +43,7 @@ node birlestir.js
 
 Menü, dosyanın tamamı inmeden açılır. Menüde görünen modeller `birlestir.js` içindeki `MENU` listesinde durur. Menüye yeni bir model koyarsan bu listeye ekle.
 
-Gemi ve istasyon modelleri Blender ile üretiliyor. Paslı Teneke `blender/hurda.py` dosyasında. Diğerleri `src/modeller.js` içindeki tariflerden `blender/filo.py` ile çıkıyor. Bu komut için [Poly Haven](https://polyhaven.com) sitesinden `rusty_metal_02` ve `metal_plate_02` dokularını 1k jpg olarak `doku` klasörüne indir.
+Gemi ve istasyon modelleri Blender ile üretiliyor. Paslı Teneke `blender/hurda.py` dosyasında. Diğerleri `src/modeller.js` içindeki tariflerden `blender/filo.py` ile çıkıyor. Bu komut için [Poly Haven](https://polyhaven.com) sitesinden `rusty_metal_02` ve `metal_plate_02` dokularını 1k jpg olarak `doku` klasörüne indir. İndiremezsen `python blender/doku.py doku` yerlerine geçen iki doku üretir, büyük gemiler ve Sael bunlarla yapıldı.
 
 ```bash
 pip install bpy pillow

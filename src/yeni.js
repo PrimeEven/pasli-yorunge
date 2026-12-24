@@ -23,7 +23,10 @@ function buyukPatla(b) {
   if (b.w.nuk) {
     Sahne.patla(b.x, b.y, 17, [4, 2.6, 1]); Sahne.halka(b.x, b.y, 150, [1.6, 1.1, .5], 1.5); Sahne.halka(b.x, b.y, 95, [1, .8, .6], .9); Sahne.sars(1.6); Ses.cal('nuk', sinirla(1.2 - uzak(b, ben) / 500, .2, 1)); parlama = 1;
     for (let i = 0; i < 46; i++) { const a = rast(0, TAU), v = rast(12, 60); Sahne.duman.at(b.x, b.y, rast(-4, 4), Math.cos(a) * v, Math.sin(a) * v, rast(0, 9), rast(2, 4), 8, 26, .3, .2, .14, .4); }
-    for (const g of [...gemiler]) if (!g.yok && !g.dost && g.olcek > .5) { const d = uzak(g, b) - g.r; if (d < b.w.alan) hasarVer(g, b.h * (1 - Math.max(0, d) / b.w.alan * .6), b.kim, g.x, g.y); }
+    { // bir başlık yalnızca bir büyük gemiyi yok eder, yakındaki öteki büyükler en çok canının üçte birini kaybeder
+      const L = gemiler.filter(g => !g.yok && !g.dost && g.olcek > .5 && uzak(g, b) - g.r < b.w.alan), B = L.filter(g => g.R > 9 && !g.olmez && !g.nukDayan), h = B.includes(b.isabet) ? b.isabet : B.sort((p, q) => dusman(q, ben) - dusman(p, ben) || uzak(p, b) - p.r - uzak(q, b) + q.r)[0];
+      for (const g of L) { const n = b.h * (1 - Math.max(0, uzak(g, b) - g.r) / b.w.alan * .6); hasarVer(g, g === h ? g.govde + g.kalkan + 1 : g.R > 9 ? Math.min(n, (g.govde + g.kalkan) / 3) : n, b.kim, g.x, g.y); }
+    }
     for (const k of [...kayalar]) if (uzak(k, b) < b.w.alan) kayaVur(k, b.h, b.kim, k.x, k.y); if (kusatma && uzak(kusatma, b) < b.w.alan) istVur(varlik[kusatma.id], b.h * 2, b.kim, b.x, b.y);
   } else kuyuAc(b.x, b.y, b.h, b.kim);
 }
@@ -101,9 +104,9 @@ function kacakGun(dt) {
 // Uzun yolda haydutlar önünü keser. Kaçak yükün varsa iki kat sık gelirler. İlk pusu tek ve zayıftır.
 let pusuY = 0, pusuS = 0;
 function pusuGun(dt) {
-  if (!hizliYol || D.hedef < 6) return; const kacak = D.isler.some(j => j.tur == 'kacak'), ilk = !D.avlanan; pusuS ||= ilk && !D.pusu ? 700 : rast(5500, 9500) * (1 + D.gemi * .08); pusuY += Math.hypot(ben.vx, ben.vy) * dt * (kacak ? 2 : 1); if (pusuY < pusuS) return;
+  if (!hizliYol || D.hedef < 6) return; const kacak = D.isler.some(j => j.tur == 'kacak'), ilk = !D.avlanan; pusuS ||= ilk && !D.pusu ? 700 : rast(5500, 9500) * (1 + gemiDuzey() * .08); pusuY += Math.hypot(ben.vx, ben.vy) * dt * (kacak ? 2 : 1); if (pusuY < pusuS) return;
   if (sakin() || bolge() || aureada() || uzak(yakinIst(), ben) < 620 || uzak(ben, SIGINAK) < 500 || gemiler.some(g => dusman(g, ben) && uzak(g, ben) < 400)) return; pusuY = pusuS = 0; D.pusu = 1;
-  const a = Math.atan2(ben.vy, ben.vx), n = ilk ? 1 : 1 + (kacak && Math.random() < .55) + (D.gemi > 2 && Math.random() < .5);
+  const a = Math.atan2(ben.vy, ben.vx), n = ilk ? 1 : 1 + (kacak && Math.random() < .55) + (gemiDuzey() > 2 && Math.random() < .5);
   for (let k = 0; k < n; k++) { const u = a + (k - (n - 1) / 2) * .16, x = ben.x + Math.cos(u) * 300, y = ben.y + Math.sin(u) * 300; gemiler.push(ilk ? gemiEkle('haydut', TIPLER.haydut[0], x, y, a + Math.PI) : belali('haydut', seviyeTip('haydut'), x, y, a + Math.PI)); }
 }
 const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
@@ -112,7 +115,7 @@ function bolgeBuyuk(b) {
   if (patronVar(n) && !gemiler.some(g => g.patron !== undefined) && uzak(ben, b) < b.r * .85) { const p = uygun(); if (!p) return; const t = PATRON[n], g = gemiEkle('korsan', { ...t, ad: t.gemi }, p.x, p.y, rast(0, TAU), { ev: { ...p, r: 170 }, patron: n, unvan: t.ad, seviye: 3, hk: 1.2, boya: t.boya, ozT: 7 }); g.boy = n == 2 ? 1.35 : 1.1; g.R *= g.boy; g.r *= g.boy; gemiler.push(g); koruma(g, 2 + n); return; }
   if (Math.random() < .035 && !gemiler.some(g => g.kalyon)) { const p = uygun(); if (!p) return; const g = gemiEkle('korsan', KALYON[n], p.x, p.y, rast(0, TAU), { ev: b, kalyon: 1, unvan: 'Korsan kruvazörü', seviye: 1 + (n > 0) }); gemiler.push(g); koruma(g, 2); }
 }
-function koruma(g, n) { for (let i = 0; i < n; i++) { const a = rast(0, TAU), L = TIPLER.korsan.filter(q => q.sv <= Math.max(bolge(g)?.sev * 1.6 || 0, D.gemi)); gemiler.push(gemiEkle('korsan', sec(L), g.x + Math.cos(a) * (g.R + 18), g.y + Math.sin(a) * (g.R + 18), a, { ev: g.ev })); } }
+function koruma(g, n) { for (let i = 0; i < n; i++) { const a = rast(0, TAU), L = TIPLER.korsan.filter(q => q.sv <= Math.max(bolge(g)?.sev * 1.6 || 0, gemiDuzey())); gemiler.push(gemiEkle('korsan', sec(L), g.x + Math.cos(a) * (g.R + 18), g.y + Math.sin(a) * (g.R + 18), a, { ev: g.ev })); } }
 function patronGun(dt) {
   for (const g of [...gemiler]) if (g.patron !== undefined && !g.yok) {
     const d = uzak(g, ben), n = g.patron; if (d < 420 && !g.tanit) { g.tanit = 1; bildir(`${g.unvan} seni fark etti.`, 'kotu'); Ses.cal('siren'); } if (g.hedef !== ben || g.empT > sure) continue;

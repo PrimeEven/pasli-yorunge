@@ -66,18 +66,18 @@ const baskinKalan = () => gemiler.filter(g => g.baskin && !g.yok).length, baskin
 function baskinGun(dt) {
   if (!yerde('korsan')) { if (baskinN && !yerde('korsan', ben, 400)) { baskinN = baskinVar = 0; baskinT = 25; } return; }
   const k = baskinKalan(); baskinO += dt; if (k && baskinO < 85) return;
-  if (baskinVar && !k) { baskinVar = 0; baskinT = rast(26, 40); if (baskinBen) { const o = Math.round(500 * baskinBen * (1 + D.gemi * .7) / 50) * 50; D.kredi += o; bildir(`Baskın püskürtüldü. Korsanlar ${para(o)} kredi verdi.`, 'iyi'); Ses.cal('al'); } else bildir('Korsanlar baskını püskürttü.'); return; }
-  if ((baskinT -= dt) > 0 && !k) return; baskinN++; baskinVar = 1; baskinO = 0; baskinBen = 0; const t = sec(['asker', 'asker', 'birlik', 'konsor']), n = Math.min(7, 1 + baskinN + (D.gemi / 3 | 0)), u = rast(0, TAU), M = YER.korsan;
+  if (baskinVar && !k) { baskinVar = 0; baskinT = rast(26, 40); if (baskinBen) { const o = Math.round(500 * baskinBen * (1 + gemiDuzey() * .7) / 50) * 50; D.kredi += o; bildir(`Baskın püskürtüldü. Korsanlar ${para(o)} kredi verdi.`, 'iyi'); Ses.cal('al'); } else bildir('Korsanlar baskını püskürttü.'); return; }
+  if ((baskinT -= dt) > 0 && !k) return; baskinN++; baskinVar = 1; baskinO = 0; baskinBen = 0; const t = sec(['asker', 'asker', 'birlik', 'konsor']), n = Math.min(7, 1 + baskinN + (gemiDuzey() / 3 | 0)), u = rast(0, TAU), M = YER.korsan;
   bildir(`${baskinN}. asker baskını geliyor. Önlerine gelene ateş edecekler.`, 'kotu'); Ses.cal('siren');
   const ek = { baskin: 1, ev: { x: M.x, y: M.y, r: 300 } }, ekle = (g, i) => { g.x = ben.x + Math.cos(u) * 330 - Math.sin(u) * (i - n / 2) * 22; g.y = ben.y + Math.sin(u) * 330 + Math.cos(u) * (i - n / 2) * 22; gemiler.push(g); };
-  for (let i = 0; i < n; i++) ekle(gemiEkle(t, seviyeTip(t, D.gemi), 0, 0, u + Math.PI, { ...ek }), i); if (baskinN % 3 == 0) ekle(general(t, 0, 0, { ...ek }), n + 1);
+  for (let i = 0; i < n; i++) ekle(gemiEkle(t, seviyeTip(t, gemiDuzey()), 0, 0, u + Math.PI, { ...ek }), i); if (baskinN % 3 == 0) ekle(general(t, 0, 0, { ...ek }), n + 1);
 }
 
 // ---- Bölgelerin kendi gemileri ----
 function yerliDogur(say) {
   const ekle = (id, taraf, tip) => { const M = YER[id], a = rast(0, TAU), r = rast(120, M.r * .8), g = gemiEkle(taraf, tip, M.x + Math.cos(a) * r, M.y + Math.sin(a) * r, rast(0, TAU), { yerli: 1, ev: { x: M.x, y: M.y, r: M.r * .85 } }); if (uzak(g, ben) < 240 && sure > 3) return gemiSil(g); gemiler.push(g); };
   if (yerde('kacak') && say('mafya') < 7) { const L = TIPLER.mafya; ekle('kacak', 'mafya', gemiler.some(g => g.tip === L[2]) ? sec(L.slice(0, 2)) : sec(L)); }
-  if (yerde('korsan') && gemiler.filter(g => g.yerli && KANUNSUZ[g.taraf]).length < 8) ekle('korsan', Math.random() < .75 ? 'korsan' : 'haydut', seviyeTip('korsan', D.gemi + 1));
+  if (yerde('korsan') && gemiler.filter(g => g.yerli && KANUNSUZ[g.taraf]).length < 8) ekle('korsan', Math.random() < .75 ? 'korsan' : 'haydut', seviyeTip('korsan', gemiDuzey() + 1));
   if (yerde('uzayli') && say('uzayli') < 7) { const L = TIPLER.uzayli; ekle('uzayli', 'uzayli', gemiler.some(g => g.tip === L[1]) ? L[0] : L[1]); }
 }
 const YER_SOZ = { kacak: ['Zifir mafyanın yeri. Sen saldırmazsan onlar da saldırmaz.', ''], korsan: ['Skarn. Korsanlar burada kimseye dokunmaz ama askerler baskın yapar.', 'uyari'], uzayli: ['Pasifist bölgesindesin. Burada kimse kimseye ateş edemez.', 'iyi'] };

@@ -6,7 +6,7 @@ function tarzSec(g) {
   return r < .34 ? 'dal' : r < .66 ? 'arka' : r < .86 ? 'uzak' : 'tokmak';
 }
 function hakDagit(dt) { // kalabalıkta hepsi birden ateş etmesin, gerisi çevrede dönüp sırasını beklesin
-  if ((hakT -= dt) > 0) return; hakT = .3; const L = gemiler.filter(g => g.hedef === ben && !g.yok && g.silah), n = 2 + Math.ceil(D.gemi / 2);
+  if ((hakT -= dt) > 0) return; hakT = .3; const L = gemiler.filter(g => g.hedef === ben && !g.yok && g.silah), n = 2 + Math.ceil(gemiDuzey() / 2);
   L.sort((a, b) => uzak(a, ben) - (a.hak ? 60 : 0) - uzak(b, ben) + (b.hak ? 60 : 0)).forEach((g, i) => g.hak = i < n || g.patron !== undefined || g.R > 9);
 }
 const don = (g, h, d, ha, r) => ha + (g.yon ||= Math.random() < .5 ? 1 : -1) * (Math.PI / 2 - sinirla((d - r) / 70, -.8, 1.1));

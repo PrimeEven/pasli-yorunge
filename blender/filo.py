@@ -12,6 +12,7 @@ AYAR = dict(serce=(.3, 768, .3), katir=(.45, 768, .4), atmaca=(.3, 768, .2), ker
   mekik=(.3, 512, .3), yolcu=(.2, 512, .1), yat=(.02, 512, 0), korsan=(.6, 512, .9), reis=(.55, 512, .8), haydut=(.7, 512, 1), asker=(.2, 512, 0), parali=(.25, 512, .1), birlik=(.4, 512, .2), konsor=(.05, 512, 0), kruvaziyer=(.08, 768, 0), kalyon=(.6, 768, .9), dretnot=(.45, 768, .5),
   ist_eski=(.6, 1024, .8), ist_halka=(.3, 1024, .2), ist_kule=(.4, 1024, .4), ist_asker=(.25, 1024, .1), ist_altin=(.03, 1024, 0), ist_kara=(.6, 1024, .8), siginak=(.5, 1024, .7),
   uzayli=(0, 512, 0), uzayli_ana=(0, 768, 0), mafya=(.03, 512, 0), dron_tamir=(.2, 384, .1), dron_savas=(.2, 384, .1), ist_uzayli=(0, 1024, 0), ist_korsan=(.6, 1024, .8), ist_kacak=(.5, 1024, .7),
+  kama=(.15, 640, .1), akrep=(.35, 640, .2), boran=(.2, 640, .1), tunc=(.4, 768, .3), hakan=(.08, 768, 0), korvet_vaelis=(0, 512, 0),
   gorzan=(.12, 512, .1), gorzan_ana=(.12, 768, .1), ist_gorzan=(.15, 1024, .1))
 
 def hexc(h): return tuple(((int(h[i:i+2], 16) / 255) ** 2.2) for i in (0, 2, 4)) + (1,)
@@ -83,7 +84,7 @@ def uret(ad):
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0015); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=.0005); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.dissolve_limit(bm, angle_limit=.03, verts=bm.verts, edges=bm.edges)
         b = np.sort(a.max(0) - a.min(0)); kat(bm, h, min(max(b[0], .02) * .16, .011 * R))
     # ek parçalar: üstteki düz yüzeylere kapak, ızgara, boru, sandık
-    son.faces.ensure_lookup_table(); bvh = BVHTree.FromBMesh(son); mats = [f.material_index for f in son.faces]; dolu = []; adet = 0; hedef = 0 if ad.startswith('uzayli') or ad == 'ist_uzayli' else 6 if ad.startswith('dron') else 44 if ad.startswith('ist') or R > 14 else 15; iz = .05 * R
+    son.faces.ensure_lookup_table(); bvh = BVHTree.FromBMesh(son); mats = [f.material_index for f in son.faces]; dolu = []; adet = 0; hedef = 0 if ad.startswith('uzayli') or ad in ('ist_uzayli', 'korvet_vaelis') else 6 if ad.startswith('dron') else 44 if ad.startswith('ist') or R > 14 else 15; iz = .05 * R
     def isin(x, y):
         h = bvh.ray_cast(Vector((x, y, 99)), Vector((0, 0, -1))); return h if h[0] is not None and h[1].z > .97 else None
     def kut(x, y, z, a, b, c, renk, aci):

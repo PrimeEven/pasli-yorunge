@@ -18,7 +18,7 @@ const HEDEF = [
   ['Bir korsan elebaşını düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
   ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, Kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
   ['Aurea\'ya gir', 'Aurea geçiş izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],
-  ['Fırtına ya da Hükümdar al', 'Dünya\'yı almak için büyük bir gemi lazım.', '', 60000, () => [D.filo.filter(f => f.g > 7).length, 1]],
+  ['Fırtına ya da daha büyük bir gemi al', 'Dünya\'yı almak için büyük bir gemi lazım.', '', 60000, () => [D.filo.filter(f => gemiDuzey(f.g) > 7).length, 1]],
   ['Dünya\'yı geri al', 'Yörünge 7\'yi kuşat ve ordunun elinden al.', '', 250000, () => [D.sahip.dunya == 'ben' ? 1 : 0, 1]],
 ];
 function hedefKur(d) { // eski kayıtlarda yapılmış işleri ödülsüz geçer
