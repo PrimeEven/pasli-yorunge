@@ -123,4 +123,4 @@ node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chr
 node araclar/dene.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ```
 
-GitHub aynı denemeyi her pull request'te ve `main` dalına giden her değişiklikte çalıştırır.
+GitHub aynı denemeyi her pull request'te ve `main` dalına giden her değişiklikte çalıştırır. `main` dalındaki sürüm ancak denemeyi geçerse yayına çıkar. Yayına yeni bir dosya gerekirse `.github/workflows/dene.yml` içindeki listeye ekle.

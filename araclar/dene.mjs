@@ -1,10 +1,10 @@
 // Yayından önceki deneme. Bu klasördeki index.html dosyasını masaüstü ve telefon boyutunda açar, yeni oyun başlatır, kısa bir süre uçar.
-// Hata çıkarsa 1 ile biter. node araclar/dene.mjs <chrome> [masaustu | telefon] [ek bayraklar]
+// Hata çıkarsa 1 ile biter. node araclar/dene.mjs <chrome> [masaustu | telefon] [--klasor=yayin] [ek bayraklar]
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { KOK, bekle, chromeAc, hataMetni, konsolMetni, sun } from './tarayici.mjs';
-const [, , chrome, ...kalan] = process.argv; if (!chrome) { console.log('Kullanım  node araclar/dene.mjs <chrome> [masaustu | telefon] [ek bayraklar]'); process.exit(2); }
-const cikti = path.join(KOK, 'araclar', 'deneme'), adres = await sun(), UCUS = 4; fs.mkdirSync(cikti, { recursive: true });
-const BOYLAR = [{ ad: 'masaustu', W: 1280, H: 800, oran: 1 }, { ad: 'telefon', W: 390, H: 844, oran: 2, dokun: 1 }], secili = BOYLAR.filter(b => kalan.includes(b.ad)), ek = kalan.filter(q => !BOYLAR.some(b => b.ad == q));
+const [, , chrome, ...kalan] = process.argv; if (!chrome) { console.log('Kullanım  node araclar/dene.mjs <chrome> [masaustu | telefon] [--klasor=yayin] [ek bayraklar]'); process.exit(2); }
+const cikti = path.join(KOK, 'araclar', 'deneme'), klasor = kalan.find(q => q.startsWith('--klasor='))?.slice(9), adres = await sun(klasor && path.resolve(klasor)), UCUS = 4; fs.mkdirSync(cikti, { recursive: true });
+const BOYLAR = [{ ad: 'masaustu', W: 1280, H: 800, oran: 1 }, { ad: 'telefon', W: 390, H: 844, oran: 2, dokun: 1 }], secili = BOYLAR.filter(b => kalan.includes(b.ad)), ek = kalan.filter(q => !q.startsWith('--klasor=') && !BOYLAR.some(b => b.ad == q));
 
 async function dene({ ad, W, H, oran, dokun }) {
   const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'pasli-')), hatalar = [], istek = new Map(); let patla, T = null, asama = 'Chrome açılışı';
