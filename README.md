@@ -68,14 +68,14 @@ python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+
 python blender/portre_paket.py portre
 ```
 
-Açılıştaki altı çizim de aynı yolla yapılıyor.
+Açılış hikâyesinin sekiz sahnesi `blender/giris.py` ile kurulup resme çevriliyor. Her sahnenin bir de derinlik resmi çıkar. `src/giris.js` bu ikisinden hareketli sahneyi yapar, metinler ve kamera yolları da oradadır. Hepsini çizmek ekran kartı olmayan bir bilgisayarda yarım saat kadar sürer. Tek sahneyi yenilemek için komutun sonuna adını ekle.
 
 ```bash
-node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik ist_eski
+node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik yolcu kalyon dretnot ist_asker p_levha p_kiris p_tank p_nozul p_modul p_gunes p_varil p_sandik
 ```
 
 ```bash
-python blender/giris.py giris 1600 16 gemiler
+python blender/giris.py giris 1920 40 gemiler
 ```
 
 ```bash
