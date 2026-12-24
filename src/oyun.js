@@ -9,7 +9,7 @@ let D; // kaydedilen durum
 let durum = 'menu', ben = null, gemiler = [], mermiler = [], sandiklar = [], sure = 0, hedefYol = null, tasit = { x: 0, y: 0 };
 let hizliYol = 0, enerji = 1, isi = 0, kilitli = false, izinsiz = 0, aureaDusman = false, sonSuc = -99, uyariT = 0, haydutT = 45, askerT = 0, dogurT = 0, kayitT = 0, taretT = 0, suBolge = '', secili = null, olumT = 0, sonHasar = 0;
 
-const yeniDurum = () => ({ v: 1, kredi: 500, gemi: 0, govde: GEMILER[0].govde, yuk: {}, kasa: 0, depo: {}, ceza: 0, vip: 0, son: 'dunya', x: 60, y: -28, fiyat: {}, oynat: {}, avlanan: 0, zaman: 0, ipucu: 0, filo: null, aktif: 0, sayac: 1, ekip: [], silahlar: {}, muhimmat: {}, isler: [], perkler: {}, dron: [], meslek: {}, dukkan: {}, sahip: { ...SAHIP0 }, frak: null, liyakat: 0, sabika: {}, patron: {}, bolme: 0, say: {}, ugra: {}, hedef: null, temiz: 0, oyku: { n: 0, s: {} }, sonYan: '' });
+const yeniDurum = () => ({ v: 1, kredi: 500, gemi: 0, govde: GEMILER[0].govde, yuk: {}, kasa: 0, depo: {}, ceza: 0, vip: 0, son: 'dunya', x: 60, y: -28, fiyat: {}, oynat: {}, avlanan: 0, zaman: 0, ipucu: 0, filo: null, aktif: 0, sayac: 1, ekip: [], silahlar: {}, muhimmat: {}, isler: [], perkler: {}, dron: [], meslek: {}, dukkan: {}, sahip: { ...SAHIP0 }, frak: null, liyakat: 0, sabika: {}, patron: {}, bolme: 0, say: {}, ugra: {}, hedef: null, temiz: 0, oyku: { n: 0, s: {} }, sonYan: '', olaylar: [], haber: [], olayT: 50, sonOlay: '' });
 function kaydet() { if (!D || durum == 'menu') return; if (ben) { D.x = ben.x; D.y = ben.y; if (durum != 'liman' && !ben.yok) D.govde = ben.govde; } akt().govde = D.govde; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
 function yukle() { try { const d = JSON.parse(localStorage.getItem(KAYIT)); return d && d.v === 1 && GEMILER[d.gemi] ? gocet(Object.assign(yeniDurum(), d)) : null; } catch { return null; } }
 const yukTop = () => Object.values(D.yuk).reduce((a, b) => a + b, 0) + D.isler.reduce((a, j) => a + (j.yer || 0), 0), gemim = () => ozellik(akt()), bosYer = () => gemim().yuk - yukTop();
@@ -79,7 +79,7 @@ function yokEt(h, kim) {
   if (h.yok) return; Sahne.patla(h.x, h.y, sinirla(h.R, 3, 22), h.taraf == 'parali' ? [1.8, 1.1, 3.2] : undefined); Ses.cal('patla', h === ben ? 1 : sinirla(1.1 - uzak(h, ben) / 260, 0, 1)); if (uzak(h, ben) < 160) Sahne.sars(.25 + h.R * .04);
   if (h === ben) { ol(); return; } gemiSil(h); if (h.patron !== undefined) patronDustu(h); if (h === hedefG) hedefG = null; if (h.taraf == 'dost') { dostDustu(h); return; } if (h.kusat && savas && h.taraf == savas.sal) savasKayip(kim);
   const son = kim === ben || kim?.taraf == 'dost', hak = son || h.bizHasar > 0 && h.bizHasar >= h.topHasar * .98; // ödül son vuruşu yapana ya da tek başına düşürene gider
-  if (h.baskin && hak) baskinBen++;
+  if (h.baskin && hak) baskinBen++; if (hak) unluDustu(h);
   if (!hak && h.tip.odul && h.benHasar > h.govdeM * .2) ucan(h.x, h.y, 'Ödül başkasına gitti', '#b9b5a6');
   if (hak || h.benHasar > h.govdeM * .4) { const odul = hak ? Math.round((h.tip.odul || 0) * h.ok) : 0;
     if (odul) { const ek = seriOdul(odul); D.kredi += odul + ek; D.avlanan++; const gor = ucan(h.x, h.y, `+${para(odul + ek)}${ek ? `, ${seri}. seri` : ''}`, '#ffd75e'); if (!gor || h.unvan) bildir(`${h.unvan || h.ad} düşürüldü. ${para(odul)} kredi ödül${ek ? `, ${seri}. seri için +${para(ek)}` : ''}.`, 'iyi'); }
@@ -280,7 +280,7 @@ function ayril() { kaydet(); { const { x, y, a } = ben; benKur(x, y, a); } ben.v
 
 // ---- Fiyatlar ----
 // yon: alırken biriken zam, satarken biriken indirim geçerli. Aynı yerde al-sat yaparak para kazanılmasın.
-function fiyat(i, mal, yon = 1) { const tohum = (i.x * 7 + Object.keys(MALLAR).indexOf(mal) * 991) % 97, dal = 1 + .09 * Math.sin(D.zaman / 140 + tohum); const o = D.oynat[i.id + mal]; let e = 1; if (o) { e = 1 + o.k * Math.exp(-(D.zaman - o.t) / 260); } e = yon > 0 ? Math.max(1, e) : Math.min(1, e); return Math.max(2, Math.round(MALLAR[mal].baz * i.k[mal] * dal * e)); }
+function fiyat(i, mal, yon = 1) { const tohum = (i.x * 7 + Object.keys(MALLAR).indexOf(mal) * 991) % 97, dal = 1 + .09 * Math.sin(D.zaman / 140 + tohum); const o = D.oynat[i.id + mal]; let e = 1; if (o) { e = 1 + o.k * Math.exp(-(D.zaman - o.t) / 260); } e = yon > 0 ? Math.max(1, e) : Math.min(1, e); return Math.max(2, Math.round(MALLAR[mal].baz * i.k[mal] * dal * e * olayKat(i, mal))); }
 function oynat(i, mal, n) { const k = i.id + mal, o = D.oynat[k], e = o ? o.k * Math.exp(-(D.zaman - o.t) / 260) : 0; D.oynat[k] = { k: sinirla(e + n * .0035 * (1 + MALLAR[mal].baz / 170), -.45, .8), t: D.zaman }; }
 const satis = (i, mal) => Math.max(1, Math.floor(fiyat(i, mal, -1) * .94));
 
