@@ -32,8 +32,8 @@ function silahGun(dt, ates, aci) {
 
 // ---- Dronlar ----
 const DRON = {
-  tamir: { ad: 'Tamirci dron', m: 'dron_tamir', fiyat: 14000, not: 'Vurulmadığın anlarda gövdeni onarır.' },
-  savas: { ad: 'Savaşçı dron', m: 'dron_savas', fiyat: 22000, not: 'Yakındaki düşmana kendi lazeriyle ateş eder.' },
+  tamir: { ad: 'Tamir dronu', m: 'dron_tamir', fiyat: 14000, not: 'Hasar almadığında gövdeni onarır.' },
+  savas: { ad: 'Savaş dronu', m: 'dron_savas', fiyat: 22000, not: 'Yakındaki düşmanlara ateş eder.' },
 }, DRON_ENCOK = 2, DRON_LAZER = { ad: 'Dron lazeri', hasar: 6, hiz: 3, mermi: 320, sac: .02, renk: [.6, 3, 1.9], boy: 4.5, en: .24, ses: 'lazer' };
 let dronlar = [];
 function dronSil() { for (const d of dronlar) { Sahne.sc.remove(d.m.g); d.m.alev?.material.dispose(); } dronlar = []; }
@@ -58,7 +58,7 @@ function mafyaVur(h, n) { // doğru dönerse suç sistemi karışmaz
   if (h.taraf != 'mafya') return false; if (mafyaKin > sure) return true; if (h.benHasar < (h.govdeM + h.kalkanM) * .1) { if (sure - uyariT > 4) { uyariT = sure; bildir('Mafyaya ateş ediyorsun. Devam edersen hepsi peşine düşer.', 'uyari'); } return true; }
   mafyaKin = sure + 240; for (const g of gemiler) if (g.taraf == 'mafya') { g.kin = ben; if (g.silah) g.hal = 'saldir'; } bildir('Mafyayı karşına aldın.', 'kotu'); Ses.cal('siren'); return true;
 }
-function korsanKizdir(h) { if (h.kin === ben) return; h.kin = ben; h.hal = 'saldir'; for (const g of gemiler) if (KANUNSUZ[g.taraf] && uzak(g, h) < 190) { g.kin = ben; g.hal = 'saldir'; } if (sure - uyariT > 4) { uyariT = sure; bildir('Yakındaki korsanlar sana döndü.', 'kotu'); } }
+function korsanKizdir(h) { if (h.kin === ben) return; h.kin = ben; h.hal = 'saldir'; for (const g of gemiler) if (KANUNSUZ[g.taraf] && uzak(g, h) < 190) { g.kin = ben; g.hal = 'saldir'; } if (sure - uyariT > 4) { uyariT = sure; bildir('Yakındaki korsanlar sana saldırdı.', 'kotu'); } }
 
 // ---- Korsan gezegenine asker baskını ----
 let baskinT = 28, baskinN = 0, baskinVar = 0, baskinO = 0, baskinBen = 0;
@@ -68,7 +68,7 @@ function baskinGun(dt) {
   const k = baskinKalan(); baskinO += dt; if (k && baskinO < 85) return;
   if (baskinVar && !k) { baskinVar = 0; baskinT = rast(26, 40); if (baskinBen) { const o = Math.round(500 * baskinBen * (1 + D.gemi * .7) / 50) * 50; D.kredi += o; bildir(`Baskın püskürtüldü. Korsanlar ${para(o)} kredi verdi.`, 'iyi'); Ses.cal('al'); } else bildir('Korsanlar baskını püskürttü.'); return; }
   if ((baskinT -= dt) > 0 && !k) return; baskinN++; baskinVar = 1; baskinO = 0; baskinBen = 0; const t = sec(['asker', 'asker', 'birlik', 'konsor']), n = Math.min(7, 1 + baskinN + (D.gemi / 3 | 0)), u = rast(0, TAU), M = YER.korsan;
-  bildir(`${baskinN}. asker baskını geliyor. Kim varsa ateş edecekler.`, 'kotu'); Ses.cal('siren');
+  bildir(`${baskinN}. asker baskını geliyor. Önlerine gelene ateş edecekler.`, 'kotu'); Ses.cal('siren');
   const ek = { baskin: 1, ev: { x: M.x, y: M.y, r: 300 } }, ekle = (g, i) => { g.x = ben.x + Math.cos(u) * 330 - Math.sin(u) * (i - n / 2) * 22; g.y = ben.y + Math.sin(u) * 330 + Math.cos(u) * (i - n / 2) * 22; gemiler.push(g); };
   for (let i = 0; i < n; i++) ekle(gemiEkle(t, seviyeTip(t, D.gemi), 0, 0, u + Math.PI, { ...ek }), i); if (baskinN % 3 == 0) ekle(general(t, 0, 0, { ...ek }), n + 1);
 }
