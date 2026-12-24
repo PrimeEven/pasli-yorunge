@@ -17,15 +17,31 @@ const Sahne = (() => {
   const gun = new T.DirectionalLight(0xfff0dc, 3.1); gun.position.copy(GUNES); sc.add(gun, gun.target, new T.HemisphereLight(0x8fa4c8, 0x3a2a20, .5)); sc.environment = ortam(ren);
   gun.castShadow = true; const golgeBoy = mobil ? 1024 : 2048; gun.shadow.mapSize.set(golgeBoy, golgeBoy); Object.assign(gun.shadow.camera, { left: -170, right: 170, top: 170, bottom: -170, near: 10, far: 700 }); gun.shadow.bias = -.0006; gun.shadow.normalBias = .12;
   const patIsik = new T.PointLight(0xffa050, 0, 160, 1.4); sc.add(patIsik);
-  const comp = new T.EffectComposer(ren, new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: mobil ? 2 : 4 }));
-  comp.addPass(new T.RenderPass(sc, cam)); const bloom = new T.UnrealBloomPass(new T.Vector2(4, 4), .62, .55, .92); comp.addPass(bloom);
-  { const m = bloom.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );'; if (!m.fragmentShader.includes(a)) console.error('parlama sınırı takılamadı'); m.fragmentShader = m.fragmentShader.replace(a, a + ' texel.rgb = vec3( texel.r >= 0. ? min( texel.r, 3. ) : 0., texel.g >= 0. ? min( texel.g, 3. ) : 0., texel.b >= 0. ? min( texel.b, 3. ) : 0. );'); m.needsUpdate = true; } comp.addPass(new T.OutputPass());
-  // Son renk işlemi: kontrast, kenar kararması, hafif renk saçılması ve gren
-  const son = new T.ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, hiz: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform sampler2D tDiffuse;uniform float t,hiz;varying vec2 u;
-void main(){vec2 d=u-.5;float r=dot(d,d);vec2 k=d*r*(.003+hiz*.012);vec3 c=vec3(texture2D(tDiffuse,u+k).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-k).b);
-c=vec3(c.r>=0.?min(c.r,1.):0.,c.g>=0.?min(c.g,1.):0.,c.b>=0.?min(c.b,1.):0.);c=mix(c,c*c*(3.-2.*c),.28);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.14);c+=(1.-l)*vec3(-.004,.002,.012);c*=1.-r*.62;c+=(fract(sin(dot(u*vec2(1920.,1080.)+t,vec2(12.9898,78.233)))*43758.5)-.5)*.018;gl_FragColor=vec4(c,1.);}` }); comp.addPass(son);
+  // Çizim hattı: sahne -> parlama -> tek ekran geçişi. Ara görüntüler ışık değerini 32 bitte tutar, telefonda bellek trafiği yarıya iner
+  const hafif = ren.getContext().getExtension('EXT_color_buffer_float') ? { type: T.HalfFloatType, format: T.RGBFormat, internalFormat: 'R11F_G11F_B10F' } : { type: T.HalfFloatType };
+  const ana = new T.WebGLRenderTarget(4, 4, { ...hafif, samples: mobil ? 2 : 4 }), bloom = new T.UnrealBloomPass(new T.Vector2(4, 4), .62, .55, .92), pas = new T.Mesh(new T.PlaneGeometry(2, 2)), pasSc = new T.Scene(), pasK = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); pas.frustumCulled = false; pasSc.add(pas);
+  for (const rt of [bloom.renderTargetBright, ...bloom.renderTargetsHorizontal, ...bloom.renderTargetsVertical]) Object.assign(rt.texture, hafif);
+  { const m = bloom.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );'; if (!m.fragmentShader.includes(a)) console.error('parlama sınırı takılamadı'); m.fragmentShader = m.fragmentShader.replace(a, a + ' texel.rgb = vec3( texel.r >= 0. ? min( texel.r, 3. ) : 0., texel.g >= 0. ? min( texel.g, 3. ) : 0., texel.b >= 0. ? min( texel.b, 3. ) : 0. );'); m.needsUpdate = true; }
+  const PG = bloom.strength * [1, .8, .6, .4, .2].reduce((t, f) => t + f + (1.2 - 2 * f) * bloom.radius, 0);
+  // Son renk işlemi: parlama, ton eşleme, kontrast, kenar kararması, hafif renk saçılması ve gren
+  const son = new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { tDiffuse: { value: ana.texture }, p: { value: bloom.renderTargetsHorizontal[0].texture }, pg: { value: PG }, t: { value: 0 }, hiz: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `uniform sampler2D tDiffuse,p;uniform float t,hiz,pg;varying vec2 u;
+vec3 renk(vec3 c){c=vec3(c.r>=0.?min(c.r,60.):0.,c.g>=0.?min(c.g,60.):0.,c.b>=0.?min(c.b,60.):0.);
+#ifdef TONE_MAPPING
+c=toneMapping(c);
+#endif
+return clamp(linearToOutputTexel(vec4(c,1.)).rgb,0.,1.);}
+void main(){vec2 d=u-.5;float r=dot(d,d);vec2 k=d*r*(.003+hiz*.012);vec3 b=pg>0.?texture2D(p,u).rgb*pg:vec3(0.);vec3 c=renk(vec3(texture2D(tDiffuse,u+k).r,texture2D(tDiffuse,u).g,texture2D(tDiffuse,u-k).b)+b);
+c=mix(c,c*c*(3.-2.*c),.28);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.14);c+=(1.-l)*vec3(-.004,.002,.012);c*=1.-r*.62;c+=(fract(sin(dot(u*vec2(1920.,1080.)+t,vec2(12.9898,78.233)))*43758.5)-.5)*.018;gl_FragColor=vec4(c,1.);}` });
+  const gec = (m, rt) => { pas.material = m; ren.setRenderTarget(rt); ren.render(pasSc, pasK); };
+  function parlaCiz() {
+    bloom.highPassUniforms.tDiffuse.value = ana.texture; bloom.highPassUniforms.luminosityThreshold.value = bloom.threshold; gec(bloom.materialHighPassFilter, bloom.renderTargetBright); let g = bloom.renderTargetBright;
+    for (let i = 0; i < bloom.nMips; i++) { const m = bloom.separableBlurMaterials[i], y = bloom.renderTargetsHorizontal[i], d = bloom.renderTargetsVertical[i]; m.uniforms.colorTexture.value = g.texture; m.uniforms.direction.value = T.UnrealBloomPass.BlurDirectionX; gec(m, y); m.uniforms.colorTexture.value = y.texture; m.uniforms.direction.value = T.UnrealBloomPass.BlurDirectionY; gec(m, d); g = d; }
+    const c = bloom.compositeMaterial.uniforms; c.bloomStrength.value = bloom.strength; c.bloomRadius.value = bloom.radius; c.bloomTintColors.value = bloom.bloomTintColors; gec(bloom.compositeMaterial, bloom.renderTargetsHorizontal[0]);
+  }
+  function ciz() { tazele = 0; ren.setRenderTarget(ana); ren.render(sc, cam); if (bloom.enabled) parlaCiz(); son.uniforms.pg.value = bloom.enabled ? PG : 0; gec(son, null); }
   let W = 1, H = 1, oran = Math.min(devicePixelRatio || 1, mobil ? 1.6 : 2);
-  function boyut() { W = innerWidth; H = innerHeight; ren.setPixelRatio(oran); ren.setSize(W, H, false); comp.setPixelRatio(oran); comp.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); olc.value = H * oran / (2 * Math.tan(cam.fov * Math.PI / 360)); }
+  let tazele = 1;
+  function boyut() { tazele = 1; W = innerWidth; H = innerHeight; ren.setPixelRatio(oran); ren.setSize(W, H, false); ana.setSize(W * oran | 0, H * oran | 0); { const q = mobil ? .5 : 1; bloom.setSize(W * oran * q, H * oran * q); } cam.aspect = W / H; cam.updateProjectionMatrix(); olc.value = H * oran / (2 * Math.tan(cam.fov * Math.PI / 360)); }
   const olc = { value: 500 };
 
   // --- Doku pişirme (GPU'da bir kez) ---
@@ -319,19 +335,32 @@ gl_FragColor=vec4(min(r,vec3(3.)),1.);}` }), MERMI); mer.frustumCulled = false; 
     ren.setClearColor(0, 0); ren.setRenderTarget(rt); ren.clear(); ren.render(s, k); const b = new Uint8Array(N * N * 4); ren.readRenderTargetPixels(rt, 0, 0, N, N, b); ren.setRenderTarget(null); ren.setClearColor(cc, ca); rt.dispose(); nesne.position.copy(z); nesne.visible = v; ad.add(nesne);
     const c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), d = x.createImageData(N, N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = ((N - 1 - j) * N + i) * 4, o = (j * N + i) * 4; let m = 0; for (let e = 0; e < 3; e++) { const g = Math.pow(b[a + e] / 255, 1 / 2.2) * 255; d.data[o + e] = g; m = Math.max(m, g); } const ic = Math.hypot(i - N / 2, j - N / 2) < N / 2 * .76; d.data[o + 3] = ic && b[a + 3] ? 255 : Math.min(255, m * 1.3); } x.putImageData(d, 0, 0); return c;
   }
+  // Modelin dokularını ekran kartına önceden yükler, uçarken ilk karşılaşmada takılma olmaz
+  function isit(ad) { const m = Modeller.hazirMat(ad); for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) if (m?.[k]) ren.initTexture(m[k]); }
   // --- Yavaş makinede kaliteyi kendiliğinden düşür ---
-  let yavas = 0, kademe = 0;
+  let kademe = 0;
   let temizD = null; const eskiD = {};
   function dunyaRengi(temiz) { // oyunun sonunda Dünya yeniden mavi olur
     const g = gezegenler.find(q => q.id == 'dunya'), u = g.mat.uniforms, h = g.grup.children.map(m => m.material?.uniforms?.h?.value).find(Boolean); if (!eskiD.d) Object.assign(eskiD, { d: u.d.value, b: u.b.value, hava: u.hava.value.clone(), sehir: u.sehir.value.clone() });
     if (temiz) temizD ||= { d: gezDoku(11), b: gezDoku(8), hava: new T.Vector3(.35, .65, 1.3), sehir: new T.Vector3(2.4, 1.9, 1) }; const k = temiz ? temizD : eskiD; u.d.value = k.d; u.b.value = k.b; u.hava.value.copy(k.hava); h?.copy(k.hava); u.sehir.value.copy(k.sehir); u.kirli.value = temiz ? 0 : 1; u.su.value = temiz ? 1 : 0;
   }
   // oto: yavaşlarsa kendisi düşürür, hizli: baştan hafif, yuksek: hiç düşürmez
-  let mod = 'oto'; const ORAN = Math.min(devicePixelRatio || 1, mobil ? 1.6 : 2);
-  function ornekAyar(n) { for (const rt of [comp.renderTarget1, comp.renderTarget2]) if (rt && rt.samples !== n) { rt.samples = n; rt.dispose(); } }
-  function kalite(m) { if (m == mod && m != 'hizli') return; mod = m; kademe = yavas = 0; gun.castShadow = m != 'hizli'; bloom.enabled = true; ornekAyar(m == 'hizli' ? 0 : mobil ? 2 : 4); oran = m == 'hizli' ? Math.min(1, ORAN) : ORAN; boyut(); }
-  function performans(dt) { if (mod != 'oto') return; yavas = dt > .026 ? yavas + dt : Math.max(0, yavas - dt * 2); if (yavas > 2.5 && kademe < 4) { yavas = 0; kademe++; if (kademe == 1) { gun.castShadow = false; oran = Math.min(oran, 1.25); } if (kademe == 2) { ornekAyar(0); oran = 1; } if (kademe == 3) bloom.enabled = false; if (kademe == 4) oran = .7; boyut(); } }
-  return { ren, sc, cam, kur, boyut, guncelle, ciz: () => comp.render(), ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, fener, girdap, malResim, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, kalite, dunyaRengi, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get W() { return W; }, get H() { return H; } };
+  let mod = ''; const ORAN = Math.min(devicePixelRatio || 1, mobil ? 1.6 : 2);
+  function ornekAyar(n) { if (ana.samples !== n) { ana.samples = n; ana.dispose(); } }
+  // kademeler: gölge, kenar yumuşatma, çözünürlük, parlama
+  const KADEME = mobil ? [[1, 2, 1.6, 1], [0, 2, 1.5, 1], [0, 0, 1.35, 1], [0, 0, 1.1, 1], [0, 0, .8, 0]] : [[1, 4, 2, 1], [0, 4, 1.25, 1], [0, 0, 1, 1], [0, 0, 1, 0], [0, 0, .7, 0]], KA = 'pasli-yorunge-kademe';
+  // orta sınıf telefon ekran kartları baştan hafif kademeyle açılır
+  const ilkKademe = () => { try { const k = localStorage.getItem(KA); if (k !== null && KADEME[k]) return +k; } catch {} if (!mobil) return 0; const g = ren.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'), a = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; return /Mali-(T|G[3-6]\d\b)|Adreno \(TM\) [3-6]\d\d|PowerVR/.test(a) ? 1 : 0; };
+  function kademeKur(k) { kademe = k; const [g, o, c, p] = KADEME[k]; gun.castShadow = !!g; ornekAyar(o); oran = Math.min(ORAN, c); bloom.enabled = !!p; boyut(); }
+  function kalite(m) { if (m == mod && m != 'hizli') return; mod = m; olcum = null; if (m == 'hizli') { gun.castShadow = false; ornekAyar(0); oran = Math.min(1, ORAN); bloom.enabled = true; boyut(); } else kademeKur(m == 'oto' ? ilkKademe() : 0); }
+  // Ortalama kare süresi hedefi tutmuyorsa bir kademe iner. İnmek işe yaramıyorsa (ekran 30 kareye kilitliyse) eski görüntüye döner
+  let olcum = null; const HEDEF = mobil ? .0195 : .0245;
+  function performans(dt) {
+    if (mod != 'oto') return; const o = olcum ||= { t: 0, n: 0, bekle: 1.2, once: 0, bos: 0, ust: kademe }; if (o.bitti) return; if (o.bekle > 0) { o.bekle -= dt; return; } if (dt > .12) return; o.t += dt; o.n++; if (o.t < 2) return;
+    const ort = o.t / o.n; o.t = o.n = 0; if (o.once) { if (ort > o.once * .93) o.bos++; else { o.bos = 0; o.ust = kademe; } o.once = 0; if (o.bos > 1) { kademeKur(o.ust); o.bitti = 1; return; } }
+    if (ort > HEDEF && kademe < KADEME.length - 1) { o.once = ort; o.bekle = .6; kademeKur(Math.min(KADEME.length - 1, kademe + (ort > HEDEF * 1.6 ? 2 : 1))); } else if (!o.bos) try { localStorage.setItem(KA, kademe); } catch {}
+  }
+  return { ren, sc, cam, kur, boyut, guncelle, ciz, ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, fener, girdap, malResim, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, kalite, mobil, isit, dunyaRengi, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get tazele() { return tazele; }, get W() { return W; }, get H() { return H; } };
 })();
 
 // ---------- Ses ----------

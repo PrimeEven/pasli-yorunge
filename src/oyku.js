@@ -1,7 +1,7 @@
 // ---- Hikâye: telsiz konuşmaları, görevler ve sonu değiştiren seçimler ----
 const KISI = { nazli: { ad: 'Nezra Kolt' }, selin: { ad: 'Kaeli Orrin' }, arikan: { ad: 'Yüzbaşı Dravik' }, riza: { ad: 'Paslı Morrok' }, vale: { ad: 'Lord Vaelith' } };
 // Portreler Blender'da çizilir (blender/portre2.py). İkinci resim yalnızca kapalı gözler
-function yuz(k) { const p = PORTRE[k], [x, y, w, h] = p.yer; return `<img src="${p.a}" alt=""><img class="goz" src="${p.b}" alt="" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%">`; }
+function yuz(k) { const p = PORTRE[k], [x, y, w, h] = p.yer; return `<div class="yz"><img src="${p.a}" alt=""><img class="goz" src="${p.b}" alt="" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`; }
 const sc = k => D.oyku.s[k], gemiSv = () => Math.max(...D.filo.map(f => f.g)), girilir = id => !yasakli(istById(id)) && !(D.frak && D.sahip[id] == RAKIP[D.frak]), selinYer = () => istById(['venus', 'ay', 'mars', 'jupiter', 'dunya'].find(girilir) || 'kara');
 const nokta_ = (x, y, ad) => () => OY.y ||= { x, y, ad }, ENKAZ = nokta_(430, -820, 'Düşen mekik'), INI = nokta_(1350, -760, 'Morrok\'un ini'), odul_ = n => { D.kredi += n; bildir(`${para(n)} kredi aldın.`, 'iyi'); };
 const haydutlar = (n, y, taraf = 'haydut') => Array.from({ length: n }, (_, i) => { const a = i / n * TAU + rast(0, 1), L = TIPLER[taraf].filter(q => q.sv <= D.gemi && !q.taret); return gemiEkle(taraf, L.at(-1 - (Math.random() * Math.min(2, L.length) | 0)), y.x + Math.cos(a) * 60, y.y + Math.sin(a) * 60, rast(0, TAU), { oyku: 1 }); });

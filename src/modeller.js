@@ -334,6 +334,6 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
     if (ozel) for (const s of [1, -1]) { const p = new T.Mesh(podG, podM[ozel]), b = Math.max(.8, t.R * .14); p.scale.set(ozel == 'ray' ? b * 1.7 : b, b, b); if (ozel != 'ray') { const h = parca(ozel); p.geometry = h.geo; p.material = h.mat; p.scale.setScalar(b * .72); } p.position.set(0, s * t.R * .36, .5); ic.add(p); }
     return { g, ic, alev, t };
   }
-  const parca = ad => hazir['p_' + ad]; // küçük parçalar: kaya, hurda, sandık, füze
-  return { yap, tarif, govdeMat, hazirla, parca, parcaBoya: (ad, r) => hazirBoya('p_' + ad, r) };
+  const hazirMat = ad => hazir[ad]?.mat, parca = ad => hazir['p_' + ad]; // küçük parçalar: kaya, hurda, sandık, füze
+  return { yap, tarif, govdeMat, hazirla, hazirMat, parca, parcaBoya: (ad, r) => hazirBoya('p_' + ad, r) };
 })();

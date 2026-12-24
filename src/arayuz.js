@@ -241,9 +241,12 @@ addEventListener('pagehide', () => { if (durum != 'olum') kaydet(); }); document
 
 // ---- Kur ve çalıştır ----
 let sonT = 0, kamK = 0, kamX = 0, kamY = 0; const istGrup = [];
+let kareNo = 0;
 function kare(t) {
-  requestAnimationFrame(kare); const gercek = Math.min(.25, (t - sonT) / 1000), dt = Math.min(.034, gercek); sonT = t; if (gercek <= 0) return;
-  if (durum == 'liman') return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek);
+  requestAnimationFrame(kare); if (Sahne.mobil && t - sonT < 10) return; // 120 Hz ekranda 60 kare yeter, telefon ısınmaz
+  const gercek = Math.min(.25, (t - sonT) / 1000), dt = Math.min(.034, gercek), eski = sonT; sonT = t; if (gercek <= 0) return;
+  if (durum == 'liman') return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek); else if (durum != 'menu' && durum != 'olum' && !Sahne.tazele && ++kareNo % 6) { sonT = eski; return; } // duran sahne seyrek çizilir
+ 
   const akar = durum == 'ucus' || durum == 'olum', b = ben && bolge(); if (akar) { agirCekim = Math.max(0, agirCekim - gercek); ucusKare(agirCekim > 0 ? dt * .28 : dt); } if (durum == 'ucus') { hedefGun(dt); oykuGun(dt); } Ses.muzik(durum == 'ucus' && gemiler.some(g => g.hedef === ben && !g.yok && dusman(g, ben) && uzak(g, ben) < 260), dt);
   if (durum == 'olum' && olumT > 0) { olumT -= dt; if (olumT <= 0) { $('olumMetin').textContent = D.kayip ? `Yükün ve ${para(D.kayip)} kredin gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.` : `Yükün gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.`; if (D.arandi) $('olumMetin').textContent += ' Artık peşinde kimse yok.'; Arayuz.goster('olum'); } }
   let od, yuk; if (durum == 'menu') { od = { x: innerWidth > 800 ? -42 : 0, y: innerWidth > 800 ? 0 : -34 }; yuk = innerWidth > 800 ? 95 : 190; }
@@ -258,7 +261,7 @@ function kur() {
   const enkaz = (m, x, y, z, a, e = 1, eg = 0) => { const q = Modeller.yap(m); q.g.position.set(x, y, z); q.g.rotation.set(eg, eg * .6, a); q.g.scale.setScalar(e); if (q.alev) q.alev.visible = false; Sahne.sc.add(q.g); Sahne.fener(q.g, 3, '#ff2a1a'); istGrup.push({ g: q.g, d: 0 }); }; enkaz('iskelet', 1830, -2600, -48, .25, 1.7);
   { const M = MADENLER[2]; for (const [m, x, y, z, a, e, g] of [['dretnot', 0, 0, -50, .6, 1.7, .35], ['kruvaziyer', -230, 130, -44, 2.4, 1.6, .5], ['hukumdar', 210, -150, -40, -1, 1.5, -.4], ['firtina', 120, 240, -36, 3.7, 1.4, .6], ['muhafiz', -170, -220, -30, 1.2, 1.5, -.5], ['kervan', 330, 90, -26, .2, 1.4, .7], ['kalyon', -360, -60, -46, 5, 1.5, .3]]) enkaz(m, M.x + x, M.y + y, z, a, e, g); }
   for (const m in MALLAR) malImg(m); // ekran kartı programları yükleme ekranındayken derlensin
-  { Harita.hazirla(); const L = [...GEMILER.map(g => g.m), ...Object.values(DRON).map(d => d.m)], don = () => { let var_ = 1; if (durum != 'ucus') { if (L.length) Sahne.gemiResim(L.shift()); else var_ = Harita.adim(); } if (var_) setTimeout(don, durum == 'ucus' ? 500 : 45); }; setTimeout(don, 400); }
+  { Harita.hazirla(); const L = [...GEMILER.map(g => g.m), ...Object.values(DRON).map(d => d.m)], S = Object.keys(MODEL3D).filter(k => !L.includes(k) && !k.startsWith('p_')), don = () => { let var_ = 1; if (durum != 'ucus') { if (L.length) Sahne.gemiResim(L.shift()); else if (S.length) Sahne.isit(S.shift()); else var_ = Harita.adim(); } if (var_) setTimeout(don, durum == 'ucus' ? 500 : 45); }; setTimeout(don, 400); }
   const k = yukle(); $('devamB').textContent = k ? 'Kaldığın yerden devam et' : 'Oyuna başla'; $('yeniB').hidden = $('girisB').hidden = !k; if (dok.var) document.body.classList.add('dokun'); ayarUygula(1); Arayuz.goster('menu'); $('yukleniyor').remove(); requestAnimationFrame(t => { sonT = t; kare(t + 1); });
 }
 setTimeout(async () => { try { await Modeller.hazirla(); kur(); } catch (e) { console.error(e); $('yukleniyor').textContent = 'Bu tarayıcı 3D grafikleri açamadı. Donanım hızlandırmayı açıp sayfayı yenile.'; } }, 30);
