@@ -78,7 +78,7 @@ function kilitSec() {
 
 // ---- Aranma ve sabıka ----
 // D.ceza yıldızları belirler ve izini kaybettirince düşer. D.sabika ödenmemiş borçtur, ordular onu unutmaz.
-const sabikali = () => Object.keys(D.sabika).filter(t => D.sabika[t] > 0), borc = () => Math.max(D.ceza, sabikali().reduce((a, t) => a + D.sabika[t], 0)), yasakli = i => D.sabika[D.sahip[i.id]] > 0 || kinli(D.sahip[i.id]);
+const sabikali = () => Object.keys(D.sabika).filter(t => D.sabika[t] > 0), borc = () => Math.max(D.ceza, sabikali().reduce((a, t) => a + D.sabika[t], 0)), yasakli = i => surgunde(i) || oykuMafya() && D.sahip[i.id] == 'mafya' || !(i.vip && elcide()) && (D.sabika[D.sahip[i.id]] > 0 || kinli(D.sahip[i.id]));
 function sucTaraf(h) { if (FRAK[h.taraf]) return h.taraf; if (h.taraf == 'parali' || h.taraf == 'vip' || aureada(h)) return 'parali'; const s = D.sahip[yakinIst(h).id]; return FRAK[s] && s != D.frak ? s : 'asker'; }
 // Takviye oyuncunun geldiği yönden çıkar ve biraz yavaştır, böylece kaçmak mümkün olur
 function arkadan(d0, d1) { const v = Math.hypot(ben.vx, ben.vy), a = v > 12 ? Math.atan2(-ben.vy, -ben.vx) + rast(-.9, .9) : rast(0, TAU), d = rast(d0, d1); return [ben.x + Math.cos(a) * d, ben.y + Math.sin(a) * d]; }
@@ -87,7 +87,7 @@ const arayanAd = () => sabikali().map(t => FRAK[t]?.ad || 'Aurea').join(', '), i
 function izGun(dt) {
   if (!D.ceza) return; const goren = !siginakta() && !perkVar('hayalet') && gemiler.some(g => (FRAK[g.taraf] || g.taraf == 'parali') && banaDusman(g) && uzak(g, ben) < 300); if (goren) gorT = sure;
   for (const g of gemiler) if (g.avci && !KANUNSUZ[g.taraf]) { g.pes = (g.pes || 0) + dt; if (g.pes > 38 && uzak(g, ben) > 170) { g.avci = 0; g.kin = null; g.hedef = null; g.unuttu = sure + 45; } }
-  if (!izKayip()) return; D.ceza = Math.max(0, D.ceza - (25 + D.ceza * .028) * dt * (siginakta() ? 3 : 1)); if (D.ceza > 0) return;
+  if (!izKayip()) return; D.ceza = Math.max(0, D.ceza - (25 + D.ceza * .028) * dt * (siginakta() ? 3 : 1) * (D.oyku.iz ? 2 : 1)); if (D.ceza > 0) return;
   D.ceza = 0; for (const g of gemiler) if (!KANUNSUZ[g.taraf]) { g.avci = 0; if (g.kin === ben) g.kin = null; } bildir(`İzini kaybettirdin. ${arayanAd()} seni unutmadı.`, 'iyi'); Ses.cal('al');
 }
 function sinirGun(i) { if (yasakli(i) && uzak(i, ben) < 640 && kusatma !== i && sure - sinirT > 30) { sinirT = sure; bildir(`${sahipAd(i.id)} bölgesine giremezsin. Seni görünce ateş edecekler.`, 'kotu'); Ses.cal('alarm'); } }

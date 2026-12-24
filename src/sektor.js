@@ -4,11 +4,12 @@ const yerde = (id, p = ben, ek = 0) => !!p && Math.hypot(p.x - YER[id].x, p.y - 
 
 // ---- Silah yuvaları ----
 // f.yuva bütün takılı silahları tutar. f.ana ve f.ozel ondan türer, eski kodlar onları okur.
-const yuvaTaban = f => f.g < 3 ? 2 : 5, yuvaUst = f => f.g < 3 ? 5 : 7, yuvaSay = f => Math.min(yuvaUst(f), yuvaTaban(f) + (f.kacak || 0));
-const kacakUcret = f => Math.round(Math.max(4000, GEMILER[f.g].fiyat * .12) * (1 + (f.kacak || 0) * .75) / 100) * 100;
+const yuvaTaban = f => f.oy == 'elci' ? 1 : f.g < 3 ? 2 : 5, yuvaUst = f => f.oy == 'elci' ? 1 : f.g < 3 ? 5 : 7, yuvaSay = f => Math.min(yuvaUst(f), yuvaTaban(f) + (f.kacak || 0));
+const karaF = n => D.oyku.ind ? Math.round(n * .85) : n; // Dask'in tanıdıkları indirim yapar
+const kacakUcret = f => Math.round(karaF(Math.max(4000, GEMILER[f.g].fiyat * .12) * (1 + (f.kacak || 0) * .75)) / 100) * 100;
 function esitle(f) {
   f.yuva = Array.from({ length: yuvaSay(f) }, (_, i) => { const k = f.yuva?.[i]; return ANA[k] || OZEL[k] ? k : null; });
-  if (!f.yuva.some(k => ANA[k])) f.yuva[f.yuva.indexOf(null) < 0 ? 0 : f.yuva.indexOf(null)] = GEMILER[f.g].silah;
+  if (!f.yuva.some(k => ANA[k])) f.yuva[f.yuva.indexOf(null) < 0 ? 0 : f.yuva.indexOf(null)] = gemiTanim(f).silah;
   f.ana = f.yuva.find(k => ANA[k]); f.ozel = f.yuva.find(k => OZEL[k]) || null; return f;
 }
 function silahListe(f) {
@@ -53,9 +54,9 @@ function dronGun(dt) {
 }
 
 // ---- Mafya: sen saldırmadıkça dokunmaz ----
-let mafyaKin = -99;
+let mafyaKin = -99; const mafyaDusman = () => mafyaKin > sure || oykuMafya();
 function mafyaVur(h, n) { // doğru dönerse suç sistemi karışmaz
-  if (h.taraf != 'mafya') return false; if (mafyaKin > sure) return true; if (h.benHasar < (h.govdeM + h.kalkanM) * .1) { if (sure - uyariT > 4) { uyariT = sure; bildir('Mafyaya ateş ediyorsun. Devam edersen hepsi peşine düşer.', 'uyari'); } return true; }
+  if (h.taraf != 'mafya') return false; if (mafyaDusman()) return true; if (h.benHasar < (h.govdeM + h.kalkanM) * .1) { if (sure - uyariT > 4) { uyariT = sure; bildir('Mafyaya ateş ediyorsun. Devam edersen hepsi peşine düşer.', 'uyari'); } return true; }
   mafyaKin = sure + 240; for (const g of gemiler) if (g.taraf == 'mafya') { g.kin = ben; if (g.silah) g.hal = 'saldir'; } bildir('Mafyayı karşına aldın.', 'kotu'); Ses.cal('siren'); return true;
 }
 function korsanKizdir(h) { if (h.kin === ben) return; h.kin = ben; h.hal = 'saldir'; for (const g of gemiler) if (KANUNSUZ[g.taraf] && uzak(g, h) < 190) { g.kin = ben; g.hal = 'saldir'; } if (sure - uyariT > 4) { uyariT = sure; bildir('Yakındaki korsanlar sana saldırdı.', 'kotu'); } }
@@ -82,4 +83,4 @@ function yerliDogur(say) {
 }
 const YER_SOZ = { kacak: ['Zifir mafyanın yeri. Sen saldırmazsan onlar da saldırmaz.', ''], korsan: ['Skarn. Korsanlar burada kimseye dokunmaz ama askerler baskın yapar.', 'uyari'], uzayli: ['Pasifist bölgesindesin. Burada kimse kimseye ateş edemez.', 'iyi'] };
 let yerSon = '';
-function yerSozu() { const id = Object.keys(YER).find(k => yerde(k)) || ''; if (id && id != yerSon) bildir(...YER_SOZ[id]); if (!id && yerSon && yerde(yerSon, ben, 80)) return; yerSon = id; }
+function yerSozu() { const id = Object.keys(YER).find(k => yerde(k)) || ''; if (id && id != yerSon && !(id == 'kacak' && mafyaDusman())) bildir(...YER_SOZ[id]); if (!id && yerSon && yerde(yerSon, ben, 80)) return; yerSon = id; }

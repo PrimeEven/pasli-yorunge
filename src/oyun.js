@@ -29,7 +29,7 @@ function benKur(x, y, a = 0) {
 const seviyeTip = (t, ust = gemiDuzey() + (D.zaman > 240 && Math.random() < .12 ? 2 : 0)) => { const L = TIPLER[t].filter(q => q.sv <= ust); return Math.random() < .55 ? L[L.length - 1] : sec(L.slice(-3)); };
 
 // ---- Kim kime düşman ----
-const KANUNSUZ = { korsan: 1, haydut: 1 }, siginakta = () => ben && uzak(ben, SIGINAK) < 170;
+const KANUNSUZ = { korsan: 1, haydut: 1 }, siginakta = () => ben && siginakVar() && uzak(ben, SIGINAK) < 170;
 function dusman(a, b) {
   if (a === b || b.yok || yerde('uzayli', a) || yerde('uzayli', b)) return false; if (b === ben || b.taraf == 'dost') return banaDusman(a); if (a === ben || a.taraf == 'dost') return banaDusman(b);
   if (a.kin === b) return true; if (a.taraf == 'uzayli' || b.taraf == 'uzayli') return false; { const p = baskinda(a), q = baskinda(b); if (p || q) return p != q && !(FRAK[a.taraf] && FRAK[b.taraf]); } if (dipM[a.taraf]?.[b.taraf] || a.akin && SIVIL[b.taraf] || b.akin && SIVIL[a.taraf]) return true; if (a.kusat && D.sahip[a.kusat.id] == b.taraf || b.kusat && D.sahip[b.kusat.id] == a.taraf) return true;
@@ -262,9 +262,9 @@ function mermiGun(dt) {
   mermiler = mermiler.filter(b => b.o > 0); gemiler = gemiler.filter(g => !g.yok);
 }
 function kurallar(dt) {
-  const b = bolge(), au = aureada(), i = yakinIst(); yerSozu(); const sg = uzak(ben, SIGINAK) < 260, gz = GEZEGENLER.find(g => uzak(g, ben) < 420 + g.r);
+  const b = bolge(), au = aureada(), i = yakinIst(); yerSozu(); const sg = siginakVar() && uzak(ben, SIGINAK) < 260, gz = GEZEGENLER.find(g => uzak(g, ben) < 420 + g.r);
   const ad = b ? b.ad : au ? 'Aurea' : sg ? 'Sığınak' : gz ? gz.ad : uzak(i, ben) < 400 ? i.ad : (MADENLER.find(m => uzak(m, ben) < m.r)?.ad || 'Açık uzay'); if (ad != suBolge) { suBolge = ad; $('yer').textContent = ad; if (b) { bildir(`${b.ad} korsan bölgesi.`, 'uyari'); Ses.cal('alarm'); } }
-  if (au && !D.vip && !aureaDusman && D.sahip.aurea != 'ben') { if (!izinsiz) { izinsiz = 10; bildir('Burası özel bölge. Aurea geçiş iznin yoksa geri dön.', 'kotu'); Ses.cal('alarm'); } izinsiz -= dt; if (izinsiz <= 0) { aureaDusman = true; izinsiz = 0; bildir('Paralı askerler ateş açıyor.', 'kotu'); } } else if (!au) { izinsiz = 0; if (aureaDusman && uzak(ben, GEZEGENLER[6]) > AUREA_R + 350) aureaDusman = false; }
+  if (au && !aureaGir() && !aureaDusman && !surgun()) { if (!izinsiz) { izinsiz = 10; bildir('Burası özel bölge. Aurea geçiş iznin yoksa geri dön.', 'kotu'); Ses.cal('alarm'); } izinsiz -= dt; if (izinsiz <= 0) { aureaDusman = true; izinsiz = 0; bildir('Paralı askerler ateş açıyor.', 'kotu'); } } else if (!au) { izinsiz = 0; if (aureaDusman && uzak(ben, GEZEGENLER[6]) > AUREA_R + 350) aureaDusman = false; }
   sinirGun(i);
 }
 function ucusKare(dt) {
@@ -277,18 +277,19 @@ function ucusKare(dt) {
 function cezaBitti() { D.ceza = 0; D.sabika = {}; kusatma = null; aureaDusman = false; for (const g of gemiler) { if (g.kin === ben) g.kin = null; g.avci = 0; if (!KANUNSUZ[g.taraf]) { g.hedef = null; g.hal = 'gez'; } } mermiler = mermiler.filter(b => KANUNSUZ[b.kim.taraf] || b.kim === ben); }
 function cezaOde() { const b = borc(); if (!b) return; if (D.kredi < b) { bildir(`Cezayı ödemek için ${para(b - D.kredi)} kredi daha lazım.`, 'kotu'); Ses.cal('olmaz'); return; } D.kredi -= b; bildir(`${para(b)} kredi ceza ödedin. Kimse seni aramıyor.`, 'iyi'); cezaBitti(); Ses.cal('al'); kaydet(); }
 function sahneyiBosalt() { gemiler.forEach(gemiSil); gemiler = []; mermiler = []; sandiklar.forEach(s => Sahne.sc.remove(s.m)); sandiklar = []; kayalar.forEach(k => Sahne.sc.remove(k.m)); kayalar = []; dalga = null; kusatma = null; hedefG = null; hizliH = null; tara = 0; kuyuSil(); Sahne.isinCiz(0, 0, 0, 0); haydutT = 30; izinsiz = 0; dogurT = 0; mafyaKin = -99; baskinN = baskinVar = 0; baskinT = 28; yerSon = ''; }
-function teslimOl() { D.filo = D.filo.filter(f => f.is == 'hangar' || f.is == 'yagma'); for (const e of D.ekip) if (e.g && !D.filo.some(f => f.id == e.g)) e.g = null; const yeni = yeniGemi(0); yeni.is = 'aktif'; D.filo.push(yeni); D.aktif = yeni.id; D.gemi = 0; D.dron = []; D.isler = []; D.muhimmat = bosMuhimmat(); D.govde = GEMILER[0].govde; D.yuk = {}; D.kredi = 0; cezaBitti(); sahneyiBosalt(); D.son = 'dunya'; hedefYol = null; benKur(60, -28); isinla(); ucusaDon(); bildir('Seni Dünya yörüngesine, eski gemine bıraktılar.'); kaydet(); }
-function ol() { durum = 'olum'; olumT = 1.7; dokSifirla(); ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
+function teslimOl() { for (const f of D.filo) if (f.oy == 'korvet') f.is = 'hangar'; D.filo = D.filo.filter(f => f.is == 'hangar' || f.is == 'yagma'); for (const e of D.ekip) if (e.g && !D.filo.some(f => f.id == e.g)) e.g = null; const yeni = yeniGemi(0); yeni.is = 'aktif'; D.filo.push(yeni); D.aktif = yeni.id; D.gemi = 0; D.dron = []; D.isler = []; D.muhimmat = bosMuhimmat(); D.govde = GEMILER[0].govde; D.yuk = {}; D.kredi = 0; cezaBitti(); sahneyiBosalt(); D.son = 'dunya'; hedefYol = null; benKur(60, -28); isinla(); ucusaDon(); bildir('Seni Dünya yörüngesine, eski gemine bıraktılar.'); kaydet(); }
+function ol() { durum = 'olum'; olumT = 1.7; dokSifirla(); ben.m.g.visible = false; ben.yok = true; Ses.motor(0); D.kayip = Math.round(D.kredi * .15); D.kredi -= D.kayip; D.yuk = {}; D.isler = []; D.arandi = D.ceza > 0; D.ceza = 0; for (const t in D.sabika) { D.sabika[t] = Math.round(D.sabika[t] / 2); if (D.sabika[t] < 600) delete D.sabika[t]; } kusatma = null; Sahne.isinCiz(0, 0, 0, 0); D.govde = gemim().govde; if (yasakli(istById(D.son))) D.son = (LEGAL.filter(q => !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || [...ISTASYONLAR].filter(q => (q.baris || q.kara) && !yasakli(q)).sort((a, b) => uzak(a, ben) - uzak(b, ben))[0] || istById('kara')).id; const i = istById(D.son); D.x = i.x; D.y = i.y - 48; try { localStorage.setItem(KAYIT, JSON.stringify(D)); } catch { } }
 function yenidenBasla() { sahneyiBosalt(); aureaDusman = false; ben = null; benKur(D.x, D.y, -Math.PI / 2); isinla(); askerT = 14; ucusaDon(); }
 function isinla() { tasit.x = ben.x; tasit.y = ben.y; for (let i = 0; i < 9; i++) dogur(); }
 
 // ---- Yanaşma ----
-function yanasilacak() { if (uzak(ben, SIGINAK) < 42) return SIGINAK; return ISTASYONLAR.find(i => uzak(i, ben) < (i.vip ? 48 : 42)); }
+function yanasilacak() { if (siginakVar() && uzak(ben, SIGINAK) < 42) return SIGINAK; return ISTASYONLAR.find(i => uzak(i, ben) < (i.vip ? 48 : 42)); }
 function yanas() {
   const i = yanasilacak(); if (!i) { const g = konusGen(); if (g) { dipS = g.taraf; ac('diplomasi'); } return; } if (i !== SIGINAK && gemiler.some(g => dusman(g, ben) && g.hedef === ben && uzak(g, ben) < 130) && !D.ceza) { bildir('Peşinde düşman varken kapıyı açmıyorlar.', 'uyari'); Ses.cal('olmaz'); return; }
   if (kusatma === i || rakip(D.sahip[i.id])) { bildir('Düşman istasyonu seni içeri almıyor.', 'kotu'); Ses.cal('olmaz'); return; }
-  if (i !== SIGINAK && yasakli(i)) { bildir(kinli(D.sahip[i.id]) && !(D.sabika.gorzan > 0) ? 'Gorzan seni içeri almıyor. Önce haraç yollayıp aranı düzelt.' : `${sahipAd(i.id)} seni unutmadı. Cezanı ödemeden içeri almazlar.`, 'kotu'); Ses.cal('olmaz'); return; }
-  if (i.vip && !D.vip && D.sahip.aurea != 'ben') { bildir('Altın Rıhtım yalnızca geçiş izni olanları alıyor.', 'kotu'); Ses.cal('olmaz'); return; }
+  if (i !== SIGINAK && surgunde(i)) { bildir('Seni içeri almıyorlar. Herkes Sael\'i senin öldürdüğünü sanıyor.', 'kotu'); Ses.cal('olmaz'); return; }
+  if (i !== SIGINAK && yasakli(i)) { bildir(oykuMafya() && D.sahip[i.id] == 'mafya' ? 'Baron Ozrik kapıları sana kapattı.' : kinli(D.sahip[i.id]) && !(D.sabika.gorzan > 0) ? 'Gorzan seni içeri almıyor. Önce haraç yollayıp aranı düzelt.' : `${sahipAd(i.id)} seni unutmadı. Cezanı ödemeden içeri almazlar.`, 'kotu'); Ses.cal('olmaz'); return; }
+  if (i.vip && !aureaGir()) { bildir('Altın Rıhtım yalnızca geçiş izni olanları alıyor.', 'kotu'); Ses.cal('olmaz'); return; }
   dokSifirla(); hizliDur(); hedefG = null; Ses.cal('yanas'); Ses.motor(0); if (i !== SIGINAK && !i.kara) D.son = i.id; D.say.yanas = (D.say.yanas || 0) + 1; if (i !== SIGINAK) D.ugra[i.id] = 1; isTeslim(i); gorevLiman(i); Arayuz.limanAc(i); D.sonYan = i.id; OY.liman = 1; oykuGun(0); setTimeout(() => { if (durum == 'liman') oykuGun(0); }, 450); kaydet();
 }
 function ayril() { kaydet(); { const { x, y, a } = ben; benKur(x, y, a); } ben.vx = ben.vy = 0; ben.kalkan = ben.kalkanM; ucusaDon(); Ses.cal('kalkis'); }

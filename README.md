@@ -6,7 +6,7 @@ Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay 
 
 **[Oyunu aç](https://primeeven.github.io/pasli-yorunge/)**
 
-Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tarayıcında durur, duraklatma ekranından dosya olarak indirebilirsin.
+Oyun seni hedeflerle yönlendirir. Hikâyede kankan Kaeli'yi kurtarır, Dünya'nın havasını temizleyecek filtreyi korursun. Verdiğin kararlar son savaşı ve sonu değiştirir. Kaydın tarayıcında durur, duraklatma ekranından dosya olarak indirebilirsin.
 
 İstersen `index.html` dosyasını indirip tarayıcıda da açabilirsin.
 
@@ -35,7 +35,7 @@ Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca g
 
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Hikâyenin bölümleri, konuşmaları ve seçimleri `src/oyku.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js
@@ -67,6 +67,13 @@ Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `blender/cizim.py` 
 pip install scikit-image scipy OpenEXR
 python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+ riza riza+ vale vale+
 python blender/portre_paket.py portre
+```
+
+Dask, Sael, Bilge Oune ve Baron Ozrik `blender/portre3.py` ile çizilir, `src/portre-yeni.js` dosyasına konur.
+
+```bash
+python blender/portre3.py portre 480 64 dask dask+ sael sael+ oune oune+ ozrik ozrik+
+python blender/portre_paket.py portre yeni
 ```
 
 Açılış hikâyesinin sekiz sahnesi `blender/giris.py` ile kurulup resme çevriliyor. Her sahnenin bir de derinlik resmi çıkar. `src/giris.js` bu ikisinden hareketli sahneyi yapar, metinler ve kamera yolları da oradadır. Hepsini çizmek ekran kartı olmayan bir bilgisayarda yarım saat kadar sürer. Tek sahneyi yenilemek için komutun sonuna adını ekle.

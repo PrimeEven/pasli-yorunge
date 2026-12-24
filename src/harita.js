@@ -4,7 +4,7 @@ const Harita = (() => {
   const HX = [-5000, 8100], HY = [-5300, 3900], BX = [-7600, 10700], BY = [-9800, 8400], BN = 384;
   const hv = { z: 1, x: 0, y: 0 }, hh = { z: 1, x: 0, y: 0 }; // görünen ve gidilen kamera
   let hr = null, ho = null, tabH = null, tabK = '', sonT = 0, ustunde = null;
-  const YAZI = '"Saira Semi Condensed",sans-serif', noktalar = () => [...ISTASYONLAR, SIGINAK];
+  const YAZI = '"Saira Semi Condensed",sans-serif', noktalar = () => siginakVar() ? [...ISTASYONLAR, SIGINAK] : ISTASYONLAR;
   let tohum = 7; const r01 = () => (tohum = tohum * 16807 % 2147483647) / 2147483647;
   const YILDIZ = Array.from({ length: 760 }, (_, i) => [r01(), r01(), r01() ** 2.2, i % 9]), RAST = Array.from({ length: 900 }, r01), KAFES = Array.from({ length: 4096 }, r01);
   const gezBul = id => GEZEGENLER.find(p => p.id == id);
@@ -139,7 +139,7 @@ const Harita = (() => {
     // adlar, önemliler önce
     const b1 = dar ? 13 : alcak ? 13 : 16; for (const p of GEZEGENLER) { const uy = p.id == 'ay' || p.id == 'io'; if (kisa && uy) continue; const r = gezR(p); if (icinde(X(p.x), Y(p.y), 60)) yazi(p.ad, X(p.x), Y(p.y) + (uy ? -r - 6 : r * (p.halka ? 1.25 : 1.1) + b1), '#f6f2e8', uy ? 13 : b1, [[0, 0], [0, 7], [0, -r * 2.2 - b1 * 1.3], [1, -r], [-1, -r]]); if (buyuk) { const i = istById(p.id); if (i) { const [a, b] = yk[i.id]; yazi(i.ad, a, b + 5, '#cfd3d6', 13, [[1.0, 0], [-1.0, 0], [0, 26], [0, -22]].map(([c, d]) => [c, d]), 500); } } }
     BOLGELER.forEach((b, n) => { const y = Y(b.y) + b.r * s * (kisa ? .6 : n == 1 ? .5 : .12), v = patronVar(n); if (!icinde(X(b.x), y, 80)) return; yazi(b.ad, X(b.x), y + 6, ['#ffab9f', '#ffc79f', '#dcb4ff'][n], dar ? 12 : 15, [[0, 0], [0, 12], [0, -12]]); if (v && !kisa && !alcak) yazi(PATRON[n].ad, X(b.x), y + 23, '#d8d2c6', 13, 0, 500); });
-    const ek = (m, a, b, c) => yazi(m, a, b, c, dar ? 12 : 13, [[0, 0], [-1.1, -18], [1.1, -18], [0, -44]]); if (!kisa) ek('Karakol', yk.karakol[0], yk.karakol[1] + R + 15, renk(istById('karakol'))); ek('Sığınak', yk.siginak[0], yk.siginak[1] + R + 15, '#8affc8'); if (buyuk) ek('Kara Pazar', yk.kara[0], yk.kara[1] + R + 15, '#ffb98a');
+    const ek = (m, a, b, c) => yazi(m, a, b, c, dar ? 12 : 13, [[0, 0], [-1.1, -18], [1.1, -18], [0, -44]]); if (!kisa) ek('Karakol', yk.karakol[0], yk.karakol[1] + R + 15, renk(istById('karakol'))); if (yk.siginak) ek('Sığınak', yk.siginak[0], yk.siginak[1] + R + 15, '#8affc8'); if (buyuk) ek('Kara Pazar', yk.kara[0], yk.kara[1] + R + 15, '#ffb98a');
     yazi('Güneş', X(GUNES_YER.x), Y(GUNES_YER.y) + Math.max(dar ? 13 : 24, 375 * s) + 19, '#ffd49a', b1); if (!kisa) { yazi('Kara delik', X(KARADELIK.x), Y(KARADELIK.y) + Math.max(26, 330 * s) + 8, '#e0c4ff', 13); yazi('Kuyruklu yıldız', X(kuyruklu.x), Y(kuyruklu.y) + 22, '#c9ecff', 13, [[0, 0], [0, -34], [-1, -14]]); MADENLER.forEach((m, n) => yazi(m.ad, X(m.x), Y(m.y) + m.r * s * .82 + (alcak ? 11 : 17), ['#e8d6ae', '#c4e9f8', '#b5d0c8'][n], 13, [[0, 0], [0, -m.r * s * 1.64 - 26]])); }
     if (buyuk) for (const n of [...genler(), ...buyukler()]) if (n !== ustunde) yazi(n.ad, X(n.x), Y(n.y) + 20, n.renk, 13, 0, 500); if (ustunde?.gen || ustunde?.byk) yazi(ustunde.ad, X(ustunde.x), Y(ustunde.y) - 13, '#fff', 14);
     if (ustunde && !ustunde.gen && !ustunde.byk && kisa && !gezBul(ustunde.id)) yazi(ustunde.ad, X(ustunde.x), Y(ustunde.y) - 20, '#fff', 13);
@@ -168,6 +168,6 @@ const Harita = (() => {
   }
   const gezResim = g => gez(g) || Sahne.resimle(Sahne.gezegenler.find(q => q.id == g.id).grup, g.r * (g.halka ? 1.75 : 1), 220); // Mülk sekmesi beklemeden ister
   // Menüdeyken resimleri önceden hazırlar, harita ve istasyon ilk açılışta takılmaz
-  function hazirla() { for (const k of ['fon', 'gunes', 'delik', 'parlak', 'pus']) kuyruk.push(() => al(k)); for (const p of GEZEGENLER) gez(p); for (const L of KUSAK) for (const k of L) parca(k); for (const i of noktalar()) ist(i); }
+  function hazirla() { for (const k of ['fon', 'gunes', 'delik', 'parlak', 'pus']) kuyruk.push(() => al(k)); for (const p of GEZEGENLER) gez(p); for (const L of KUSAK) for (const k of L) parca(k); for (const i of [...ISTASYONLAR, SIGINAK]) ist(i); }
   return { amblem: k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${YOL[k]}"/></svg>`, hazirla, adim: () => { const f = kuyruk.shift(); f?.(); return !!f; }, ciz, minik, git, gezResim, istResim: i => Sahne.gemiResim(i.m || 'siginak'), secince: f => { secince = f; }, ayar: (z, a, b) => { Object.assign(hh, { z, x: a, y: b }); Object.assign(hv, hh); }, get yakin() { return hh.z > 1.3; }, yer: i => { olc(); return noktalar().includes(i) ? rozetYer(i) : [ho.X(i.x), ho.Y(i.y)]; }, noktalar, sinir: () => sinirlar };
 })();

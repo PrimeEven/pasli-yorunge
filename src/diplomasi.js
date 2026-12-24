@@ -43,7 +43,7 @@ function dipGun(dt) {
   genGun(dt); const g = D.gg; if (g?.tur == 'kesif' && durum == 'ucus' && uzak(ben, g) < 260) gorevBitti();
   if (D.hedef < 4 || (D.dipT -= dt) > 0) return; D.dipT = rast(260, 460); const S = CIFT.filter(c => D.dip[c.join('-')]), B = CIFT.filter(c => !D.dip[c.join('-')]);
   if (S.length > 3 || S.length > 2 && Math.random() < .5) { const L = S.filter(c => !(savas && c.includes(savas.sal) && c.includes(D.sahip[savas.hedef.id]))); if (L.length) barisYap(...sec(L)); }
-  else savasAc(...sec(B.flatMap(c => c.includes('gorzan') ? [c, c, c] : [c]))); // savaşı en çok Gorzan çıkarır
+  else { const L = B.flatMap(c => c.includes('gorzan') ? [c, c, c] : baristi() ? [] : [c]); if (L.length) savasAc(...sec(L)); } // savaşı en çok Gorzan çıkarır
 }
 
 // ---- Generaller: uzaktayken yalnızca konumları ilerler, yaklaşınca gemileri çıkar ----
@@ -130,10 +130,10 @@ function hediye(t) { const f = hediyeF(t); if (D.kredi < f || bekler('hed', t)) 
 let dipS = null; const SAVAS_CIZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l13 13M20 3L7 16M14 19l5-5M10 19l-5-5M17 17l3 3M7 17l-3 3"/></svg>';
 const amblem = t => `<span class="amb" style="--c:${TARAF[t].renk}">${Harita.amblem(t)}</span>`, veli = L => L.length < 2 ? L.join('') : `${L.slice(0, -1).join(', ')} ve ${L.at(-1)}`;
 const dakika = s => s > 90 ? `${Math.ceil(s / 60)} dk` : `${Math.ceil(s)} sn`;
-const dipDurum = t => D.frak == t ? 'Üyesin' : rakip(t) ? 'Savaştasınız' : D.sabika[t] > 0 ? 'Seni arıyor' : kinli(t) ? 'Düşman' : D.iliski[t] !== undefined ? ilisAd(D.iliski[t]) : t == 'mafya' ? mafyaKin > sure ? 'Düşman' : 'Nötr' : 'Düşman';
-const dipRenk = t => { const d = dipDurum(t); return /Düşman|Savaş|arıyor/.test(d) ? 'kt' : /Soğuk/.test(d) ? 'sg' : /Dost|İyi|Üye/.test(d) ? 'iy' : ''; };
+const dipDurum = t => surgun() && (FRAK[t] || t == 'parali') ? 'Seni suçluyor' : D.frak == t ? 'Üyesin' : rakip(t) ? 'Savaştasınız' : D.sabika[t] > 0 ? 'Seni arıyor' : kinli(t) ? 'Düşman' : D.iliski[t] !== undefined ? ilisAd(D.iliski[t]) : t == 'mafya' ? mafyaDusman() ? 'Düşman' : 'Nötr' : 'Düşman';
+const dipRenk = t => { const d = dipDurum(t); return /Düşman|Savaş|arıyor|suçluyor/.test(d) ? 'kt' : /Soğuk/.test(d) ? 'sg' : /Dost|İyi|Üye/.test(d) ? 'iy' : ''; };
 const dipBar = n => `<i class="ib" role="img" aria-label="İlişki ${Math.round(n)}"><u style="left:${n < 0 ? 50 + n / 2 : 50}%;width:${Math.abs(n) / 2}%" class="${n < 0 ? 'ek' : ''}"></u></i>`;
-const dipKapali = t => rakip(t) || kinli(t) || D.sabika[t] > 0;
+const dipKapali = t => surgun() && t != 'uzayli' || rakip(t) || kinli(t) || D.sabika[t] > 0;
 function genSatir(q, yer) {
   const s = q === OUNE ? null : D.gen[q.k], t = q.t; if (s?.ol) return `<div class="mal isl gn olu"><div class="mad"><b>${q.ad}</b><small>Gemisi düştü. ${dakika(Math.max(1, GEN_DOGUS - D.zaman + s.ol))} sonra dönebilir.</small></div><span></span><span></span></div>`;
   const yakin = yer && D.sahip[yer.id] == t || genG[q.k] && !genG[q.k].yok && uzak(genG[q.k], ben) < 160, acik = yakin && !dipKapali(t) && !(s && s.il <= GEN_KIN && D.frak != t), g = acik && !D.gg && teklif(q), nerede = s ? buyukHarf(genYer(q.k)) : 'Vaelis limanında', r = s ? genNok[q.k] : istById('uzayli');
@@ -143,7 +143,7 @@ function dipAyrinti(t, yer) {
   const F = DIPLO[t], S = Object.keys(DIPLO).filter(f => savasta(t, f)).map(f => DIPLO[f].ad), G = t == 'uzayli' ? [OUNE] : GENLER.filter(q => q.t == t), burada = yer && D.sahip[yer.id] == t, il = D.iliski[t], hb = bekler('hed', t), bb = bekler('basv', t), i = istById(F.yer);
   const uye = !F.uye ? '' : D.frak == t ? `<button class="tehlike" data-ayrilf="1">Fraksiyondan ayrıl</button>` : D.frak || rakip(t) ? '' : kinli(t) ? '' : !burada ? `<p class="dn">Katılmak için limanlarından birine yanaş. Kabul şansın %${katilSans(t)}.</p>` : bb ? `<p class="dn">${dakika(bb)} sonra yeniden başvurabilirsin.</p>` : `<button data-katil="${t}" ${katilSans(t) ? '' : 'disabled'}>Katılmak için başvur, şansın %${katilSans(t)}</button>`;
   const hed = il === undefined || rakip(t) ? '' : hb ? `<p class="dn">${dakika(hb)} sonra yeniden ${t == 'gorzan' ? 'haraç' : 'hediye'} yollayabilirsin.</p>` : `<button class="ikinci" data-hediye="${t}" ${D.kredi < hediyeF(t) || il >= 100 ? 'disabled' : ''}>${para(hediyeF(t))} kredilik ${t == 'gorzan' ? 'haraç' : 'hediye'} yolla</button>`;
-  return `<div class="dipA"><p>${F.not}</p><p>Lideri ${F.lider}. ${S.length ? `${veli(S)} ile savaşta.` : 'Kimseyle savaşta değil.'}</p>${D.frak == t ? `<p>Rütben ${rutbem()[1]}. Dakikada ${para(rutbem()[2])} kredi maaş alıyorsun.${(s => s ? ` ${s[1]} olmak için ${s[0] - D.liyakat} liyakat daha gerek.` : '')(RUTBE[RUTBE.indexOf(rutbem()) + 1])}</p>` : ''}${uye || hed ? `<div class="dugmeler">${uye}${hed}</div>` : ''}${G.length ? `<h4>${t == 'uzayli' ? 'Lider' : 'Generaller'}</h4>${G.map(q => genSatir(q, yer)).join('')}` : ''}</div>`;
+  return `<div class="dipA"><p>${F.not}</p><p>${t == 'parali' && baristi() ? 'Yönetimi bir konseyde.' : `Lideri ${F.lider}.`} ${S.length ? `${veli(S)} ile savaşta.` : 'Kimseyle savaşta değil.'}</p>${D.frak == t ? `<p>Rütben ${rutbem()[1]}. Dakikada ${para(rutbem()[2])} kredi maaş alıyorsun.${(s => s ? ` ${s[1]} olmak için ${s[0] - D.liyakat} liyakat daha gerek.` : '')(RUTBE[RUTBE.indexOf(rutbem()) + 1])}</p>` : ''}${uye || hed ? `<div class="dugmeler">${uye}${hed}</div>` : ''}${G.length ? `<h4>${t == 'uzayli' ? 'Lider' : 'Generaller'}</h4>${G.map(q => genSatir(q, yer)).join('')}` : ''}</div>`;
 }
 function dipCiz(yer) {
   const T = Object.keys(DIPLO), g = D.gg, y = g && gorevYol(g); dipS ??= yer && DIPLO[D.sahip[yer.id]] ? D.sahip[yer.id] : D.frak || 'asker';
