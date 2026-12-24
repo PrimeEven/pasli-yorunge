@@ -108,3 +108,19 @@ python3 ses/hazirla.py ses/ham
 ```bash
 node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 240 1600 1000
 ```
+
+`--yerel` eklersen yayındaki oyun yerine klasördeki `index.html` açılır.
+
+```bash
+node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 240 1600 1000 --yerel
+```
+
+## Yayından önce denemek
+
+`araclar/dene.mjs`, klasördeki `index.html` dosyasını masaüstü ve telefon boyutunda açar, yeni oyun başlatır ve kısa bir süre uçar. Hata çıkarsa ne olduğunu yazar. Görüntüler `araclar/deneme` klasörüne gider. Önce `node birlestir.js` çalıştır.
+
+```bash
+node araclar/dene.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+GitHub aynı denemeyi her pull request'te ve `main` dalına giden her değişiklikte çalıştırır.
