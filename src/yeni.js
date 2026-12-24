@@ -57,7 +57,19 @@ function kilitAyar(g) { hedefG = g; Ses.cal(g ? 'kilit' : 'tik'); }
 let kilitSon = [null, -99];
 function kilitle() {
   if (durum != 'ucus') return; const dk = document.body.classList.contains('dokun'), f = !dk && ekranGemi(fare.x, fare.y, 60); if (f) return kilitAyar(f === hedefG ? null : f);
-  if (hedefG) { kilitSon = [hedefG, sure]; return kilitAyar(null); } const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben));
+  if (hedefG) return kilitCoz(); kilitSec();
+}
+function kilitCoz() { kilitSon = [hedefG, sure]; kilitAyar(null); }
+// Kısa basış kilitler ya da çözer. Basılı tutunca kilit kalır ve gemi hedefe döner
+const KILIT_TUT = 180; let kilitT = 0, kilitVardi = false;
+function kilitBas(e, dugme) { // süre olayın kendi saatinden ölçülür, kare geciktiğinde kısa basış uzun sayılmaz
+  if (durum != 'ucus') return; const f = !dugme && !document.body.classList.contains('dokun') && ekranGemi(fare.x, fare.y, 60); kilitVardi = false;
+  if (f && f !== hedefG) kilitAyar(f); else if (hedefG) kilitVardi = true; else kilitSec(); kilitT = hedefG ? e?.timeStamp || performance.now() : 0;
+}
+function kilitBirak(e) { if (kilitT && kilitVardi && hedefG && (e?.timeStamp || performance.now()) - kilitT < KILIT_TUT) kilitCoz(); kilitT = 0; }
+const kilitDon = () => kilitT && performance.now() - kilitT >= KILIT_TUT ? hedefG : null;
+function kilitSec() {
+  const L = gemiler.filter(g => !g.dost && !g.yok && g.olcek > .5 && uzak(g, ben) < 420).sort((a, b) => dusman(b, ben) - dusman(a, ben) || uzak(a, ben) - uzak(b, ben));
   if (!L.length) { bildir('Yakında kilitlenecek gemi yok.', 'uyari'); return Ses.cal('olmaz'); } const ayni = L.filter(g => dusman(g, ben) == dusman(L[0], ben)); kilitAyar(sure - kilitSon[1] < 6 && ayni.find(g => g !== kilitSon[0]) || L[0]); // az önce bıraktığın gemi yerine sıradakini seçer
 }
 
