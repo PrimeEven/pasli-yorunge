@@ -71,22 +71,3 @@ function konusCiz() {
   const k = konusma, [kim, m] = k.L[k.i], son = k.i == k.L.length - 1, sec = son && k.sec; if ($('kYuz').dataset.k !== kim) { $('kYuz').dataset.k = kim; $('kYuz').innerHTML = yuz(kim); } $('kAd').textContent = KISI[kim].ad; $('kMetin').textContent = m; Ses.cal('tik');
   $('kDugme').replaceChildren(...(sec ? sec.map((q, i) => [q[0], () => { D.oyku.s[q[1]] = q[2]; q[4]?.(); k.sec = null; k.L = q[3]; k.i = 0; konusCiz(); }, i]) : [[son ? 'Telsizi kapat' : 'Sonraki', () => { if (!son) { k.i++; return konusCiz(); } k.s.son?.(); konusma = null; oykuIleri(); if (k.geri == 'liman') { Arayuz.limanDon(); } else ucusaDon(); }, 0]]).map(([t, f, i]) => { const b = document.createElement('button'); b.textContent = t; if (i) b.className = 'ikinci'; b.addEventListener('click', () => { Ses.basla(); f(); }); return b; })); if (!sec && !document.body.classList.contains('dokun')) $('kDugme').firstChild.focus({ preventScroll: true });
 }
-// ---- Açılış çizimleri (blender/giris.py) ----
-const GIRIS_L = [ // metin, dar ekranda resmin ortalanacağı yer
-  ['Dünya\'nın havası artık solunmuyor. Burada yalnızca gitmeye parası yetmeyenler kaldı.', 30],
-  ['Zenginler Aurea\'ya taşındı. Orada gökyüzü hâlâ mavi.', 40],
-  ['Ordu parayı verene çalışıyor. Mars Birliği ile Halka Konsorsiyumu da Dünya\'yı çoktan gözden çıkardı.', 50],
-  ['Kankan Kaeli bir bilim insanı. Dünya\'nın havasını temizleyecek bir filtre üzerinde çalışıyordu. Üç hafta önce sesi kesildi.', 74],
-  ['Onu bulmak için uzaya çıkman gerek ama gemiler çok pahalı. Sen de hurdalıktan kendi gemini yaptın.', 42],
-  ['Önce Kaeli\'yi bul. Sonra Dünya\'yı birlikte yeniden yaşanır hale getirin.', 50],
-];
-let giris = null;
-function girisAc(bitince, dugme) { giris = { i: -1, bitince, dugme }; $('gResim').replaceChildren(); Arayuz.goster('giris'); girisIleri(); }
-function girisIleri() {
-  const g = giris; if (!g) return; if (++g.i >= GIRIS_L.length) return girisKapat(); const [m, x] = GIRIS_L[g.i], r = document.createElement('img'), no = g.i; r.alt = ''; r.src = GIRIS[no]; r.style.objectPosition = x + '% 50%'; if (no % 2) r.className = 'ters';
-  $('gMetin').textContent = m; $('gIleri').textContent = no == GIRIS_L.length - 1 ? g.dugme : 'Sonraki'; if (!document.body.classList.contains('dokun')) $('gIleri').focus({ preventScroll: true });
-  // yeni çizim eskisinin üstünde yavaşça belirir, arada boş kare görünmez
-  r.decode().catch(() => 0).then(() => { if (giris !== g || g.i != no) return; $('gResim').append(r); r.getBoundingClientRect(); r.classList.add('acik'); setTimeout(() => { if (r.isConnected) while (r.previousSibling) r.previousSibling.remove(); }, 900); });
-}
-function girisKapat() { const g = giris; if (!g) return; giris = null; g.bitince(); $('gResim').replaceChildren(); }
-addEventListener('keydown', e => { if (giris && e.code == 'Escape') { e.preventDefault(); girisKapat(); } });
