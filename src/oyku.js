@@ -27,15 +27,16 @@ const OYKU = [
   { t: 'konus', L: [['selin', 'Çekirdeği taktım, filtre hazır. Onu Yörünge 7\'ye götürmem lazım ama mekiğim silahsız.'], ['selin', 'Aurea yolumu kesmesi için korsan tutmuş. Bana eşlik eder misin?']] },
   { t: 'git', yer: nokta_(-1230, -960, 'Kaeli\'nin mekiği'), r: 120, h: 'Kaeli\'nin yanına git', i: 'Venüs yakınında bekliyor.' },
   { t: 'eslik', h: 'Kaeli\'yi Yörünge 7\'ye götür', i: 'Mekiğin yanından ayrılma.' },
-  { t: 'konus', L: [['selin', 'Vardık. Ellerim hâlâ titriyor. Teşekkür ederim.'], ['nazli', 'Filtreyi hurdalığa sakladım. Yörünge ordunun elindeyken çalıştıramayız. Sen güçlen, ben beklerim.']], son: () => odul_(15000) },
+  { t: 'konus', L: () => [['selin', 'Vardık. Ellerim hâlâ titriyor. Teşekkür ederim.'], ['nazli', dunyaBende() ? 'Filtreyi hurdalıkta kurmaya başladım. Bütün gökyüzüne yetmesi biraz sürer. Sen etrafı kolla.' : 'Filtreyi hurdalığa sakladım. Yörünge ordunun elindeyken çalıştıramayız. Sen güçlen, ben beklerim.']], son: () => odul_(15000) },
   { t: 'bekle', kos: () => gemiSv() >= 5 && D.gemi >= 4 },
   { t: 'konus', L: [['vale', 'Aurea\'dan Lord Vaelith. Bir filtreyle dünyayı kurtarmaya çalışıyormuşsun. Ne hoş.'], ['vale', 'Dünya kirli kaldıkça insanlar temiz hava için bana para ödüyor. Yüz elli bin kredi veriyorum. Filtrenin yerini söyle, gerisini unut.']],
     sec: [['Teklifi reddet', 'vale', 'red', [['vale', 'Yazık. Adamlarım zaten yola çıkmıştı.']]], ['Parayı al', 'vale', 'kabul', [['vale', 'Mantıklı insanlarla anlaşmak kolay oluyor.'], ['selin', 'Filtreyi son anda kaçırdım. Bir daha telsizime çıkma.']], () => odul_(150000)]] },
   { t: 'vur', kos: () => sc('vale') == 'red', yer: () => OY.y ||= { x: ben.x, y: ben.y, ad: 'Vaelith\'in adamları' }, kur: y => [0, 1, 2].map(i => gemiEkle('haydut', { ...TIPLER.parali[i ? 0 : 1], ad: 'Vaelith\'in adamı', odul: 6000 }, ben.x + Math.cos(i * 2.1) * 230, ben.y + Math.sin(i * 2.1) * 230, 0, { oyku: 1, kin: ben, tarz: ['arka', 'uzak', 'dal'][i] })), h: 'Vaelith\'in adamlarını düşür', i: 'Üç gemi. Birini kuyruğuna alma.' },
-  { t: 'konus', L: () => [['nazli', 'Geriye tek iş kaldı. Yörünge 7\'yi ordunun elinden alacaksın. O gün gelince telsizi açık tut.'], sc('vale') == 'red' ? ['selin', 'Kuşatma başlayınca istasyonun kalkanlarını içeriden kapatırım.'] : ['nazli', 'Kaeli\'den ses yok. Filtre onda, umarım döner.']] },
+  { t: 'konus', L: () => dunyaBende() ? (sc('vale') == 'red' ? [['nazli', 'Vaelith\'in adamları dağıldı. Yörünge 7 zaten sende, filtre de hazır.'], ['selin', 'Yanındayım Nezra. Çalıştırıyorum.']] : [['nazli', 'Yörünge 7 sende ama filtre Kaeli\'de. Ona haber gönderdim.'], ['selin', 'Senin için değil, aşağıda kalanlar için geliyorum.']]) : [['nazli', 'Geriye tek iş kaldı. Yörünge 7\'yi ordunun elinden alacaksın. O gün gelince telsizi açık tut.'], sc('vale') == 'red' ? ['selin', 'Kuşatma başlayınca istasyonun kalkanlarını içeriden kapatırım.'] : ['nazli', 'Kaeli\'den ses yok. Filtre onda, umarım döner.']] },
   { t: 'bekle', kos: () => false },
 ];
 let OY = {}, konusma = null;
+const dunyaBende = () => D.sahip.dunya == 'ben', oykuBitti = (d = D) => d.oyku.n >= OYKU.length - 1;
 function rizaGit(patlat) { const g = gemiler.find(q => q.olmez && !q.yok); if (!g) return; if (patlat) { g.olmez = 0; g.govde = 0; Sahne.patla(g.x, g.y, 14); Ses.cal('patla'); gemiSil(g); } else { g.dest = { x: g.x + 900, y: g.y - 700 }; } }
 function oykuIleri() { D.oyku.n++; OY = {}; kaydet(); }
 function oykuAdim() { return OYKU[D.oyku.n]; }
@@ -62,9 +63,9 @@ function eslikGun(s) {
 // Seçimlerin karşılığı son kuşatmada gelir
 function kusatmaYardim() {
   if (durum != 'ucus' || kusatma?.id != 'dunya' || OY.yardim || D.temiz) return; OY.yardim = 1; const vur = (o, t, k, m) => setTimeout(() => { if (kusatma?.id != 'dunya') return; istCan.dunya = Math.max(2000, (istCan.dunya ?? IST_CAN.dunya) - IST_CAN.dunya * o); telsiz(k, m); Sahne.patla(kusatma.x + rast(-14, 14), kusatma.y + rast(-14, 14), 12); Ses.cal('patla', .7); }, t * 1000);
-  if (D.oyku.n < OYKU.length - 1) return; if (sc('vale') == 'red') vur(.3, 5, 'selin', 'Kalkanlar kapandı. Şimdi vur!'); if (sc('riza') == 'dost') vur(.22, 12, 'riza', 'Morrok borcunu ödüyor! Arka topları biz aldık.'); if (sc('kayit') == 'ordu') vur(.1, 19, 'arikan', 'O kayıt işimize çok yaradı. Üst kuleleri kapatıyorum, ödeştik.');
+  if (!oykuBitti()) return; if (sc('vale') == 'red') vur(.3, 5, 'selin', 'Kalkanlar kapandı. Şimdi vur!'); if (sc('riza') == 'dost') vur(.22, 12, 'riza', 'Morrok borcunu ödüyor! Arka topları biz aldık.'); if (sc('kayit') == 'ordu') vur(.1, 19, 'arikan', 'O kayıt işimize çok yaradı. Üst kuleleri kapatıyorum, ödeştik.');
 }
-function sonYazi() { return [D.oyku.n < OYKU.length - 1 ? '' : sc('vale') == 'kabul' ? 'Vaelith\'in parasıyla aldığın gemi, Vaelith\'in düzenini bitirdi. Kaeli filtreyi getirdi ama yüzüne bakmadı.' : 'Kaeli filtreyi çalıştırdı. Nezra hurdalıktan çıkıp gökyüzüne baktı ve ilk kez mavi gördü.', sc('riza') == 'dost' ? 'Paslı Morrok şimdi yörüngede yolcu taşıyor.' : ''].filter(Boolean).join(' '); }
+function sonYazi() { return [sc('vale') == 'kabul' ? 'Vaelith\'in parasıyla aldığın gemi, Vaelith\'in düzenini bitirdi. Kaeli filtreyi getirdi ama yüzüne bakmadı.' : 'Kaeli filtreyi çalıştırdı. Nezra hurdalıktan çıkıp gökyüzüne baktı ve ilk kez mavi gördü.', sc('riza') == 'dost' ? 'Paslı Morrok şimdi yörüngede yolcu taşıyor.' : ''].filter(Boolean).join(' '); }
 function telsiz(k, m) { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = KISI[k].ad; const r = document.createElement('img'), d = document.createElement('span'); r.src = PORTRE[k].a; r.alt = ''; p.className = 'telsiz'; d.append(b, m); p.append(r, d); $('bildir').append(p); Ses.cal('kilit'); setTimeout(() => p.classList.add('git'), 5600); setTimeout(() => p.remove(), 6200); }
 function konus(s) { konusma = { s, L: [...(typeof s.L == 'function' ? s.L() : s.L)], i: 0, geri: durum, sec: s.sec }; durum == 'liman' ? (durum = 'konusma', Arayuz.goster('konusma')) : ac('konusma'); konusCiz(); }
 function konusCiz() {
