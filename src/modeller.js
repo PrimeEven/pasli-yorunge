@@ -296,15 +296,14 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
   // Blender'dan gelen modeller: geometri ve dokular src/model-*.js içinde
   const hazirYap = { hurda() { isik(1.95, .3, 1.16, .1, .1, .06, '#ffc36b'); isik(1.95, -.3, 1.16, .1, .1, .06, '#ffc36b'); isik(3.74, .36, -.06, .08, .16, .12, '#fff0c8'); isik(3.74, -.16, -.06, .08, .16, .12, '#fff0c8'); isik(-.4, 4.2, .1, .3, .1, .14, '#ff4030'); isik(-1.12, -3.02, .02, .24, .1, .12, '#50ff70'); motor(-2.65, .55, 0, .75, '#ff8a3a', .9); motor(-2.5, -.75, -.1, .47, '#ff6a2a', .7); G.push([4.9, -.75]); } };
   // kenar piksellerinde bozulan ışık hesabı ekranda titreme yapmasın
-  let bekleyen = 0, bekle = () => {};
-  // bütün dokular açılınca biter, böylece hiçbir gemi ilk karede karanlık görünmez
-  const hazirla = () => new Promise(ok => { for (const k in globalThis.MODEL3D || {}) hazir[k]; bekle = n => n || ok(); bekle(bekleyen); setTimeout(ok, 8000); });
+  // verilen modellerin bütün dokuları açılınca biter, böylece hiçbir gemi ilk karede karanlık görünmez
+  const hazirla = L => new Promise(ok => { Promise.all(L.map(k => hazir[k].dokular)).then(ok); setTimeout(ok, 8000); });
   const temizle = s => { s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=max(roughnessFactor,.3);'); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if(!(dot(outgoingLight,vec3(1.))>=0.&&dot(outgoingLight,vec3(1.))<1e4))outgoingLight=diffuseColor.rgb*.3;\noutgoingLight=min(outgoingLight,vec3(1.6));\n#include <opaque_fragment>'); };
   function hazirCoz(m) {
     const oku = (s, K) => new K(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), g = new T.BufferGeometry(), p = Float32Array.from(oku(m.p, Int16Array), v => v / 32767 * m.olcek);
     g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(oku(m.n, Int8Array), v => v / 127), 3)); g.setAttribute('uv', new T.BufferAttribute(oku(m.u, Uint16Array), 2, true)); g.setIndex(new T.BufferAttribute(oku(m.i, Uint16Array), 1));
-    const doku = (s, renkli) => { const t = new T.TextureLoader().load('data:image/webp;base64,' + s, () => bekle(--bekleyen)); bekleyen++; if (renkli) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }, orm = doku(m.orm);
-    const mat = new T.MeshStandardMaterial({ map: doku(m.renk, 1), normalMap: doku(m.normal), roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, envMapIntensity: 1.1 }); mat.onBeforeCompile = temizle; mat.customProgramCacheKey = () => 'hazir'; return { geo: g, mat };
+    const bek = [], doku = (s, renkli) => { let t; bek.push(new Promise(ok => { t = new T.TextureLoader().load('data:image/webp;base64,' + s, ok, undefined, ok); })); if (renkli) t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }, orm = doku(m.orm);
+    const mat = new T.MeshStandardMaterial({ map: doku(m.renk, 1), normalMap: doku(m.normal), roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, envMapIntensity: 1.1 }); mat.onBeforeCompile = temizle; mat.customProgramCacheKey = () => 'hazir'; return { geo: g, mat, dokular: Promise.all(bek) };
   }
   const hazir = new Proxy({}, { get: (o, k) => o[k] ||= globalThis.MODEL3D?.[k] && hazirCoz(MODEL3D[k]) }); // her model ilk kullanıldığında açılır
   function hazirBoya(ad, r) { // boya yalnız boyalı yerlere işler, pas ve çıplak metal kalır
@@ -335,5 +334,5 @@ diffuseColor.rgb*=.8+.5*gur(vYer*1.3)*gur(vYer*4.1+3.)+.2*gur(vYer*.6);`)
     return { g, ic, alev, t };
   }
   const hazirMat = ad => hazir[ad]?.mat, parca = ad => hazir['p_' + ad]; // küçük parçalar: kaya, hurda, sandık, füze
-  return { yap, tarif, govdeMat, hazirla, hazirMat, parca, parcaBoya: (ad, r) => hazirBoya('p_' + ad, r) };
+  return { yap, tarif, govdeMat, hazirla, ac: ad => { hazir[ad]; }, hazirMat, parca, parcaBoya: (ad, r) => hazirBoya('p_' + ad, r) };
 })();

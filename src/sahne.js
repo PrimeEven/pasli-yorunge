@@ -156,7 +156,7 @@ void main(){float cs=.93,sn=.36;vec2 p=mat2(cs,-sn,sn,cs)*u;float d=length(p),R=
 float ust=exp(-pow((d-R*1.38)*17.,2.))*(.55+.45*smoothstep(-.2,.25,p.y));vec3 bukuk=isi(d*1.25,atan(p.y,p.x)*.5,hiz)*ust*1.15;float foton=exp(-pow((d-R*1.06)*95.,2.));bukuk+=vec3(1.1,.75,.45)*foton*(.6+.4*hiz)*.8;
 float ic=1.-smoothstep(R*.985,R*1.02,d);disk*=.62;bukuk*=.62;float da=clamp(dot(disk,vec3(.8)),0.,1.);vec3 r=mix(bukuk*(1.-ic),disk,da*mix(1.-ic,1.,onde));
 r+=vec3(.35,.16,.07)*exp(-d*3.4)*.35*(1.-ic);float al=max(ic,clamp(dot(r,vec3(.7)),0.,1.)),kn=smoothstep(1.,.78,length(u));gl_FragColor=vec4(min(r,vec3(1.1))*kn,al*kn);}`, { kari: { value: 1 } }, 1500);
-    kuyrukM = new T.Group(); const h = Modeller.parca('buz'), c = new T.Mesh(h.geo, h.mat.clone()); c.material.emissive.set('#1d5a80'); c.material.emissiveIntensity = .35; c.scale.set(28, 22, 22); c.castShadow = true; kuyrukM.add(c); kuyrukM.cek = c; sc.add(kuyrukM);
+    kuyrukM = new T.Group(); kuyrukM.cek = new T.Group(); kuyrukM.add(kuyrukM.cek); sc.add(kuyrukM);
     kuyrukT = duzlem(0, 0, -40, 980, 420, 'void main(){float x=.5+.5*u.x,k=1.-x;float g=0.;for(int i=0;i<2;i++){float f=float(i);float y=u.y-(f-.35)*.34*k*k;float en=mix(.075,.12+.34*f,k);float n=fbm(vec3(u.x*(5.-f*2.)+t*(1.1-f*.5),y*(16.-f*8.),t*.08+f*7.));g+=exp(-pow(y/en,2.)*1.6)*pow(clamp(x*1.06,0.,1.),2.2+f)*(.12+n*n*2.)*(1.-f*.35);}g*=smoothstep(1.,.93,x);float b=exp(-dot(vec2((u.x-.86)*2.33,u.y),vec2((u.x-.86)*2.33,u.y))*34.);gl_FragColor=vec4(mix(vec3(.12,.36,.8),vec3(.62,.95,1.1),x*x)*g*.8+vec3(.4,.8,1.)*b*.32,1.)*smoothstep(1.,.9,abs(u.x))*smoothstep(1.,.8,abs(u.y));}', {}, 1600);
     // Kara Bulutsu: içinden geçilen gaz katmanları
     const b = BOLGELER[2], f = 'uniform vec3 c;uniform float s;void main(){float d=length(u);float n=fbm(vec3(u*1.7+s,t*.02+s));gl_FragColor=vec4(c*smoothstep(1.,.15,d)*smoothstep(.34,.78,n)*1.3,1.);}'; for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * b.r, w = 260 + Math.random() * 380; duzlem(b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, -170 + Math.random() * 150, w, w, f, { s: { value: i * 7.7 }, c: { value: [new T.Vector3(.34, .08, .5), new T.Vector3(.1, .14, .5), new T.Vector3(.5, .07, .28)][i % 3] } }, 900); }
@@ -184,7 +184,8 @@ r+=vec3(.35,.16,.07)*exp(-d*3.4)*.35*(1.-ic);float al=max(ic,clamp(dot(r,vec3(.7
   const kabuk = Array.from({ length: 14 }, () => { const m = new T.Mesh(new T.SphereGeometry(1, 24, 16), new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { k: { value: 0 }, d: { value: 0 }, b: { value: 5 }, h: { value: new T.Vector3(1, 0, 0) } }, vertexShader: 'varying vec3 n,v,q;void main(){q=normalize(position);n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform float k,d,b;uniform vec3 h;varying vec3 n,v,q;float alti(vec2 p){p=abs(p);return max(dot(p,vec2(.5,.866)),p.x);}void main(){float f=pow(1.-min(abs(dot(n,v)),1.),2.2),c=clamp(dot(q,h),-1.,1.),y=pow(max(c,0.),5.),u=acos(c);vec2 p=q.xy*b,r=vec2(1.,1.732),A=mod(p,r)-r*.5,B=mod(p-r*.5,r)-r*.5;float t=alti(dot(A,A)<dot(B,B)?A:B),w=fwidth(p.x)+.02,cizgi=smoothstep(.42-w,.5,t)*(1.-smoothstep(.35,.8,w));float dalga=exp(-pow((u-d*3.2)*5.,2.))*(1.-d);gl_FragColor=vec4(vec3(.35,.85,1.25)*(f*.2+y*.3+cizgi*(y*.7+dalga*.75)+dalga*.16)*k*.8,1.);}' })); m.visible = false; m.o = 0; sc.add(m); return m; });
   // Patlamadan savrulan gerçek gövde ve kaya parçaları
   const boyR = g => (g.boundingSphere || g.computeBoundingSphere(), g.boundingSphere.radius);
-  const COP = ['levha', 'modul', 'kiris', 'nozul', 'kaya2'].map((ad, i) => { const h = Modeller.parca(ad), m = new T.InstancedMesh(h.geo, h.mat, 44); m.frustumCulled = false; m.count = 0; m.olc = 1 / boyR(h.geo); sc.add(m); return m; }), copP = Array.from({ length: 160 }, () => ({ o: 0 })); let copI = 0;
+  const surudeki = (ad, n) => { const h = Modeller.parca(ad), m = new T.InstancedMesh(h.geo, h.mat, n); m.frustumCulled = false; m.count = 0; m.olc = 1 / boyR(h.geo); sc.add(m); return m; };
+  const COP = [], copP = Array.from({ length: 160 }, () => ({ o: 0 })); let copI = 0;
   const cizgiler = []; // hızla uçan kıvılcım çizgileri
   const cizgi = (x, y, vx, vy, o, en, c, d = 2.4) => { if (cizgiler.length < 260) cizgiler.push({ x, y, vx, vy, o, m: o, en, c, d }); };
   const M = new T.Matrix4(), Q = new T.Quaternion(), V = new T.Vector3(), S = new T.Vector3(), E = new T.Euler();
@@ -208,7 +209,7 @@ else if(k<1.5){float y=u.y,e=smoothstep(1.,.86,abs(u.x)),n=.8+.35*texture2D(g,ve
 else if(k<2.5){float d=length(u),a=atan(u.y,u.x),s=.6+.4*sin(a*3.+d*9.-t*11.);r=c*exp(-d*d*9.)*.9+c*s*exp(-pow((d-.36)*8.,2.))*.6+vec3(l)*exp(-d*d*42.);r*=smoothstep(1.,.7,d);}
 else{float w=mix(.1,.8,pow(x,.6)),y=u.y/w,n=texture2D(g,vec2(fract(x*.4+t*1.9),.25+u.y*.2)).b;r=mix(vec3(1.2,.28,.05),vec3(1.5,1.1,.7),x*x)*exp(-y*y*4.)*pow(x,1.3)*(.4+n)*l;}
 gl_FragColor=vec4(min(r,vec3(3.)),1.);}` }), MERMI); mer.frustumCulled = false; mer.instanceColor = new T.InstancedBufferAttribute(new Float32Array(MERMI * 3), 3); mer.renderOrder = 7; sc.add(mer);
-  const FUZE = Object.fromEntries(['fuze', 'torpido', 'nukleer', 'tekillik'].map(k => { const h = Modeller.parca(k), m = new T.InstancedMesh(h.geo, h.mat, 24); m.frustumCulled = false; m.count = 0; m.olc = 1 / boyR(h.geo); OZEL[k].govde3 = k; sc.add(m); return [k, m]; }));
+  const FUZE = {};
   const simsekler = []; function simsek(x1, y1, x2, y2, c) { const n = Math.max(2, Math.hypot(x2 - x1, y2 - y1) / 9 | 0); let px = x1, py = y1; for (let i = 1; i <= n; i++) { const f = i / n, s = i == n ? 0 : 5, x = x1 + (x2 - x1) * f + R(s), y = y1 + (y2 - y1) * f + R(s); simsekler.push({ px, py, x, y, c, o: .13 }); px = x; py = y; } }
   let isinV = null, merN = 0;
   function serit(x, y, a, boy, en, r, g, b, tip) { if (merN >= MERMI) return; Q.setFromAxisAngle(V.set(0, 0, 1), a); mer.setMatrixAt(merN, M.compose(V.set(x, y, .4), Q, S.set(boy / 2, en / 2, 1))); mer.instanceColor.setXYZ(merN, r, g, b); merT.array[merN++] = tip; }
@@ -240,9 +241,13 @@ gl_FragColor=vec4(min(r,vec3(3.)),1.);}` }), MERMI); mer.frustumCulled = false; 
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(p), 3)); g.computeVertexNormals(); return g;
   }
 
-  function kur() {
-    kita = kitaDoku(); arkaplan(); toz(); for (const g of GEZEGENLER) gezegenYap(g);
-    const HURDA = ['levha', 'kiris', 'tank', 'gunes', 'nozul', 'modul']; ozelKur(); serpinti(0, 0, 330, 300, 1.3, 6.5, '', -55, -9, { ic: 60, tur: HURDA });
+  const HURDA = ['levha', 'kiris', 'tank', 'gunes', 'nozul', 'modul'];
+  function kur() { // menüde görünenler
+    kita = kitaDoku(); arkaplan(); toz(); for (const g of GEZEGENLER) gezegenYap(g); ozelKur(); serpinti(0, 0, 330, 300, 1.3, 6.5, '', -55, -9, { ic: 60, tur: HURDA });
+  }
+  function tamamla() { // modellerin hepsi inince
+    COP.push(...['levha', 'modul', 'kiris', 'nozul', 'kaya2'].map(ad => surudeki(ad, 44))); for (const k of ['fuze', 'torpido', 'nukleer', 'tekillik']) { OZEL[k].govde3 = k; FUZE[k] = surudeki(k, 24); }
+    { const h = Modeller.parca('buz'), c = new T.Mesh(h.geo, h.mat.clone()); c.material.emissive.set('#1d5a80'); c.material.emissiveIntensity = .35; c.scale.set(28, 22, 22); c.castShadow = true; kuyrukM.cek.add(c); }
     const [k, e, b] = BOLGELER; serpinti(k.x, k.y, k.r, 420, 2, 26, '#8a4634', -130, -14, { parla: '#ff3a14' }); serpinti(e.x, e.y, e.r, 340, 2, 22, '#94897a', -130, -14); serpinti(b.x, b.y, b.r, 380, 2, 24, '#5a4a6c', -130, -14, { parla: '#8a4aff' });
     for (const m of MADENLER) if (m.enkaz) serpinti(m.x, m.y, m.r, 210, 1, 8, '', -110, -14, { tur: HURDA }); else serpinti(m.x, m.y, m.r, 240, 1, 15, m.zengin ? '#cfe6f2' : '#8a7f72', -120, -16, m.zengin ? { tur: ['buz', 'buz', 'kaya3'], parla: '#1c6f9a' } : {}); serpinti(SIGINAK.x, SIGINAK.y, 260, 130, 2, 16, '#6f655a', -110, -14, { ic: 22 });
   }
@@ -360,7 +365,7 @@ gl_FragColor=vec4(min(r,vec3(3.)),1.);}` }), MERMI); mer.frustumCulled = false; 
     const ort = o.t / o.n; o.t = o.n = 0; if (o.once) { if (ort > o.once * .93) o.bos++; else { o.bos = 0; o.ust = kademe; } o.once = 0; if (o.bos > 1) { kademeKur(o.ust); o.bitti = 1; return; } }
     if (ort > HEDEF && kademe < KADEME.length - 1) { o.once = ort; o.bekle = .6; kademeKur(Math.min(KADEME.length - 1, kademe + (ort > HEDEF * 1.6 ? 2 : 1))); } else if (!o.bos) try { localStorage.setItem(KA, kademe); } catch {}
   }
-  return { ren, sc, cam, kur, boyut, guncelle, ciz, ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, fener, girdap, malResim, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, kalite, mobil, isit, dunyaRengi, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get tazele() { return tazele; }, get W() { return W; }, get H() { return H; } };
+  return { ren, sc, cam, kur, tamamla, boyut, guncelle, ciz, ates, duman, patla, halka, kivilcim, kalkanVur, mermiCiz, isinCiz, izCiz, simsek, fener, girdap, malResim, gezegenler, resimle, dunyaya, ekrana, kucukResimler, gemiResim, performans, kalite, mobil, isit, dunyaRengi, sars: v => sarsinti = Math.min(1.6, sarsinti + v), get tazele() { return tazele; }, get W() { return W; }, get H() { return H; } };
 })();
 
 // ---------- Ses ----------
@@ -375,7 +380,7 @@ const Ses = (() => {
   }
   // Kenney kayıtları. Yüklenene kadar alttaki yapay sesler çalar
   const orn = {}, GUC = { barut: .28, top: .4, lazer: .22, plazma: .26, ray: .4, patla: .6, nuk: 1, vur: .22, kalkan: .1, kaya: .35, carp: .7, yanas: .4, kalkis: .4, yol: .5, siyril: .35 };
-  function ornekler() { for (const [ad, L] of Object.entries(SESLER)) L.forEach(async b => { try { const h = Uint8Array.from(atob(b), q => q.charCodeAt(0)), d = await c.decodeAudioData(h.buffer); (orn[ad] ||= []).push(d); if (ad == 'motor') motorKur(d); } catch {} }); }
+  async function ornekler() { await Yukle.gelince('sesler.js'); for (const [ad, L] of Object.entries(SESLER)) L.forEach(async b => { try { const h = Uint8Array.from(atob(b), q => q.charCodeAt(0)), d = await c.decodeAudioData(h.buffer); (orn[ad] ||= []).push(d); if (ad == 'motor') motorKur(d); } catch {} }); }
   function motorKur(d) { const s = motorS = c.createBufferSource(), q = c.createGain(); s.buffer = d; s.loop = true; s.loopStart = .3; s.loopEnd = 5.3; q.gain.value = .32; motorF.disconnect(); s.connect(q); q.connect(motorG); s.start(); }
   function kayit(ad, v, hiz = 1) { const L = orn[ad]; if (!L) return false; const s = c.createBufferSource(), q = c.createGain(); s.buffer = L[Math.random() * L.length | 0]; s.playbackRate.value = hiz * (.94 + Math.random() * .12); q.gain.value = v; s.connect(q); q.connect(ana); s.start(); return true; }
   function g(v, sure, t = c.currentTime) { const q = c.createGain(); q.gain.setValueAtTime(v, t); q.gain.exponentialRampToValueAtTime(.0008, t + sure); q.connect(ana); return q; }

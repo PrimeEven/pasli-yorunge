@@ -40,6 +40,8 @@ Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` 
 node birlestir.js
 ```
 
+Menü, dosyanın tamamı inmeden açılır. Menüde görünen modeller `birlestir.js` içindeki `MENU` listesinde durur. Menüye yeni bir model koyarsan bu listeye ekle.
+
 Gemi ve istasyon modelleri Blender ile üretiliyor. Paslı Teneke `blender/hurda.py` dosyasında. Diğerleri `src/modeller.js` içindeki tariflerden `blender/filo.py` ile çıkıyor. Bu komut için [Poly Haven](https://polyhaven.com) sitesinden `rusty_metal_02` ve `metal_plate_02` dokularını 1k jpg olarak `doku` klasörüne indir.
 
 ```bash
@@ -68,14 +70,14 @@ python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+
 python blender/portre_paket.py portre
 ```
 
-Açılıştaki altı çizim de aynı yolla yapılıyor.
+Açılış hikâyesinin sekiz sahnesi `blender/giris.py` ile kurulup resme çevriliyor. Her sahnenin bir de derinlik resmi çıkar. `src/giris.js` bu ikisinden hareketli sahneyi yapar, metinler ve kamera yolları da oradadır. Hepsini çizmek ekran kartı olmayan bir bilgisayarda yarım saat kadar sürer. Tek sahneyi yenilemek için komutun sonuna adını ekle.
 
 ```bash
-node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik ist_eski
+node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik yolcu kalyon dretnot ist_asker p_levha p_kiris p_tank p_nozul p_modul p_gunes p_varil p_sandik
 ```
 
 ```bash
-python blender/giris.py giris 1600 16 gemiler
+python blender/giris.py giris 1920 40 gemiler
 ```
 
 ```bash

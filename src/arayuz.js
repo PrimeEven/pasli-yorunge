@@ -275,7 +275,7 @@ let perdeT = 0;
 function perde(f) { if (perdeT) return; $('perde').classList.add('acik'); perdeT = setTimeout(() => { let kal; try { kal = f() === true; } finally { perdeT = 0; if (!kal) $('perde').classList.remove('acik'); } }, 220); }
 addEventListener('keydown', e => { if (perdeT) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 const tik = (id, f) => $(id).addEventListener('click', e => { Ses.basla(); Ses.cal('tik'); if (durum == 'ucus') e.currentTarget.blur(); f(e); });
-const bastan = () => girisAc(() => oyunaBasla(yeniDurum()), 'Uçuşa başla'); tik('devamB', () => { const k = yukle(); k ? perde(() => oyunaBasla(k)) : bastan(); }); tik('gIleri', girisIleri); tik('gGec', girisKapat); tik('girisB', () => girisAc(() => Arayuz.goster('menu'), 'Menüye dön'));
+const bastan = () => girisAc(() => oyunaBasla(yeniDurum()), 'Uçuşa başla'); tik('devamB', () => { const k = yukle(); k ? perde(() => oyunaBasla(k)) : bastan(); }); tik('gIleri', girisIleri); $('gResim').addEventListener('click', () => { if (giris && giris.i < GIRIS_S.length - 1) girisIleri(); }); tik('gGec', girisKapat); tik('girisB', () => girisAc(() => Arayuz.goster('menu'), 'Menüye dön'));
 { const b = $('yeniB'); let t = 0; const emin = v => { clearTimeout(t); b.classList.toggle('tehlike', v); b.classList.toggle('ikinci', !v); b.textContent = v ? 'Kaydı sil ve baştan başla' : 'Baştan başla'; if (v) t = setTimeout(emin, 5000, false); }; // ikinci basış gelmezse vazgeçilmiş sayılır
   tik('yeniB', () => { if (yukle() && !b.classList.contains('tehlike')) return emin(true); emin(false); bastan(); }); }
 tik('surdur', ucusaDon); tik('menuyeB', () => { kaydet(); perde(() => { location.reload(); return true; }); }); tik('sonK', ucusaDon); tik('indirB', kayitIndir); tik('yukleB', () => $('kayitD').click()); $('kayitD').addEventListener('change', e => { const f = e.target.files[0]; if (f) kayitYukle(f); e.target.value = ''; });
@@ -288,11 +288,12 @@ addEventListener('pagehide', () => { if (durum != 'olum') kaydet(); }); document
 
 // ---- Kur ve çalıştır ----
 let sonT = 0, kamK = 0, kamX = 0, kamY = 0; const istGrup = [];
-let kareNo = 0;
+let kareNo = 0, agirKare = 0;
 function kare(t) {
   requestAnimationFrame(kare); if (Sahne.mobil && t - sonT < 10) return; // 120 Hz ekranda 60 kare yeter, telefon ısınmaz
+  if (!tamam && agirKare > 3) { if (t - sonT < 400) return; } else agirKare = t - sonT > 60 ? agirKare + 1 : 0; // kare yetişmiyorsa menü seyrek çizilir, kalan modeller önce iner
   const gercek = Math.min(.25, (t - sonT) / 1000), dt = Math.min(.034, gercek), eski = sonT; sonT = t; if (gercek <= 0) return;
-  if (durum == 'liman') return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek); else if (durum != 'menu' && durum != 'olum' && !Sahne.tazele && ++kareNo % 6) { sonT = eski; return; } // duran sahne seyrek çizilir
+  if (durum == 'liman' || giris) return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek); else if (durum != 'menu' && durum != 'olum' && !Sahne.tazele && ++kareNo % 6) { sonT = eski; return; } // duran sahne seyrek çizilir
  
   const akar = durum == 'ucus' || durum == 'olum', b = ben && bolge(); if (akar) { agirCekim = Math.max(0, agirCekim - gercek); ucusKare(agirCekim > 0 ? dt * .28 : dt); } if (durum == 'ucus') { hedefGun(dt); oykuGun(dt); } Ses.muzik(durum == 'ucus' && gemiler.some(g => g.hedef === ben && !g.yok && dusman(g, ben) && uzak(g, ben) < 260), dt);
   if (durum == 'olum' && olumT > 0) { olumT -= dt; if (olumT <= 0) { $('olumMetin').textContent = D.kayip ? `Yükün ve ${para(D.kayip)} kredin gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.` : `Yükün gitti. Gemini toparlayıp ${ISTASYONLAR.find(i => i.id == D.son).ad} yakınına bıraktılar.`; if (D.arandi) $('olumMetin').textContent += ' Artık peşinde kimse yok.'; Arayuz.goster('olum'); } }
@@ -302,14 +303,31 @@ function kare(t) {
   for (const s of istGrup) { s.g.visible = Math.hypot(s.g.position.x - od.x, s.g.position.y - od.y) < 700; if (s.d) s.g.rotation.z += sd * s.d; }
   parlama = Math.max(0, parlama - gercek * 1.1); Sahne.izCiz(izListe()); Sahne.guncelle(sd, od, yuk, b ? b.renk.map(v => v * .6) : fonRenk(od), hizliYol); Sahne.mermiCiz(mermiler, sd); Sahne.ciz(); Arayuz.gostergeCiz(dt);
 }
-function kur() {
-  Sahne.boyut(); addEventListener('resize', Sahne.boyut); Sahne.kur();
-  for (const i of [...ISTASYONLAR, { ...SIGINAK, m: 'siginak' }]) { const m = Modeller.yap(i.m); m.g.position.set(i.x, i.y, -12); if (i.m == 'ist_asker' || i.m == 'siginak') m.g.rotation.z = .5; if (i.m == 'siginak') { const h = Modeller.parca('kaya2'), k = new THREE.Mesh(h.geo, h.mat.clone()); k.material.color.set('#a3968a'); k.scale.set(21, 17, 9.6); k.position.z = -3.4; k.castShadow = k.receiveShadow = true; m.g.add(k); } Sahne.sc.add(m.g); if (i.m != 'siginak') Sahne.fener(m.g, 5, i.baris ? '#7dffe0' : i.id == 'kacak' ? '#ff3a9a' : i.kara ? '#ff2a1a' : i.vip ? '#ffd98a' : '#ff8a2a'); istGrup.push({ g: m.g, d: { ist_asker: 0, siginak: 0, ist_kara: .01 }[i.m] ?? .05 }); }
+const istKoy = i => { const m = Modeller.yap(i.m); m.g.position.set(i.x, i.y, -12); if (i.m == 'ist_asker' || i.m == 'siginak') m.g.rotation.z = .5; if (i.m == 'siginak') { const h = Modeller.parca('kaya2'), k = new THREE.Mesh(h.geo, h.mat.clone()); k.material.color.set('#a3968a'); k.scale.set(21, 17, 9.6); k.position.z = -3.4; k.castShadow = k.receiveShadow = true; m.g.add(k); } Sahne.sc.add(m.g); if (i.m != 'siginak') Sahne.fener(m.g, 5, i.baris ? '#7dffe0' : i.id == 'kacak' ? '#ff3a9a' : i.kara ? '#ff2a1a' : i.vip ? '#ffd98a' : '#ff8a2a'); istGrup.push({ g: m.g, d: { ist_asker: 0, siginak: 0, ist_kara: .01 }[i.m] ?? .05 }); };
+const HATA3D = 'Bu tarayıcı 3D grafikleri açamadı. Donanım hızlandırmayı açıp sayfayı yenile.';
+function kur() { // menü
+  Sahne.boyut(); addEventListener('resize', Sahne.boyut); Sahne.kur(); istKoy(ISTASYONLAR[0]);
+  const k = yukle(); $('devamB').textContent = k ? 'Kaldığın yerden devam et' : 'Oyuna başla'; $('yeniB').hidden = $('girisB').hidden = !k; if (dok.var) document.body.classList.add('dokun'); ayarUygula(1); Arayuz.goster('menu'); $('yukleniyor').hidden = true; requestAnimationFrame(t => { sonT = t; kare(t + 1); });
+}
+// Kalan modeller menü açıkken iner. Hepsi yerleşmeden uçuş başlamaz, böylece uçarken eksik model görünmez
+let tamam = false, bekleyen = null, yuklemeHata = '';
+async function tamamla() {
+  const ara = () => new Promise(r => setTimeout(r)); // uzun iş menüyü dondurmasın
+  await Yukle.gelince('hepsi'); await Modeller.hazirla(Object.keys(MODEL3D)); Sahne.tamamla(); await ara();
+  for (const i of [...ISTASYONLAR.slice(1), { ...SIGINAK, m: 'siginak' }]) { istKoy(i); await ara(); }
   const enkaz = (m, x, y, z, a, e = 1, eg = 0) => { const q = Modeller.yap(m); q.g.position.set(x, y, z); q.g.rotation.set(eg, eg * .6, a); q.g.scale.setScalar(e); if (q.alev) q.alev.visible = false; Sahne.sc.add(q.g); Sahne.fener(q.g, 3, '#ff2a1a'); istGrup.push({ g: q.g, d: 0 }); }; enkaz('iskelet', 1830, -2600, -48, .25, 1.7);
   { const M = MADENLER[2]; for (const [m, x, y, z, a, e, g] of [['dretnot', 0, 0, -50, .6, 1.7, .35], ['kruvaziyer', -230, 130, -44, 2.4, 1.6, .5], ['hukumdar', 210, -150, -40, -1, 1.5, -.4], ['firtina', 120, 240, -36, 3.7, 1.4, .6], ['muhafiz', -170, -220, -30, 1.2, 1.5, -.5], ['kervan', 330, 90, -26, .2, 1.4, .7], ['kalyon', -360, -60, -46, 5, 1.5, .3]]) enkaz(m, M.x + x, M.y + y, z, a, e, g); }
-  for (const m in MALLAR) malImg(m); // ekran kartı programları yükleme ekranındayken derlensin
+  for (const m in MALLAR) { malImg(m); await ara(); } // ekran kartı programları uçuştan önce derlensin
   { Harita.hazirla(); const L = [...GEMILER.map(g => g.m), ...Object.values(DRON).map(d => d.m)], S = Object.keys(MODEL3D).filter(k => !L.includes(k) && !k.startsWith('p_')), don = () => { let var_ = 1; if (durum != 'ucus') { if (L.length) Sahne.gemiResim(L.shift()); else if (S.length) Sahne.isit(S.shift()); else var_ = Harita.adim(); } if (var_) setTimeout(don, durum == 'ucus' ? 500 : 45); }; setTimeout(don, 400); }
-  const k = yukle(); $('devamB').textContent = k ? 'Kaldığın yerden devam et' : 'Oyuna başla'; $('yeniB').hidden = $('girisB').hidden = !k; if (dok.var) document.body.classList.add('dokun'); ayarUygula(1); Arayuz.goster('menu'); $('yukleniyor').remove(); requestAnimationFrame(t => { sonT = t; kare(t + 1); });
+  tamam = true; $('yukleniyor').remove(); if (bekleyen) oyunaBasla(bekleyen);
 }
-setTimeout(async () => { try { await Modeller.hazirla(); kur(); } catch (e) { console.error(e); $('yukleniyor').textContent = 'Bu tarayıcı 3D grafikleri açamadı. Donanım hızlandırmayı açıp sayfayı yenile.'; } }, 30);
+function oyunuBeklet(d) { // oyuncu, modeller inmeden başlamak isterse
+  bekleyen = d; const y = $('yukleniyor'), yaz = () => { if (tamam) return; const durdu = Yukle.oran < 1 && performance.now() - Yukle.an > 30000; // bağlantı koparsa tarayıcı haber vermez
+    y.textContent = yuklemeHata || (durdu ? 'İndirme durdu. Bağlantını kontrol edip sayfayı yenile.' : `Gemin hazırlanıyor, %${Math.floor(Yukle.oran * 100)}`); if (!yuklemeHata) setTimeout(yaz, 200); }; y.hidden = false; yaz();
+}
+const MENU_MODEL = Object.keys(MODEL3D); // bu satır çalışırken yalnız menünün modelleri inmiş olur
+setTimeout(async () => {
+  try { await Modeller.hazirla(MENU_MODEL); kur(); } catch (e) { console.error(e); $('yukleniyor').textContent = HATA3D; return; }
+  try { await tamamla(); } catch (e) { console.error(e); yuklemeHata = HATA3D; if (bekleyen) oyunuBeklet(bekleyen); }
+}, 30);
 if (location.hash == '#test') globalThis.T_ = { get D() { return D; }, get ben() { return ben; }, get gemiler() { return gemiler; }, set yol(v) { hedefYol = v; }, get durum() { return durum; }, gemiEkle: (...a) => gemiler.push(gemiEkle(...a)), yanas, ayril, cezaEkle, yokEt, hasarVer, dusman, kare: ucusKare, savasKur, olayBaslat, olaySec, olayGun, acilIsler, fiyat, istById, haber, dalgaKur, eleGecir, general, perkAc, belali, get savas() { return savas; }, get dalga() { return dalga; }, get kayalar() { return kayalar; }, kilitle, kilitAyar, kilitBas, kilitBirak, get zoom() { return tekerlek; }, seferler, ISTASYONLAR, get hedefG() { return hedefG; }, borc, get mermiler() { return mermiler; }, dogur, kuyuAc, get tara() { return tara; }, get gorT() { return gorT; }, hizliDegis, set kusatma(v) { kusatma = v; }, get kusatma() { return kusatma; }, isinla, sahneyiBosalt, benKur, tus, fare };
