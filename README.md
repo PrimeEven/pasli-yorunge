@@ -40,6 +40,8 @@ Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` 
 node birlestir.js
 ```
 
+Menü, dosyanın tamamı inmeden açılır. Menüde görünen modeller `birlestir.js` içindeki `MENU` listesinde durur. Menüye yeni bir model koyarsan bu listeye ekle.
+
 Gemi ve istasyon modelleri Blender ile üretiliyor. Paslı Teneke `blender/hurda.py` dosyasında. Diğerleri `src/modeller.js` içindeki tariflerden `blender/filo.py` ile çıkıyor. Bu komut için [Poly Haven](https://polyhaven.com) sitesinden `rusty_metal_02` ve `metal_plate_02` dokularını 1k jpg olarak `doku` klasörüne indir.
 
 ```bash

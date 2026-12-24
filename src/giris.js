@@ -96,7 +96,7 @@ function girisGit(i) {
   m.textContent = s.m; m.style.animation = 'none'; m.offsetWidth; m.style.animation = ''; [...$('gSira').children].forEach((q, n) => q.className = n <= i ? 'dolu' : '');
   $('gIleri').textContent = son ? g.dugme : 'Sonraki'; $('gGec').hidden = son; if (s.ses) Ses.cal(...s.ses); if (!document.body.classList.contains('dokun')) $('gIleri').focus({ preventScroll: true });
   // resimler dosyanın sonundaysa inmelerini bekle, sıradakini de önceden aç
-  const hazir = typeof Yukle == 'undefined' ? Promise.resolve() : Yukle.gelince('giris-resim.js');
+  const hazir = Yukle.gelince('giris-resim.js');
   hazir.then(() => Promise.all([girisResim(s.r, 'a'), g.gl && girisResim(s.r, 'd')])).then(([r, d]) => {
     if (giris !== g || g.i != i) return; if (g.gl) GirisCizer.goster(s, r, d); else { r.style.objectPosition = s.dik[3] * 100 + '% 50%'; $('gResim').append(r); r.getBoundingClientRect(); r.classList.add('acik'); setTimeout(() => { if (r.isConnected) while (r.previousSibling) r.previousSibling.remove(); }, 900); }
     if (!son) girisResim(GIRIS_S[i + 1].r, 'a').catch(() => 0);

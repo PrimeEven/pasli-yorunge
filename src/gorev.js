@@ -28,13 +28,17 @@ const bittiMi = h => { const [a, b] = h[4](); return a >= b; };
 let hedefT = 0, sonKonum = null;
 function hedefGun(dt) {
   if (sonKonum && ben) { const u = uzak(ben, sonKonum); if (u < 40) D.say.yol = say('yol') + u; } sonKonum = { x: ben.x, y: ben.y };
-  if ((hedefT -= dt) > 0) return; hedefT = .5; const h = HEDEF[D.hedef]; if (!h || !bittiMi(h)) return;
-  D.hedef++; D.kredi += h[3]; Ses.cal('al'); Ses.cal('kilit'); if (D.hedef == HEDEF.length) return sonAc();
-  bildir(`${h[0]} tamamlandı. ${para(h[3])} kredi kazandın.`, 'iyi'); kaydet();
+  if ((hedefT -= dt) > 0) return; hedefT = .5; const h = HEDEF[D.hedef], bitti = h && bittiMi(h);
+  if (bitti) { D.hedef++; D.kredi += h[3]; Ses.cal('al'); Ses.cal('kilit'); }
+  if (!D.temiz && dunyaBende() && oykuBitti()) return sonAc(); // final iki şeyi bekler: Dünya'nın alınması ve hikâyenin bitmesi, sırası önemsiz
+  if (!bitti) return; bildir(`${h[0]} tamamlandı. ${para(h[3])} kredi kazandın.`, 'iyi');
+  if (D.hedef == HEDEF.length && !D.temiz) telsiz('nazli', 'Yörünge 7 artık senin. Ama aşağıda hâlâ nefes alınmıyor. Kaeli\'nin filtresi çalışmadan bu iş bitmez.'); kaydet();
 }
-function hedefYaz() { const o = oykuAdim(); if (o?.h) { $('hedef').hidden = false; yazi('hedefA', o.h); yazi('hedefI', typeof o.i == 'function' ? o.i() : o.i); return; } const h = HEDEF[D.hedef], e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
+function hedefYaz() { const o = oykuAdim(); if (o?.h) { $('hedef').hidden = false; yazi('hedefA', o.h); yazi('hedefI', typeof o.i == 'function' ? o.i() : o.i); return; } const h = HEDEF[D.hedef] || sonHedef(o), e = $('hedef'); e.hidden = !h; if (!h) return; const [a, b] = h[4]().map(Math.floor); yazi('hedefA', h[0] + (b > 1 && D.hedef ? `, ${Math.min(a, b)} / ${b}` : '')); yazi('hedefI', dok.var && h[2] || h[1]); }
+// Hedefler bitti ama Dünya temizlenmedi: ya hikâye büyük gemi bekliyor ya da Dünya savaşta geri kaybedildi
+function sonHedef(o) { if (D.temiz) return; if (!oykuBitti()) return o.t == 'bekle' && !o.kos() ? ['Daha büyük bir gemiye geç', 'Kaeli\'nin filtresi için sağlam bir gemi lazım.', '', 0, () => [0, 1]] : undefined; if (!dunyaBende()) return HEDEF.at(-1); }
 const yazi = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
-function sonAc() { D.temiz = 1; dunyaTemizle(); const s = D.zaman / 60 | 0; $('sonM').textContent = `Hurdadan bir gemiyle başladın, şimdi yörünge senin. ${sonYazi() || 'İlk iş havayı temizlemek oldu.'} ${s > 59 ? `${s / 60 | 0} saat ${s % 60}` : s} dakika uçtun, ${para(D.avlanan)} düşman düşürdün, ${D.filo.length} gemin var.`; ac('son'); kaydet(); }
+function sonAc() { D.temiz = 1; dunyaTemizle(); const s = D.zaman / 60 | 0; $('sonM').textContent = `Hurdadan bir gemiyle başladın, şimdi yörünge senin. ${sonYazi()} ${s > 59 ? `${s / 60 | 0} saat ${s % 60}` : s} dakika uçtun, ${para(D.avlanan)} düşman düşürdün, ${D.filo.length} gemin var.`; ac('son'); kaydet(); }
 function dunyaTemizle() { Sahne.dunyaRengi(!!D.temiz); }
 
 // ---- Ayarlar ----

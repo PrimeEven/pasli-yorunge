@@ -301,4 +301,4 @@ const satis = (i, mal) => Math.max(1, Math.floor(fiyat(i, mal, -1) * .94));
 // ---- Durum geçişleri ----
 function ac(d) { durum = d; fare.sol = fare.sag = 0; dokSifirla(); Ses.motor(0); Arayuz.goster(d); if (d == 'duraklat') kaydet(); }
 function ucusaDon() { durum = 'ucus'; document.activeElement?.blur?.(); Arayuz.goster('ucus'); }
-function oyunaBasla(d) { Ses.basla(); D = gocet(d); hedefKur(D); dunyaTemizle(); sonKonum = null; sahneyiBosalt(); benKur(D.x, D.y, D.zaman ? 0 : .5); haydutT = D.zaman ? 25 : 45; sure = 0; OY = {}; vurusT = seriT = siyrilT = -99; suBolge = ''; hedefYol = D.zaman ? null : ISTASYONLAR[0]; isinla(); ucusaDon(); kaydet(); }
+function oyunaBasla(d) { Ses.basla(); if (!tamam) return oyunuBeklet(d); D = gocet(d); hedefKur(D); dunyaTemizle(); sonKonum = null; sahneyiBosalt(); benKur(D.x, D.y, D.zaman ? 0 : .5); haydutT = D.zaman ? 25 : 45; sure = 0; OY = {}; vurusT = seriT = siyrilT = -99; suBolge = ''; hedefYol = D.zaman ? null : ISTASYONLAR[0]; isinla(); ucusaDon(); if (D.karardi) { delete D.karardi; telsiz('nazli', 'Eski filtreler dayanmadı, Dünya\'nın havası yine bozuldu. Bunu ancak Kaeli\'nin filtresi kalıcı çözer.'); } kaydet(); }
