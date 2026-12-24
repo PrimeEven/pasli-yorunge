@@ -14,7 +14,7 @@ const HEDEF = [
   ['Ekibine birini al', 'Ekip sekmesinden bir aday seç.', '', 800, () => [D.ekip.length, 1]],
   ['On düşman düşür', 'Korsan bölgelerinde çok, Dünya çevresinde az.', '', 1500, () => [D.avlanan, 10]],
   ['Bir dükkân satın al', 'Mülk sekmesinden al, uçarken düzenli gelir getirsin.', '', 2000, () => [Object.keys(D.dukkan).length, 1]],
-  ['Bir fraksiyona katıl', 'General görevleri şansını artırır. Limandaki Diplomasi sekmesinden başvur.', '', 3000, () => [D.frak || sahipSay() ? 1 : 0, 1]],
+  ['Bir fraksiyona katıl ya da kendininkini kur', 'General görevleri şansını artırır. İkisi de Diplomasi ekranında.', '', 3000, () => [D.frak || D.bizim || sahipSay() ? 1 : 0, 1]],
   ['Bir korsan elebaşını düşür', 'Korsan bölgelerinin ortasında dolaşırlar. Sağlam bir gemiyle git.', '', 12000, () => [Object.keys(D.patron).length, 1]],
   ['Bir istasyonu ele geçir', 'G ile kuşat, savunmasını düşür.', 'Yaklaş, Kuşat düğmesine dokun.', 20000, () => [sahipSay(), 1]],
   ['Aurea\'ya gir', 'Aurea geçiş izni alınca Altın Rıhtım kapısını açar.', '', 25000, () => [D.vip || D.sahip.aurea == 'ben' ? 1 : 0, 1]],

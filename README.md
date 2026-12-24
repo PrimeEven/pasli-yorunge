@@ -1,6 +1,6 @@
 # Paslı Yörünge
 
-Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on dört yeni gemiyi satın al. Filonu kur, generallerin görevlerini yapıp bir fraksiyona katıl, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve pasifistlerin gezegeni Vaelis'e uğra. Saldırgan Gorzan ırkına dikkat et. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on dört yeni gemiyi satın al. Filonu kur, gemilerini yağmaya, nöbete ya da ticarete yolla. Generallerin görevlerini yapıp bir fraksiyona katıl ya da kendininkini kur, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve pasifistlerin gezegeni Vaelis'e uğra. Saldırgan Gorzan ırkına dikkat et. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
 
 ![Paslı Yörünge](kapak.jpg)
 
@@ -28,6 +28,7 @@ Oyun seni hedeflerle yönlendirir. Hikâyede kankan Kaeli'yi kurtarır, Dünya'n
 | E | Yanaş, generalle konuş |
 | M | Harita |
 | P | Diplomasi |
+| L | Filo |
 | C | Cezayı öde |
 | T | Teslim ol |
 
@@ -35,7 +36,7 @@ Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca g
 
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Hikâyenin bölümleri, konuşmaları ve seçimleri `src/oyku.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Hikâyenin bölümleri, konuşmaları ve seçimleri `src/oyku.js` içinde. Filo emirleri ve ticaret seferleri `src/filo.js`, oyuncunun kendi fraksiyonu `src/bizim.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js
@@ -61,7 +62,9 @@ node blender/parcalar.js parca.json
 DOKU=doku python blender/filo.py parca.json serce katir
 ```
 
-Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `blender/cizim.py` çekilen resmi mürekkepli çizime çevirir. `+` gözü kapalı halini çizer.
+Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. Yüzler ve gövdeler MakeHuman'ın ücretsiz insan modelinden (CC0) türüyor. [MPFB](https://extensions.blender.org/add-ons/mpfb/) eklentisinin zip dosyasını indirip `insan` klasörüne aç. Karakterlerin yaşı, yüz hatları ve kıyafetleri `blender/portre2.py` içinde.
+
+`blender/cizim.py` çekilen resmi mürekkepli çizime çevirir. `+` gözü kapalı halini çizer.
 
 ```bash
 pip install scikit-image scipy OpenEXR

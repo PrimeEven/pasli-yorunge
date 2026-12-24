@@ -854,48 +854,27 @@ def lab(dolu=True):
 @sahne
 def kaeli_lab():
     """Kaeli filtresinin başında"""
-    b, *_ = kaeli(False)
+    s = .112
+    yer, don = A((.37, .53, 1.46)), -.3
+    R = A([[math.cos(don), -math.sin(don), 0], [math.sin(don), math.cos(don), 0], [0, 0, 1]])
+    ic_ = lambda p: tuple((A(p) - yer) @ R / s)         # odadaki noktayı Kaeli'nin ölçüsüne çevirir
+    yo_ = lambda p: tuple(A(p) @ R)
+    # bir eli temiz hava küresinde, öbürü masada
+    b, *_ = kaeli(False, kol=0, izgara=dict(lo=(-4.6, -5.6, -6.2), hi=(3.8, 1.8, -1.0), vx=.034), poz=dict(
+        R=(ic_((.12, .15, 1.13)), ic_((.05, .55, .9)), yo_((-.3, -.95, .22)), yo_((-.95, .25, .0)), .32),
+        L=(ic_((.5, .13, 1.045)), ic_((.85, .45, .95)), yo_((-.75, -.65, -.05)), yo_((0, 0, -1)), .18)))
     kk = bpy.data.objects.new('kk', None)
     bpy.context.collection.objects.link(kk)
-    b.rotation_euler = (.13, -.04, -.5)
+    cevir(b, .13, -.04, -.5)
     for o in list(bpy.context.collection.objects):
         if o is not kk and o.parent is None:
             o.parent = kk
-    s = .112
-    kk.location, kk.scale, kk.rotation_euler = (.37, .53, 1.46), (s, s, s), (0, 0, -.3)
+    kk.location, kk.scale, kk.rotation_euler = yer, (s, s, s), (0, 0, don)
     lab(True)
-    # kolları ve eldivenli elleri
-    be, el = mat('kol', '#b4bcb6', puruz=.75, kir=.2, cizik=70), mat('eld', '#a9c4c2', puruz=.5, kir=.2)
-    KOL = [((.235, .53, 1.175), (.17, .34, 1.045), (-.095, .06, 1.115), (-.85, -.25, .4)), ((.52, .56, 1.175), (.63, .33, 1.05), (.42, .06, 1.03), (-.9, -.5, -.03))]
-    for a, d_, h, yo in KOL:
-        a, d_, h = A(a), A(d_), A(h)
-        P0 = np.stack([a, d_, h])
-        kr = lambda P: .0035 * np.sin(P[..., 0] * 90 + P[..., 2] * 60 + 3 * np.sin(P[..., 1] * 50))
-        sekil('kol', lambda P: bir(kaps(P, a, d_, .052, .042), kaps(P, d_, d_ + (h - d_) * .8, .042, .032), .018) + kr(P), be, lo=tuple(P0.min(0) - .09), hi=tuple(P0.max(0) + .09), vx=.0045)
-        yo = A(yo) / np.linalg.norm(yo)
-        k_ = d_ + (h - d_) * .78
-        yan = np.cross(yo, (0, 0, 1.) if abs(yo[2]) < .5 else (0, 1., 0))
-        yan /= np.linalg.norm(yan)
-
-        def elF(P):
-            d = bir(kaps(P, k_, h, .024, .027), kaps(P, h - yan * .014, h + yan * .014 + yo * .03, .02), .02)
-            for i in range(4):
-                f0 = h + yo * .04 + yan * (i - 1.5) * .0165
-                f1 = f0 + yo * .038 + A((0, 0, .004))
-                d = bir(d, bir(kaps(P, f0 - yo * .02, f1, .0098, .009), kaps(P, f1, f1 + yo * .024 + A((0, 0, -.012)), .009, .0072), .004), .005)
-            b0 = h - yan * .024
-            return bir(d, bir(kaps(P, b0, b0 - yan * .02 + yo * .03, .0115, .0105), kaps(P, b0 - yan * .02 + yo * .03, b0 - yan * .014 + yo * .056, .0105, .0085), .004), .008)
-        sekil('eld', elF, el, lo=tuple(h - .13), hi=tuple(h + .13), vx=.0024)
-    sekil('onluk', lambda P: kaps(P * A((1, 1.35, 1)), (.375, .57 * 1.35, .7), (.375, .57 * 1.35, 1.02), .148, .135) + .004 * np.sin(P[..., 0] * 70 + P[..., 2] * 25) * np.sin(P[..., 2] * 40), be, lo=(.15, .38, .75), hi=(.6, .76, 1.2), vx=.006)
-    on_, yn_ = A((-.295, -.955, 0)), A((.955, -.295, 0))      # önlüğün önü: iç gömlek, düğmeler, cepte kalemler
-    m0 = A((.375, .57, 0))
-    sekil('gomlek', lambda P: kaps(P, m0 + on_ * .068 + A((0, 0, .7)), m0 + on_ * .076 + A((0, 0, 1.13)), .036, .05), mat('gml', '#1d5560', puruz=.7, cizik=60), lo=(.2, .38, .7), hi=(.5, .62, 1.2), vx=.005)
-    for q in (-1, 1):
-        boru([tuple(m0 + on_ * .108 + yn_ * q * .036 + A((0, 0, z))) for z in (.8, .95, 1.09)], .0035, mat('dikis', '#6a7472', puruz=.8))
-    for z in (.88, .97, 1.06):
-        silindir('dg', tuple(m0 + on_ * .1 + yn_ * .056 + A((0, 0, z))), tuple(m0 + on_ * .114 + yn_ * .056 + A((0, 0, z))), .006, mat('dgm', '#c8823c', metal=1, puruz=.3), None, .001)
-    for q, c in ((.082, '#d8482c'), (.094, '#d8a040'), (.106, '#3a6a9a')):
-        silindir('klm', tuple(m0 + on_ * .088 + yn_ * q + A((0, 0, 1.03))), tuple(m0 + on_ * .088 + yn_ * q + A((0, 0, 1.12))), .0042, mat('k' + c, c, puruz=.4), None, .001)
+    # cebindeki kalemler ve düğmeler
+    k_ = kaeli.son
+    for x, c in ((.92, '#d8482c'), (1.02, '#d8a040'), (1.12, '#3a6a9a')):
+        silindir('klm', tuple(k_.on(x, -2.95) - A((0, .16, 0))), tuple(k_.on(x, -2.2) - A((0, .17, 0))), .035, mat('k' + c, c, puruz=.4), kk, .008)
     fotograf((.17, 2.0, 1.78), (.04, .05, 0), .27)
     isik((-.36, -.25, 1.42), (.3, .2, 1.5), 5, .22, '#9affd4')
     nokta((-.36, .04, 1.55), 4.2, '#a8ffd8', .05)
