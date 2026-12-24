@@ -58,13 +58,13 @@ function genGun(dt) {
     if (s.ol) { const i = istById(DIPLO[q.t].yer); if (D.zaman - s.ol > GEN_DOGUS && uzak(i, ben) > 800) { s.ol = 0; s.bek = 0; s.x = i.x + 60; s.y = i.y + 60; genHedef(q, s); haber(i.yer, `${q.ad} yeniden göreve döndü.`); } continue; }
     if (g && !g.yok) { s.x = g.x; s.y = g.y; continue; }
     if (!genVardi(q, s)) { const l = Math.hypot(s.hx - s.x, s.hy - s.y); s.x += (s.hx - s.x) / l * 34 * dt; s.y += (s.hy - s.y) / l * 34 * dt; }
-    if (uzak(s, ben) < 640 && durum == 'ucus' && gemiler.length < 46) { const b = genKur(q, s.x, s.y); gemiler.push(b); for (let i = 0; i < 2 + (D.gemi > 3); i++) gemiler.push(gemiEkle(q.t, q.t == 'parali' ? sec(TIPLER.parali.slice(1, 3)) : seviyeTip(q.t), s.x - 16 - i * 9, s.y + (i % 2 ? -18 : 18), b.a, { lider: b, sira: i })); }
+    if (uzak(s, ben) < 640 && durum == 'ucus' && gemiler.length < 46) { const b = genKur(q, s.x, s.y); gemiler.push(b); for (let i = 0; i < 2 + (gemiDuzey() > 3); i++) gemiler.push(gemiEkle(q.t, q.t == 'parali' ? sec(TIPLER.parali.slice(1, 3)) : seviyeTip(q.t), s.x - 16 - i * 9, s.y + (i % 2 ? -18 : 18), b.a, { lider: b, sira: i })); }
   }
 }
-function genKur(q, x, y, ek = {}) { const L = TIPLER[q.t], s = D.gen[q.k], g = gemiEkle(q.t, L[Math.min(L.length - 1, 1 + (D.gemi / 2 | 0))], x, y, Math.atan2(s.hy - y, s.hx - x), { ...ek, gen: q.k }); s.x = x; s.y = y; genG[q.k] = g; g.seviye = 2; return guclendir(g, 4.5, 1.6, 1.3, q.ad); }
+function genKur(q, x, y, ek = {}) { const L = TIPLER[q.t], s = D.gen[q.k], g = gemiEkle(q.t, L[Math.min(L.length - 1, 1 + (gemiDuzey() / 2 | 0))], x, y, Math.atan2(s.hy - y, s.hx - x), { ...ek, gen: q.k }); s.x = x; s.y = y; genG[q.k] = g; g.seviye = 2; return guclendir(g, 4.5, 1.6, 1.3, q.ad); }
 function general(taraf, x, y, ek = {}) { // baskın, kuşatma ve arama için en yakındaki boş general gelir. Yoksa bir subay yollarlar
   const p = { x, y }, q = GENLER.filter(q => q.t == taraf && !D.gen[q.k].ol && !(genG[q.k] && !genG[q.k].yok) && uzak(D.gen[q.k], p) < 4000 && !(ek.avci && D.gen[q.k].il >= 25)).sort((a, b) => uzak(D.gen[a.k], p) - uzak(D.gen[b.k], p))[0]; if (q) return genKur(q, x, y, ek);
-  const L = TIPLER[taraf]; return guclendir(gemiEkle(taraf, L[Math.min(L.length - 1, 1 + (D.gemi / 2 | 0))], x, y, rast(0, TAU), ek), 2.6, 1.35, 1.2, 'Kıdemli subay');
+  const L = TIPLER[taraf]; return guclendir(gemiEkle(taraf, L[Math.min(L.length - 1, 1 + (gemiDuzey() / 2 | 0))], x, y, rast(0, TAU), ek), 2.6, 1.35, 1.2, 'Kıdemli subay');
 }
 function genGez(g, dt) { const s = D.gen[g.gen], q = genBul(g.gen); s.x = g.x; s.y = g.y; genVardi(q, s) ? sur(g, g.a + .6, .3, dt) : sur(g, Math.atan2(s.hy - g.y, s.hx - g.x), .6, dt); }
 function takipEt(g, dt) { // generalin muhafızları
@@ -95,7 +95,7 @@ function gorevUret(q) {
     const n = 3 + (Math.random() * 3 | 0), h = dus.length && Math.random() < .6 ? sec(dus) : 'korsan'; L.push({ tur: 'av', taraf: h, n, say: 0, odul: n * (h == 'korsan' ? 260 : 420) * k });
     const biz = ISTASYONLAR.filter(i => D.sahip[i.id] == t && !i.vip); if (biz.length) tas(biz);
     const y = sec([...MADENLER, ...LEGAL.filter(i => D.sahip[i.id] != t && i.id != 'dunya')]), a = rast(0, TAU), r = y.m ? 200 : 0; L.push({ tur: 'kesif', x: y.x + Math.cos(a) * r, y: y.y + Math.sin(a) * r, ad: y.yer || y.ad, odul: (240 + uzak(D.gen[q.k], y) * .055) * k });
-    const V = GENLER.filter(v => dus.includes(v.t) && !D.gen[v.k].ol); if (V.length && D.gemi > 2 && D.gen[q.k].il >= 14) L.push({ tur: 'suikast', hedef: sec(V).k, odul: 3400 * k });
+    const V = GENLER.filter(v => dus.includes(v.t) && !D.gen[v.k].ol); if (V.length && gemiDuzey() > 2 && D.gen[q.k].il >= 14) L.push({ tur: 'suikast', hedef: sec(V).k, odul: 3400 * k });
   }
   const g = sec(L); return { ...g, k: q.k, t, odul: Math.round(g.odul / 10) * 10 };
 }

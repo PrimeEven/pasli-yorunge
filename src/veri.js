@@ -234,7 +234,7 @@ const LAZER_TARET = Object.fromEntries(Object.entries(LAZER_RENK).map(([k, renk]
 // Yalnız kara borsada satılan silahlar
 ANA.alev = { ad: 'Alev püskürtücü', yasak: 1, fiyat: 48000, not: 'Yakına alev saçar, zırhı eritir.', hasar: 8.5, hiz: 16, mermi: 125, sac: .17, isi: .024, renk: [3.6, 1.5, .3], boy: 2, en: 2, ses: 'alev', alev: 1, omur: .72 };
 ANA.ark = { ad: 'Ark topu', yasak: 1, fiyat: 120000, not: 'Hedeften hedefe atlar.', hasar: 24, hiz: 4.5, mermi: 900, sac: 0, isi: .055, renk: [1.6, 2.2, 4.4], boy: 1, en: .3, ses: 'ark', ark: 1 };
-OZEL.nukleer = { ad: 'Nükleer başlık', yasak: 1, fiyat: 180000, not: 'Geniş bir alanı yok eder.', hasar: 950, ara: 4, mermi: 85, omur: 3.2, sac: 0, renk: [4, 3.4, 1.4], boy: 5, en: 2, ses: 'plazma', guv: .7, alan: 78, duman: 1, cep: 5, mad: 'Nükleer başlık', mf: 2600, nuk: 1 };
+OZEL.nukleer = { ad: 'Nükleer başlık', yasak: 1, ilk: 1, fiyat: 400000, not: 'Bir büyük gemiyi tek atışta yok eder.', hasar: 950, ara: 4, mermi: 85, omur: 3.2, sac: 0, renk: [4, 3.4, 1.4], boy: 5, en: 2, ses: 'plazma', guv: .7, alan: 78, duman: 1, cep: 2, mad: 'Nükleer başlık', mf: 120000, nuk: 1 };
 OZEL.tekillik = { ad: 'Kara delik bombası', yasak: 1, fiyat: 150000, not: 'Düşmanları içine çekip ezer.', hasar: 60, ara: 5, mermi: 110, omur: 1.1, sac: 0, renk: [2.4, .6, 4], boy: 3, en: 2.2, ses: 'ray', cep: 6, mad: 'Çekim çekirdeği', mf: 1900, tek: 1 };
 
 GEZEGENLER.push(
@@ -295,3 +295,22 @@ const KACAK = ['Sahte pasaport', 'Mühürsüz sandık', 'Kayıt dışı silah', 
 // Lazer dışındaki ana silahlar mermi harcar. cep: en fazla mermi, mf: bir merminin fiyatı
 for (const [k, mad, cep, mf] of [['barut', 'Makineli mermisi', 600, .25], ['top', 'Top mermisi', 400, 1.2], ['plazma', 'Plazma hücresi', 260, 5], ['alev', 'Alev yakıtı', 700, 2.5], ['ark', 'Ark pili', 200, 9]]) Object.assign(ANA[k], { mad, cep, mf });
 LAZER_TARET.dost = { ...LAZER_TARET.konsor, renk: [.5, 3, 2.2] }; // taretler de lazerli, mermi istemez
+
+// ---------- Büyük gemiler: korvetler ve kruvazörler ----------
+// Listenin sonuna eklenir, çünkü kayıtlar gemiyi sırasıyla tutar. duzey: düşmanların ve işlerin ona göre ayarlandığı güç. satan: satıldığı limanlar
+GEMILER.push(
+  { ad: 'Kama',  m: 'kama',  fiyat: 1250000,  govde: 2300,  kalkan: 1600, hiz: 92, donus: 2.1, yuk: 130, taret: 4,  guc: 7,    silah: 'yesil',  ekip: 5,  perk: 'gaz',     duzey: 8,  satan: ['mars', 'karakol', 'jupiter'], not: 'Çatal burunlu hızlı korvet. Boyuna göre çok çevik.' },
+  { ad: 'Akrep', m: 'akrep', fiyat: 2600000,  govde: 3800,  kalkan: 2600, hiz: 84, donus: 1.9, yuk: 170, taret: 5,  guc: 10.5, silah: 'mor',    ekip: 6,  perk: 'oc',      duzey: 9,  satan: ['jupiter', 'neptun'], not: 'Kıskaçlı saldırı korveti. Kuyruğundaki top hep ileri bakar.' },
+  { ad: 'Boran', m: 'boran', fiyat: 4400000,  govde: 5600,  kalkan: 4000, hiz: 76, donus: 1.5, yuk: 300, taret: 7,  guc: 13,   silah: 'plazma', ekip: 7,  perk: 'yaylim',  duzey: 9,  satan: ['saturn', 'karakol'], not: 'Uzun gövdeli füze kruvazörü. Ambarı da geniş.' },
+  { ad: 'Tunç',  m: 'tunc',  fiyat: 7000000,  govde: 10000, kalkan: 5000, hiz: 66, donus: 1.2, yuk: 380, taret: 9,  guc: 15,   silah: 'plazma', ekip: 8,  perk: 'duvar',   duzey: 10, satan: ['mars', 'karakol'], not: 'Kat kat zırhlı ağır kruvazör. Yavaş ama kolay batmaz.' },
+  { ad: 'Hakan', m: 'hakan', fiyat: 12000000, govde: 13000, kalkan: 9500, hiz: 72, donus: 1.3, yuk: 450, taret: 10, guc: 19,   silah: 'mor',    ekip: 10, perk: 'emp',     duzey: 10, satan: ['neptun', 'aurea'], not: 'Amiral gemisi. Bundan büyüğü satılmıyor.' });
+for (const g of GEMILER) g.koltuk ??= 2 + Math.floor(g.yuk * .3);
+const gemiDuzey = (n = D.gemi) => GEMILER[n].duzey ?? n, satar = (i, n) => GEMILER[n].satan ? GEMILER[n].satan.includes(i.id) : n < i.gemi;
+// Aynı modellerin çevrede dolaşan halleri. Rotaları src/buyuk.js içinde
+const BUYUK = {
+  kama:  { ad: 'Kama korveti',     m: 'kama',  govde: 2600,  kalkan: 1600, hiz: 62, donus: 1.3, silah: 'agir',   taret: 4, odul: 0 },
+  akrep: { ad: 'Akrep korveti',    m: 'akrep', govde: 3800,  kalkan: 2300, hiz: 58, donus: 1.2, silah: 'agir',   taret: 4, odul: 0 },
+  boran: { ad: 'Boran kruvazörü',  m: 'boran', govde: 5600,  kalkan: 3600, hiz: 46, donus: .9,  silah: 'agir',   taret: 6, odul: 0 },
+  tunc:  { ad: 'Tunç kruvazörü',   m: 'tunc',  govde: 10000, kalkan: 4500, hiz: 40, donus: .7,  silah: 'agir',   taret: 7, odul: 0 },
+  hakan: { ad: 'Hakan kruvazörü',  m: 'hakan', govde: 13000, kalkan: 9000, hiz: 44, donus: .8,  silah: 'yildiz', taret: 7, odul: 0 },
+};
