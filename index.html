@@ -6637,7 +6637,7 @@ function filoHazirla(d) { // eski kayıtlarda yağmadaki gemilerin yeri yoktu
 // ---- Emirler ----
 function filoCik(f, p) { if (!DISARI[f.is]) { const g = gemiler.find(q => q.dost === f && !q.yok), y = g || p; f.x = y.x; f.y = y.y; if (g) { f.govde = g.govde; g.uz = 1; filG[f.id] = g; } } if (f.tic) ticBirak(f); f.hx = undefined; }
 function filoEmir(f, is, ek) { // gemi neredeyse oradan yola çıkar
-  if (!f || !emirli(f) || is == 'gel' && (korumaSay() >= KORUMA_ENCOK || !saglam(f))) return false; const p = f.is == 'hangar' && durum != 'liman' ? SIGINAK : ben;
+  if (!f || !emirli(f) || is != 'don' && !saglam(f) || is == 'gel' && korumaSay() >= KORUMA_ENCOK) return false; const p = f.is == 'hangar' && durum != 'liman' ? SIGINAK : ben;
   filoCik(f, p); f.is = is; Object.assign(f, ek); siralaF(); return true;
 }
 function siralaF() { let i = 0; for (const g of gemiler) if (g.dost && !g.uz && !g.yok) g.sira = i++; }
@@ -6727,7 +6727,7 @@ const dg = (veri, id, ad, acik = true, ana) => `<button class="${ana ? '' : 'iki
 function filoDugme(f) { // dışarıdaki ya da yanındaki gemiye verilebilecek emirler
   if (!emirli(f)) return ''; const y = durum != 'liman' && sabitYol(), k = f.is == 'koruma', L = [];
   if (!k && f.is != 'gel') L.push(dg('fgel', f.id, 'Yanıma çağır', korumaSay() < KORUMA_ENCOK && saglam(f), 1)); if (f.is != 'yagma') L.push(dg('fyagma', f.id, 'Yağmaya yolla', saglam(f)));
-  if (k && durum != 'liman') L.push(dg('fbekle', f.id, 'Burada beklet')); if (y && f.is != 'hangar' && !(f.is == 'nobet' && f.nok.ad == y.ad)) L.push(dg('fnobet', f.id, y.ad == 'İşaret' ? 'İşarete yolla' : `${y.yer || y.ad} nöbetine yolla`));
+  if (k && durum != 'liman') L.push(dg('fbekle', f.id, 'Burada beklet')); if (y && f.is != 'hangar' && !(f.is == 'nobet' && f.nok.ad == y.ad)) L.push(dg('fnobet', f.id, y.ad == 'İşaret' ? 'İşarete yolla' : `${y.yer || y.ad} nöbetine yolla`, saglam(f)));
   if (DISARI[f.is] && durum != 'liman' && hedefYol !== filoNok(f)) L.push(dg('frota', f.id, 'Rota çiz')); if (f.is != 'hangar' && f.is != 'don' && !(k && durum == 'liman')) L.push(dg('fdon', f.id, 'Sığınağa yolla')); return L.join('');
 }
 const yagmaSec = f => f.is == 'yagma' ? `<select data-yer="${f.id}" aria-label="Yağma bölgesi">${BOLGELER.map((b, i) => `<option value="${i}" ${i == f.bl ? 'selected' : ''}>${b.ad}, dakikada ${para(yagmaTaban(f) * YAGMA_YER[i].kat)}</option>`).join('')}</select>` : '';
