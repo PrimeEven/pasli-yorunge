@@ -1,5 +1,5 @@
 // ---------- Yaşayan dünya: kıtlık ve bolluk olayları, savaşın pazara etkisi, haberler, acil işler ----------
-const YERDE = { dunya: 'Dünya\'da', ay: 'Ay\'da', mars: 'Mars\'ta', venus: 'Venüs\'te', karakol: 'Karakol\'da', jupiter: 'Jüpiter\'de', saturn: 'Satürn\'de', neptun: 'Neptün\'de', aurea: 'Aurea\'da', kara: 'Kemik Tarlası\'nda', kacak: 'Zifir\'de', korsan: 'Skarn\'da', uzayli: 'Vaelis\'te' };
+const YERDE = { dunya: 'Dünya\'da', ay: 'Ay\'da', mars: 'Mars\'ta', venus: 'Venüs\'te', karakol: 'Karakol\'da', jupiter: 'Jüpiter\'de', saturn: 'Satürn\'de', neptun: 'Neptün\'de', aurea: 'Aurea\'da', kara: 'Kemik Tarlası\'nda', kacak: 'Zifir\'de', korsan: 'Skarn\'da', uzayli: 'Vaelis\'te', gorza: 'Gorza\'da' };
 // yer: olabileceği istasyonlar, yoksa bütün sıradan limanlar. mal: fiyat çarpanları. ara: kıtlığı çekilen mal, yeterince getirilirse olay erken biter
 const OLAY = {
   salgin:  { kisa: 'salgın var', m: 'salgın çıktı. İlaç arıyorlar.', son: 'Salgın bitti.', mal: { ilac: 1.9, su: 1.25 }, ara: 'ilac', degil: ['venus'] },
@@ -18,7 +18,7 @@ const OLAY = {
   onarim:  { sira: 0, kisa: 'savaş yaraları sarılıyor', m: 'savaşın hasarı onarılıyor. Hurda metal ve ilaç pahalandı.', son: 'Onarım bitti.', mal: { hurda: 1.9, ilac: 1.35 } },
 };
 const SAVAS_MAL = { silah: 1.6, ilac: 1.45, yakit: 1.3 }; // saldırı sürerken
-const SAHIP_MAL = { asker: { silah: 1.12, gida: 1.08 }, birlik: { gida: .85, silah: .9, elek: 1.12 }, konsor: { yakit: .85, elek: .88, gida: 1.1 } }; // istasyon el değiştirince pazarı yeni sahibine benzer
+const SAHIP_MAL = { asker: { silah: 1.12, gida: 1.08 }, birlik: { gida: .85, silah: .9, elek: 1.12 }, konsor: { yakit: .85, elek: .88, gida: 1.1 }, gorzan: { silah: .75, gida: 1.25, ilac: 1.2 } }; // istasyon el değiştirince pazarı yeni sahibine benzer
 const OLAY_ENCOK = 3, HABER_ENCOK = 24;
 
 const olayi = id => D.olaylar.find(o => o.yer == id), olayGuc = o => sinirla(o.kalan / 50, 0, 1); // son saniyelerde fiyat yavaşça eski yerine döner

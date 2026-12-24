@@ -1,6 +1,6 @@
 # Paslı Yörünge
 
-Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, bir fraksiyona katıl, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve uzaylı gezegeni Vaelis'e uğra. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
+Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay oyunu. Ticaret yap, korsanlarla it dalaşına gir, on farklı gemiyi satın al. Filonu kur, generallerin görevlerini yapıp bir fraksiyona katıl, gezegen ele geçir. Kaçakçı gezegeni Zifir'e, korsan gezegeni Skarn'a ve pasifistlerin gezegeni Vaelis'e uğra. Saldırgan Gorzan ırkına dikkat et. Korsan elebaşılarını avla, kaçak mal taşı, kara borsadan yasaklı silah al.
 
 ![Paslı Yörünge](kapak.jpg)
 
@@ -25,8 +25,9 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | Shift | Hızlan, kilitliyken hedefe git |
 | V, iki kez A ya da D | Sıyrıl |
 | Q | Hızlı seyir |
-| E | Yanaş |
+| E | Yanaş, generalle konuş |
 | M | Harita |
+| P | Diplomasi |
 | C | Cezayı öde |
 | T | Teslim ol |
 
@@ -34,7 +35,7 @@ Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca g
 
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js

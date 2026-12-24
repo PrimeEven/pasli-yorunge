@@ -181,7 +181,7 @@ const FRAK = {
   birlik: { ad: 'Mars Birliği', asker: 'Mars askeri', renk: '#f28cb0', not: 'Mars ve Venüs işçilerinin ordusu. Kalabalık ve sertler.' },
   konsor: { ad: 'Halka Konsorsiyumu', asker: 'Konsorsiyum askeri', renk: '#5fd8c8', not: 'Jüpiter ve Satürn şirketlerinin ordusu. Az ama iyi donanımlılar.' },
 };
-const RAKIP = { birlik: 'konsor', konsor: 'birlik' }, SAHIP0 = { dunya: 'asker', ay: 'asker', karakol: 'asker', mars: 'birlik', venus: 'birlik', jupiter: 'konsor', saturn: 'konsor', aurea: 'parali', kara: 'korsan' };
+const SAHIP0 = { dunya: 'asker', ay: 'asker', karakol: 'asker', mars: 'birlik', venus: 'birlik', jupiter: 'konsor', saturn: 'konsor', aurea: 'parali', kara: 'korsan' };
 const RUTBE = [[0, 'Er', 60], [40, 'Onbaşı', 180], [120, 'Teğmen', 450], [300, 'Yüzbaşı', 1100], [700, 'General', 3000]];
 const IST_CAN = { dunya: 30000, ay: 12000, karakol: 34000, mars: 22000, venus: 17000, jupiter: 30000, saturn: 25000, aurea: 110000, kara: 22000 };
 TARAF.asker.ad = 'Dünya askeri'; TARAF.birlik = { ad: 'Mars askeri', renk: FRAK.birlik.renk }; TARAF.konsor = { ad: 'Konsorsiyum askeri', renk: FRAK.konsor.renk }; TARAF.dost = { ad: 'Filom', renk: '#8affc8' };
@@ -197,7 +197,6 @@ const KRUVAZIYER = { ad: 'Kruvaziyer', m: 'kruvaziyer', govde: 1900, kalkan: 700
 // Haydut ve korsan gücü rastgele. şans, can çarpanı, hasar çarpanı, boy, ödül çarpanı
 const BELA = [ { s: .03, ad: 'Efsane', can: 9, hasar: 2.4, boy: 1.55, odul: 9 }, { s: .11, ad: 'Belalı', can: 3.6, hasar: 1.7, boy: 1.28, odul: 5 }, { s: .32, ad: 'Azılı', can: 1.8, hasar: 1.25, boy: 1.12, odul: 2 } ];
 const LAKAP = ['Kör Rıza', 'Demir Diş', 'Kanlı Selim', 'Yaralı Kurt', 'Deli Nuri', 'Kara Şahin', 'Jilet', 'Çengel Kemal', 'Azrail', 'Topal Baron'];
-const GENERAL = ['Kravos', 'Tyrrek', 'Vandrel', 'Ostrak', 'Zhurin', 'Malgren', 'Okhar', 'Serrakis', 'Lindrax', 'Yorvek'];
 const ISIMLER = ['Taryk', 'Ilexa', 'Noveq', 'Sarvo', 'Quillan', 'Ondra', 'Jexa', 'Brannok', 'Velka', 'Ryzo', 'Mirax', 'Kordan', 'Thessa', 'Umbrik', 'Pyrana', 'Dexen', 'Luvek', 'Ashka', 'Orvik', 'Zenna'];
 const ROL = { pilot: { ad: 'Pilot', not: 'Boş gemini uçurur, seninkini çevikleştirir', f: 1.3 }, nisanci: { ad: 'Nişancı', not: 'Hasarı artırır', f: 1 }, muhendis: { ad: 'Mühendis', not: 'Uçarken onarır, kalkanı hızlı doldurur', f: 1.1 }, madenci: { ad: 'Madenci', not: 'Kayadan daha çok maden çıkarır', f: .8 } };
 
@@ -223,7 +222,7 @@ const KALIP = [
   { ad: 'buz iğnesi',      hiz: 6,   mermi: 210, sac: .1,   renk: [1.3, 2.3, 3.6], boy: 2.6, en: .5,  ses: 'plazma', sayi: 2 },
 ];
 // Bütün askerler lazer kullanır, her ordunun rengi ayrı
-const LAZER_RENK = { asker: [.45, 3.4, .7], birlik: [3.8, .35, .55], konsor: [.4, 2.7, 3.6], parali: [2.2, .6, 3.8] };
+const LAZER_RENK = { asker: [.45, 3.4, .7], birlik: [3.8, .35, .55], konsor: [.4, 2.7, 3.6], parali: [2.2, .6, 3.8], gorzan: [2.6, 3.3, .15] };
 const LAZER = [
   { ad: 'atımlı lazer', hiz: 8,   mermi: 330, sac: .02, boy: 8,  en: .3, ses: 'lazer' },
   { ad: 'çift lazer',   hiz: 5,   mermi: 310, sac: .03, boy: 9,  en: .3, ses: 'lazer', sayi: 2, yan: 1.6 },
@@ -248,8 +247,8 @@ MADENLER.push({ ad: 'Filo Mezarlığı', x: -900, y: -2900, r: 520, zengin: 0, e
 const GUNES_YER = { id: 'gunes', ad: 'Güneş', x: -4300, y: 2700, r: 300 }, KARADELIK = { ad: 'Kara delik', x: -3100, y: -3900, r: 130 };
 const kuyruklu = { ad: 'Kuyruklu yıldız', x: 0, y: 0, r: 260, a: 0 };
 
-// Kaçakçıların, korsanların ve Vael'in gezegenleri. Çevrelerindeki kurallar sektor.js içinde
-TARAF.mafya = { ad: 'Mafya', renk: '#e0a83c' }; TARAF.uzayli = { ad: 'Vael', renk: '#e48bff' };
+// Kaçakçıların, korsanların ve pasifistlerin gezegenleri. Çevrelerindeki kurallar sektor.js içinde
+TARAF.mafya = { ad: 'Mafya', renk: '#e0a83c' }; TARAF.uzayli = { ad: 'Pasifist', renk: '#e48bff' };
 TIPLER.mafya = [
   { ad: 'Fedai', m: 'mafya', govde: 260, kalkan: 160, hiz: 84, donus: 2.6, silah: 'top', odul: 1500, sv: 0 }, { ad: 'Tahsilatçı', m: 'mafya', govde: 640, kalkan: 420, hiz: 86, donus: 2.5, silah: 'plazma', odul: 4800, sv: 0 },
   { ad: 'Baronun gemisi', m: 'muhafiz', boya: '#26282c', govde: 2400, kalkan: 1400, hiz: 60, donus: 1.5, silah: 'agir', taret: 2, odul: 16000, sv: 0 } ];
@@ -261,13 +260,22 @@ GEZEGENLER.push(
 ISTASYONLAR.push(
   { id: 'kacak', ad: 'Konteyner Limanı', yer: 'Zifir', x: 615, y: -4300, m: 'ist_kacak', gemi: 6, kara: 1, not: 'Yasak olan her şey burada açıkta satılır.', k: { su: 1.3, gida: 1.25, hurda: 1.2, cevher: 1.05, yakit: 1.05, ilac: 1.7, elek: .8, silah: .6, luks: .55, eser: .7, altin: .8, kristal: .85 } },
   { id: 'korsan', ad: 'Kancalı Kale', yer: 'Skarn', x: 4820, y: 3110, m: 'ist_korsan', gemi: 7, kara: 1, not: 'Kapı herkese açık. Çıkarken arkanı kolla.', k: { su: 1.5, gida: 1.6, hurda: .7, cevher: 1.1, yakit: 1.25, ilac: 1.6, elek: 1, silah: .75, luks: .65, eser: .85, altin: .95, kristal: .95 } },
-  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.45, altin: 1.6, kristal: .55 } });
+  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Savaşı çok önce bıraktılar. Çoğu mal burada ucuz.', k: { su: .55, gida: .55, hurda: 1.35, cevher: .7, yakit: .6, ilac: .5, elek: .62, silah: 1.2, luks: .7, eser: 1.4, altin: 1.25, kristal: .5 } });
 Object.assign(SAHIP0, { kacak: 'mafya', korsan: 'korsan', uzayli: 'uzayli' }); Object.assign(IST_CAN, { kacak: 40000, korsan: 38000, uzayli: 90000 });
 Object.assign(DUKKAN, { kacak: ['Kumarhane', 65000], korsan: ['Meyhane', 50000], uzayli: ['Kristal bahçesi', 110000] });
 const PERK_FIYAT = { gaz: 5000, hayalet: 12000, zirh: 14000, tamir: 16000, namlu: 20000, zaman: 24000, oc: 32000, emp: 38000, duvar: 45000, yaylim: 60000 };
 
+// Gorzan: pasifistlerin aksine saldırgan uzaylı ırkı. İlişki düzelmeden kimseyi limanlarına almazlar (sert)
+FRAK.gorzan = { ad: 'Gorzan', asker: 'Gorzan savaşçısı', renk: '#c6f032' }; TARAF.gorzan = { ad: 'Gorzan', renk: FRAK.gorzan.renk };
+TIPLER.gorzan = [
+  { ad: 'Orak', m: 'gorzan', govde: 220, kalkan: 0, hiz: 80, donus: 2.7, silah: 'ikiz', odul: 0, sv: 0 }, { ad: 'Kıyıcı', m: 'gorzan', govde: 520, kalkan: 60, hiz: 90, donus: 2.8, silah: 'top', odul: 0, sv: 3 },
+  { ad: 'Kemikkıran', m: 'gorzan', boya: '#7a2a1c', govde: 1050, kalkan: 160, hiz: 92, donus: 2.7, silah: 'plazma', odul: 0, sv: 5 }, { ad: 'Sürü gemisi', m: 'gorzan_ana', govde: 2600, kalkan: 500, hiz: 58, donus: 1.3, silah: 'agir', taret: 3, odul: 0, sv: 7 } ];
+GEZEGENLER.push({ id: 'gorza', ad: 'Gorza', x: 7150, y: -1450, r: 98, tur: 15, hava: [.75, 1, .15], donus: .008, bas: 0 });
+ISTASYONLAR.push({ id: 'gorza', ad: 'Kıskaç', yer: 'Gorza', x: 7280, y: -1390, m: 'ist_gorzan', gemi: 8, sert: 1, not: 'Burada güçlü olan konuşur, zayıf olan öder.', k: { su: 1.7, gida: 1.8, hurda: .6, cevher: .6, yakit: .9, ilac: 1.7, elek: 1.45, silah: .5, luks: .85, eser: 1.1, altin: .6, kristal: 1.2 } });
+SAHIP0.gorza = 'gorzan'; IST_CAN.gorza = 70000; DUKKAN.gorza = ['Dövüş çukuru', 95000];
+
 // Boşluğun rengi bulunduğun yere göre değişir
-const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]], [500, -4350, 1300, [.26, .06, .2]], [4700, 3050, 1400, [.36, .04, .02]], [-4150, -1650, 1600, [.1, .1, .4]] ];
+const FON = [ [0, 0, 1500, [.2, .11, .04]], [-1900, 1500, 1500, [.3, .07, .05]], [-1500, -1150, 1300, [.26, .19, .04]], [2700, 1900, 1700, [.27, .13, .05]], [3300, -1300, 1500, [.2, .16, .07]], [6100, 1000, 1900, [.02, .1, .36]], [6800, -4200, 1700, [.03, .16, .3]], [-900, -2900, 1100, [.05, .13, .12]], [-3100, -3900, 1600, [.26, .07, .3]], [-4300, 2700, 1700, [.42, .2, .04]], [1150, -420, 900, [.1, .1, .14]], [500, -4350, 1300, [.26, .06, .2]], [4700, 3050, 1400, [.36, .04, .02]], [-4150, -1650, 1600, [.1, .1, .4]], [7150, -1450, 1500, [.2, .27, .03]] ];
 
 // Korsan bölgelerinin elebaşıları
 const PATRON = [
