@@ -11,7 +11,8 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DOKU = os.env
 AYAR = dict(serce=(.3, 768, .3), katir=(.45, 768, .4), atmaca=(.3, 768, .2), kervan=(.45, 768, .5), engerek=(.12, 768, 0), kartal=(.12, 768, 0), muhafiz=(.2, 768, .1), firtina=(.15, 768, 0), hukumdar=(.05, 1024, 0),
   mekik=(.3, 512, .3), yolcu=(.2, 512, .1), yat=(.02, 512, 0), korsan=(.6, 512, .9), reis=(.55, 512, .8), haydut=(.7, 512, 1), asker=(.2, 512, 0), parali=(.25, 512, .1), birlik=(.4, 512, .2), konsor=(.05, 512, 0), kruvaziyer=(.08, 768, 0), kalyon=(.6, 768, .9), dretnot=(.45, 768, .5),
   ist_eski=(.6, 1024, .8), ist_halka=(.3, 1024, .2), ist_kule=(.4, 1024, .4), ist_asker=(.25, 1024, .1), ist_altin=(.03, 1024, 0), ist_kara=(.6, 1024, .8), siginak=(.5, 1024, .7),
-  uzayli=(0, 512, 0), uzayli_ana=(0, 768, 0), mafya=(.03, 512, 0), dron_tamir=(.2, 384, .1), dron_savas=(.2, 384, .1), ist_uzayli=(0, 1024, 0), ist_korsan=(.6, 1024, .8), ist_kacak=(.5, 1024, .7))
+  uzayli=(0, 512, 0), uzayli_ana=(0, 768, 0), mafya=(.03, 512, 0), dron_tamir=(.2, 384, .1), dron_savas=(.2, 384, .1), ist_uzayli=(0, 1024, 0), ist_korsan=(.6, 1024, .8), ist_kacak=(.5, 1024, .7),
+  gorzan=(.12, 512, .1), gorzan_ana=(.12, 768, .1), ist_gorzan=(.15, 1024, .1))
 
 def hexc(h): return tuple(((int(h[i:i+2], 16) / 255) ** 2.2) for i in (0, 2, 4)) + (1,)
 def malzeme(renk, pas, R, d):

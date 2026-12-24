@@ -75,7 +75,7 @@ function kilitSec() {
 
 // ---- Aranma ve sabıka ----
 // D.ceza yıldızları belirler ve izini kaybettirince düşer. D.sabika ödenmemiş borçtur, ordular onu unutmaz.
-const sabikali = () => Object.keys(D.sabika).filter(t => D.sabika[t] > 0), borc = () => Math.max(D.ceza, sabikali().reduce((a, t) => a + D.sabika[t], 0)), yasakli = i => D.sabika[D.sahip[i.id]] > 0;
+const sabikali = () => Object.keys(D.sabika).filter(t => D.sabika[t] > 0), borc = () => Math.max(D.ceza, sabikali().reduce((a, t) => a + D.sabika[t], 0)), yasakli = i => D.sabika[D.sahip[i.id]] > 0 || kinli(D.sahip[i.id]);
 function sucTaraf(h) { if (FRAK[h.taraf]) return h.taraf; if (h.taraf == 'parali' || h.taraf == 'vip' || aureada(h)) return 'parali'; const s = D.sahip[yakinIst(h).id]; return FRAK[s] && s != D.frak ? s : 'asker'; }
 // Takviye oyuncunun geldiği yönden çıkar ve biraz yavaştır, böylece kaçmak mümkün olur
 function arkadan(d0, d1) { const v = Math.hypot(ben.vx, ben.vy), a = v > 12 ? Math.atan2(-ben.vy, -ben.vx) + rast(-.9, .9) : rast(0, TAU), d = rast(d0, d1); return [ben.x + Math.cos(a) * d, ben.y + Math.sin(a) * d]; }
@@ -88,12 +88,12 @@ function izGun(dt) {
   D.ceza = 0; for (const g of gemiler) if (!KANUNSUZ[g.taraf]) { g.avci = 0; if (g.kin === ben) g.kin = null; } bildir(`İzini kaybettirdin. ${arayanAd()} seni unutmadı.`, 'iyi'); Ses.cal('al');
 }
 function sinirGun(i) { if (yasakli(i) && uzak(i, ben) < 640 && kusatma !== i && sure - sinirT > 30) { sinirT = sure; bildir(`${sahipAd(i.id)} bölgesine giremezsin. Seni görünce ateş edecekler.`, 'kotu'); Ses.cal('alarm'); } }
-function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = gemiler.find(q => FRAK[q.taraf] && q.taraf != D.frak && !banaDusman(q) && uzak(q, ben) < 230); if (!g) return; yasakT = sure; cezaEkle(1200, g.taraf); bildir(w.yuva ? 'Askerler kaçak yuvandaki silahı gördü.' : 'Askerler yasaklı silahını gördü.', 'kotu'); }
+function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = gemiler.find(q => FRAK[q.taraf] && q.taraf != 'gorzan' && q.taraf != D.frak && !banaDusman(q) && uzak(q, ben) < 230); if (!g) return; yasakT = sure; cezaEkle(1200, g.taraf); bildir(w.yuva ? 'Askerler kaçak yuvandaki silahı gördü.' : 'Askerler yasaklı silahını gördü.', 'kotu'); }
 
 // ---- Kaçakçılık ----
 function kacakGun(dt) {
   const L = D.isler.filter(j => j.tur == 'kacak'); if (!L.length) { tara = 0; taraK = null; return; }
-  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 100 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 7 : 2.6) : -dt * .5), 0, 1); if (tara < 1) return;
+  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != 'gorzan' && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 100 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 7 : 2.6) : -dt * .5), 0, 1); if (tara < 1) return;
   const t = taraK.taraf, c = Math.round(L.reduce((a, j) => a + j.odul, 0) * .7); tara = 0; D.isler = D.isler.filter(j => j.tur != 'kacak'); bildir('Kaçak malı buldular ve el koydular.', 'kotu'); cezaEkle(c, t);
 }
 

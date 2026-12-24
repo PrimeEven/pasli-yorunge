@@ -2,7 +2,7 @@
 // dal: üstüne gelip yana kırar. arka: kuyruğuna dolanır. uzak: mesafeden nişan alıp tek ağır atış yapar. tokmak: hızlanıp çarpar.
 let hakT = 0, agirCekim = 0, vurusT = -99, vurusH = null, seri = 0, seriT = -99, siyrilT = -9, sonYan = 1, ciftT = {};
 function tarzSec(g) {
-  if (D.avlanan < 2) return 'dal'; const w = g.silah, r = Math.random(); if (w.menzil < 110) return r < .55 ? 'tokmak' : 'dal'; if (w.guv) return r < .6 ? 'uzak' : 'arka';
+  if (D.avlanan < 2) return 'dal'; if (g.taraf == 'gorzan') return Math.random() < .5 ? 'tokmak' : 'arka'; const w = g.silah, r = Math.random(); if (w.menzil < 110) return r < .55 ? 'tokmak' : 'dal'; if (w.guv) return r < .6 ? 'uzak' : 'arka';
   return r < .34 ? 'dal' : r < .66 ? 'arka' : r < .86 ? 'uzak' : 'tokmak';
 }
 function hakDagit(dt) { // kalabalıkta hepsi birden ateş etmesin, gerisi çevrede dönüp sırasını beklesin
