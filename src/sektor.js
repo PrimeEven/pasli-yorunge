@@ -1,4 +1,4 @@
-// ---------- Silah yuvaları, yetenekler, dronlar, kaçakçı ve korsan gezegenleri, Vael ----------
+// ---------- Silah yuvaları, yetenekler, dronlar, kaçakçı ve korsan gezegenleri, pasifistler ----------
 const YER = Object.fromEntries(Object.entries({ kacak: 640, korsan: 680, uzayli: 720 }).map(([id, r]) => { const g = GEZEGENLER.find(q => q.id == id); return [id, { x: g.x, y: g.y, r }]; }));
 const yerde = (id, p = ben, ek = 0) => !!p && Math.hypot(p.x - YER[id].x, p.y - YER[id].y) < YER[id].r + ek, sakin = () => aureada() || siginakta() || yerde('uzayli') || yerde('korsan');
 
@@ -80,6 +80,6 @@ function yerliDogur(say) {
   if (yerde('korsan') && gemiler.filter(g => g.yerli && KANUNSUZ[g.taraf]).length < 8) ekle('korsan', Math.random() < .75 ? 'korsan' : 'haydut', seviyeTip('korsan', D.gemi + 1));
   if (yerde('uzayli') && say('uzayli') < 7) { const L = TIPLER.uzayli; ekle('uzayli', 'uzayli', gemiler.some(g => g.tip === L[1]) ? L[0] : L[1]); }
 }
-const YER_SOZ = { kacak: ['Zifir mafyanın yeri. Sen saldırmazsan onlar da saldırmaz.', ''], korsan: ['Skarn. Korsanlar burada kimseye dokunmaz ama askerler baskın yapar.', 'uyari'], uzayli: ['Vael bölgesindesin. Burada kimse kimseye ateş edemez.', 'iyi'] };
+const YER_SOZ = { kacak: ['Zifir mafyanın yeri. Sen saldırmazsan onlar da saldırmaz.', ''], korsan: ['Skarn. Korsanlar burada kimseye dokunmaz ama askerler baskın yapar.', 'uyari'], uzayli: ['Pasifist bölgesindesin. Burada kimse kimseye ateş edemez.', 'iyi'] };
 let yerSon = '';
 function yerSozu() { const id = Object.keys(YER).find(k => yerde(k)) || ''; if (id && id != yerSon) bildir(...YER_SOZ[id]); if (!id && yerSon && yerde(yerSon, ben, 80)) return; yerSon = id; }
