@@ -94,6 +94,67 @@ def kol_indir(v, derece):
     return v
 
 
+def don_(a, b):
+    """a yönünü b yönüne götüren en kısa dönüş."""
+    return A(Vector(a).rotation_difference(Vector(b)).to_matrix())
+
+
+def kol_poz(v, yan, bilek, dirsek, yon, avuc, kivir=.35):
+    """Kolu omuzdan ele kadar yerleştirir. bilek hedef nokta, dirsek bükülme tarafı, yon parmakların, avuc avucun baktığı yön."""
+    y = yan.lower()
+    j = lambda ad: v[nokta_(f'joint-{y}-{ad}')].mean(0)
+    S, D, W = j('shoulder'), j('elbow'), j('hand')
+    l1, l2 = np.linalg.norm(D - S), np.linalg.norm(W - D)
+    b = A(bilek, float) - S
+    m = min(np.linalg.norm(b), (l1 + l2) * .985)
+    b /= np.linalg.norm(b)
+    W1 = S + b * m
+    p = A(dirsek, float) - S
+    p -= b * (p @ b)
+    p /= np.linalg.norm(p)
+    c = np.clip((l1 * l1 + m * m - l2 * l2) / (2 * l1 * m), -1, 1)
+    D1 = S + b * l1 * c + p * l1 * math.sqrt(1 - c * c)
+    R1 = don_(D - S, D1 - S)
+    R2 = don_(R1 @ (W - D), W1 - D1) @ R1
+
+    def cerceve(f, n):
+        f = A(f, float) / np.linalg.norm(f)
+        n = n - f * (n @ f)
+        n /= np.linalg.norm(n)
+        return np.stack([f, n, np.cross(f, n)], 1)
+    f0 = j('finger-3-1') - W
+    yn = j('finger-2-1') - j('finger-5-1')
+    n0 = np.cross(f0, yn) * (1 if yan == 'L' else -1)
+    if n0 @ (j('finger-3-4') - j('finger-3-1') - (j('finger-3-1') - W) * .5) < 0:      # parmaklar avuca doğru kıvrıktır
+        n0 = -n0
+    R3 = cerceve(yon, A(avuc, float)) @ cerceve(f0, n0).T
+    from mathutils import Matrix
+    q2, q3 = Matrix(R2.tolist()).to_quaternion(), Matrix(R3.tolist()).to_quaternion()
+    Ry = A(q2.slerp(q3, .5).to_matrix())
+    K = {'upperarm01': (R1, S, S), 'upperarm02': (R1, S, S), 'lowerarm01': (R2, D, D1), 'lowerarm02': (Ry, W, W1), 'wrist': (R3, W, W1)}
+    for i in range(1, 5):
+        K[f'metacarpal{i}'] = K['wrist']
+    eks_ = np.cross(f0, n0)
+    eks_ /= np.linalg.norm(eks_)
+    for i in range(1, 6):
+        R, o, o1 = K['wrist']
+        for t in range(1, 4):
+            h = j(f'finger-{i}-{t}')
+            h1 = R @ (h - o) + o1
+            R = R @ A(Matrix.Rotation(kivir * (.3 if i == 1 else 1) * (.7 + .3 * t), 3, Vector(eks_)))
+            o, o1 = h, h1
+            K[f'finger{i}-{t}'] = (R, o, o1)
+    s, t = np.zeros_like(v), np.zeros(len(v))
+    for ad, L in _AG.items():
+        if ad.endswith('.' + yan) and ad[:-2] in K:
+            R, o, o1 = K[ad[:-2]]
+            i, w = A([q[0] for q in L]), A([q[1] for q in L])[:, None]
+            np.add.at(s, i, w * ((v[i] - o) @ R.T + o1))
+            np.add.at(t, i, w[:, 0])
+    kal = np.clip(1 - t, 0, 1)[:, None]
+    return np.where(t[:, None] > 0, (s + kal * v) / (t[:, None] + kal), v), (W1, R3 @ (f0 / np.linalg.norm(f0)))
+
+
 def uzaklik(p, n, lo, hi, vx, kat=2):
     """Nokta ve normallerden işaretli uzaklık ızgarası. Seyrek hesaplanır, ara değerle sıklaşır."""
     from scipy.ndimage import zoom
@@ -123,6 +184,11 @@ class Insan:
         kay = A([0, -.665 + E[2], .03 - E[1]])
         s.v = B(v) + kay
         s.goz = B(E[None])[0] + kay
+        s.izg = k.get('izgara', dict(lo=(-2.9, -1.7, -3.6), hi=(2.9, 1.7, -1.0), vx=.026))      # kıyafetlerin çözüldüğü kutu
+        s.el = []
+        for yan, a in k.get('poz', {}).items():
+            s.v, e = kol_poz(s.v, yan, *a)
+            s.el.append(e)
         s.boyun = B(v[nokta_('joint-neck')].mean(0)[None])[0] + kay if 'joint-neck' in HG else A([0, .3, -1.4])
         s.f = [HF[i] for i in HG['body']]
         # çizilecek parça: dirsekten yukarısı
@@ -176,15 +242,25 @@ class Insan:
         r = np.random.default_rng(tohum)
         return s.dp[r.choice(i, n, replace=len(i) < n)] + r.normal(size=(n, 3)) * .008
 
-    def govde(s, pay=0., yumusak_=0., lo=(-2.9, -1.7, -3.6), hi=(2.9, 1.7, -1.0), vx=.026):
+    def govde(s, pay=0., yumusak_=0.):
         """Kıyafetler için gövde alanı, pay kadar dışarıda."""
+        lo, hi, vx = s.izg['lo'], s.izg['hi'], s.izg['vx']
         if not hasattr(s, 'G'):
             s.G = uzaklik(s.dp, s.dn, lo, hi, vx, 2)
         F = gaussian_filter(s.G, yumusak_ / vx) if yumusak_ else s.G
         return lambda P: map_coordinates(F, np.moveaxis((P - A(lo)) / vx, -1, 0), order=1, mode='nearest') - pay
 
-    def deri(s, ana, m, renk, ust=99, alt=-3.6):
+    def elde(s, P, pay=0.):
+        """Bileğin ötesinde artı, kolda eksi. Kol ağzını keser, eldiveni boyar."""
+        d = np.full(P.shape[:-1], -9.)
+        for W, f in s.el:
+            q = P - W
+            d = np.maximum(d, np.where(np.linalg.norm(q, axis=-1) < 2.6, q @ f + pay, -9.))
+        return d
+
+    def deri(s, ana, m, renk, ust=99, alt=None):
         """Deriyi çizilecek ağ olarak kurar, alt bölmeyle yumuşatır."""
+        alt = s.izg['lo'][2] if alt is None else alt
         f = [q for q in s.f if s.v[q][:, 2].max() < ust and s.v[q][:, 2].min() > alt]
         ix = np.unique(np.concatenate([A(q) for q in f]))
         y = np.full(len(s.v), -1)
@@ -264,6 +340,9 @@ def deri_renk(k):
             n = np.sin(V[:, 0] * 40) * np.sin(V[:, 2] * 33 + V[:, 0] * 20) * .25
             q = np.clip(1.15 - np.linalg.norm((V - s.on(x, z)) / A(r), axis=1) + n, 0, 1)[:, None] * g
             c = c * (1 - q) + A([.03, .025, .02]) * q
+        if s.el:
+            q = (s.elde(V, .25) > 0)[:, None]
+            c = np.where(q, A(lin(k.get('eldiven', '#a9c4c2'))[:3]), c)
         return np.clip(c, 0, 1)
     return f
 

@@ -1,17 +1,9 @@
 exec(open(__file__.replace('portre2.py', 'portre.py')).read()); sys.path.insert(0, str(pathlib.Path(__file__).parent)); import cizim
-on = lambda p: p[:, 1] < -.1
-def govde_kumas(P, gen=1., yuk=0):  # omuz ve göğüs
-    M = ayna(P); d = kaps(M, (.25, .32, -2.0 + yuk), (1.25 * gen, .3, -2.35 + yuk), .5, .42); return bir(d, elip(P, (0, .1, -2.75 + yuk), (1.25 * gen, .75, .95)), .3)
-KG = dict(lo=(-2.1, -1.2, -3.4), hi=(2.1, 1.3, -1.0), vx=.026)
-def yaka(P, z0, z1, r0, r1, k=.05, ac=0, y=.24):
-    q = P - A([0, y, 0]); t = np.clip((P[..., 2] - z0) / (z1 - z0), 0, 1); R = np.hypot(q[..., 0], q[..., 1] * .95) - (r0 + (r1 - r0) * t); d = np.maximum(np.abs(R) - k, np.maximum(z0 - P[..., 2], P[..., 2] - z1 - .18 * q[..., 1]))
-    return np.maximum(d, -(q[..., 1] + (np.abs(q[..., 0]) - ac) * 1.6 + .02)) * .8 if ac else d * .8
 exec(open(pathlib.Path(__file__).with_name('insan.py')).read())
 def bas(k, kp):
     """Karakterin derisi, gözleri ve kaşları. Kalan her şey bunun üstüne giyilir."""
     s = Insan(k, kp)
     b = bos()
-    b['insan'] = 1
     s.deri(b, mat('deri', puruz=k.get('puruz', .46), sss=.2, renkA='renk'), deri_renk(k))
     gozler(s, b, k.get('gozsuz', ()))
     kas_kirpikler(s, b, k.get('gozsuz', ()))
@@ -58,15 +50,23 @@ def orla(kp):
     teller('topuz', L, .0068, m, b)
     teller('kacak', tara(F, s.yuzey(60, lambda v: (np.abs(v[:, 0]) > .5) & (v[:, 2] > .25) & (v[:, 2] < .6) & (v[:, 1] < -.2) & sart(v), 4), lambda p, t: np.c_[p[:, 0] * .25, -.1 + 0 * p[:, 0], -1 + 0 * p[:, 0]], .7, 16, .06, .5, dag=.2, tohum=4, tut=.4), .0042, m, b); halka('bag', (0, .58, 1.06), .14, .032, mat('bag', '#b8431c', puruz=.7), b)
     pr, dm, cam = mat('pirinc', '#b08040', 1, .3, kir=.6), mat('deri2', '#33211a', puruz=.6, cizik=30), mat('cam', '#ff9a3c', puruz=.08, kat=1, isik=.55)
-    for q in (1, -1):
-        c = Vector(s.on(q * .25, .62)) + Vector((0, -.05, 0)); d = Vector((q * .2, -1, .5)).normalized(); silindir('g', c - d * .14, c + d * .08, .205, dm, b); silindir('g2', c + d * .06, c + d * .14, .195, pr, b, .02); silindir('c', c + d * .13, c + d * .148, .15, cam, b, .008)
-        for j in range(6): a = j * 1.047; u = d.orthogonal().normalized(); w = d.cross(u); top(c + d * .142 + (u * math.cos(a) + w * math.sin(a)) * .172, .012, pr, b)
-    k0 = s.on(0, .64); silindir('kopru', (-.08, k0[1] - .06, .66), (.08, k0[1] - .06, .66), .03, pr, b)
-    kemer(s, b, dm, .52, .1, .07)
+    gozluk(s, b, pr, dm, cam)
     tu = mat('tulum', '#a8481c', puruz=.8, kir=.6, cizik=40); sekil('atlet', ust_(s, .035, .6), mat('atlet', '#4c4a45', puruz=.9, cizik=60), **GK); sekil('govde', ust_(s, .1, .66, .09, acik=.34, derin=.3), tu, **GK); sekil('yaka', yaka_(s, -2.05, -1.32, .7, .84, .045, .24), tu, **YK)
     gr = mat('gri', '#4b4f52', .8, .4, kir=.5)
     for q in (1, -1): boru(aski_(s, q * .84, .17), .05, gr if q > 0 else dm)
     c = cep(s, .77, -2.45, .16); silindir('toka', tuple(c + A([0, .03, 0])), tuple(c - A([0, .08, 0])), .095, pr); return b, '#ff9a50', '#3c6fa0', '#2a1710'
+def gozluk(s, b, pr, dm, cam):
+    """Alına kaldırılmış kaynakçı gözlüğü ve kayışı."""
+    for q in (1, -1):
+        c = Vector(s.on(q * .25, .62)) + Vector((0, -.05, 0)); d = Vector((q * .2, -1, .5)).normalized(); silindir('g', c - d * .14, c + d * .08, .205, dm, b); silindir('g2', c + d * .06, c + d * .14, .195, pr, b, .02); silindir('c', c + d * .13, c + d * .148, .15, cam, b, .008)
+        for j in range(6): a = j * 1.047; u = d.orthogonal().normalized(); w = d.cross(u); top(c + d * .142 + (u * math.cos(a) + w * math.sin(a)) * .172, .012, pr, b)
+    k0 = s.on(0, .64); silindir('kopru', (-.08, k0[1] - .06, .66), (.08, k0[1] - .06, .66), .03, pr, b); kemer(s, b, dm, .52, .1, .07)
+def kulaklik(s, b, be, me, ca):
+    """Tepeden geçen bant, iki kulaklık ve ağza uzanan mikrofon."""
+    e = s.kulak_yer; X = e[0] + .1; tz = s.v[:, 2].max() + .13
+    for q in (1, -1): silindir('kulak', (q * (X - .08), e[1], e[2]), (q * (X + .06), e[1], e[2]), .2, be, b, .03); silindir('k2', (q * (X + .055), e[1], e[2]), (q * (X + .075), e[1], e[2]), .12, me, b); halka('k3', (q * (X + .075), e[1], e[2]), .095, .01, ca, b, (0, 1.57, 0))
+    a_ = s.on(s.agiz_en + .1, s.agiz[2] - .02); boru([(X, e[1] - .1, e[2] - .08), (X - .1, -.45, -.35), (a_[0] + .2, a_[1] + .02, a_[2] + .06), (a_[0], a_[1] - .1, a_[2])], .016, me, b); top((a_[0] - .01, a_[1] - .11, a_[2]), .032, mat('mik', '#15181b', puruz=.7), b)
+    boru([(X, e[1], e[2] + .1), (X - .02, e[1], .45), (.62, e[1], .98), (0, e[1], tz + .05), (-.62, e[1], .98), (-X + .02, e[1], .45), (-X, e[1], e[2] + .1)], .032, be, b)
 def kemer(s, b, m, z, eg_, kal):
     """Başı saran kayış, kafanın gerçek çevresini izler."""
     P = []
@@ -76,19 +76,17 @@ def kemer(s, b, m, z, eg_, kal):
     P = A(P); n = len(P); d = P - P.mean(0); d[:, 2] = 0; d /= np.linalg.norm(d, axis=1, keepdims=True)
     K_ = [(-.012, -kal), (.022, -kal), (.022, kal), (-.012, kal)]; V = np.concatenate([P + d * r + A([0, 0, h]) for r, h in K_]); f = [[i + n * j, (i + 1) % n + n * j, (i + 1) % n + n * ((j + 1) % 4), i + n * ((j + 1) % 4)] for i in range(n) for j in range(4)]
     o = ag('kayis', V, f, m, None, b); w = o.modifiers.new('b', 'BEVEL'); w.width = .01; w.segments = 2; return o
-def kaeli(kp):
+def kaeli(kp, **ek):
     k = dict(erkek=.12, yasli=.0, kasli=.45, kilo=.42, ten='#c98f70', dudakR='#b06a5c', dudakG=.75, iris='#2fa7b0', kasR='#1c1a22', kasK=.55, cil=1, kirpik=1.3, halkaG=.3, kol=42,
-             koken=dict(caucasian=.6, asian=.4), ayar={'eyes/eye-scale-incr': .25, 'chin/chin-width-decr': .25, 'nose/nose-scale-horiz-decr': .15, 'head/head-oval': .4, 'mouth/mouth-lowerlip-volume-incr': .2}, ifade={'mouth-corner-puller': .3})
+             koken=dict(caucasian=.6, asian=.4), ayar={'eyes/eye-scale-incr': .25, 'chin/chin-width-decr': .25, 'nose/nose-scale-horiz-decr': .15, 'head/head-oval': .4, 'mouth/mouth-lowerlip-volume-incr': .2}, ifade={'mouth-corner-puller': .3}); k.update(ek)
     s, b = bas(k, kp); F = s.F; m = sac_mat('#16323c', .28, .5)
     sart = lambda v: (v[:, 2] > .5 + np.clip(-v[:, 1], 0, 1) * .36 - .95 * np.clip(v[:, 1] + .3, 0, .85)) & (v[:, 2] > -.4) & (np.abs(v[:, 0]) < .76)
     def yon(p, t): q = np.where(p[:, 0] > -.2 + .012 * np.sin(p[:, 1] * 31 + p[:, 2] * 57), 1., -1.); return np.c_[q * (1.0 if t < .35 else .02), np.where(p[:, 1] < -.2, .05 + .3 * t, .15), np.full(len(p), .1 - 1.6 * t)]
     teller('sac', tara(F, s.yuzey(9500, sart), yon, 1.45, 24, .12, .8, dag=.09, tut=.85), .0062, m, b)
-    be, ca, me = mat('beyaz', '#d9dcd8', 0, .35, kir=.18), mat('cizgi', '#39e0d8', isik=5), mat('metal', '#59636b', .9, .3); e = s.kulak_yer; X = e[0] + .1
-    for q in (1, -1): silindir('kulak', (q * (X - .08), e[1], e[2]), (q * (X + .06), e[1], e[2]), .2, be, b, .03); silindir('k2', (q * (X + .055), e[1], e[2]), (q * (X + .075), e[1], e[2]), .12, me, b); halka('k3', (q * (X + .075), e[1], e[2]), .095, .01, ca, b, (0, 1.57, 0))
-    a_ = s.on(s.agiz_en + .1, s.agiz[2] - .02); boru([(X, e[1] - .1, e[2] - .08), (X - .1, -.45, -.35), (a_[0] + .2, a_[1] + .02, a_[2] + .06), (a_[0], a_[1] - .1, a_[2])], .016, me, b); top((a_[0] - .01, a_[1] - .11, a_[2]), .032, mat('mik', '#15181b', puruz=.7), b)
-    tz = 1.11 + .13; boru([(q * (X + .0), e[1], e[2] + .1) if i == 0 else p for q in (1,) for i, p in enumerate([None, (X - .02, e[1], .45), (.62, e[1], .98), (0, e[1], tz + .05), (-.62, e[1], .98), (-X + .02, e[1], .45), (-X, e[1], e[2] + .1)])], .032, be, b)
-    sekil('ic', ust_(s, .035, .5), mat('ic', '#15262b', puruz=.7), **GK); sekil('govde', ust_(s, .075, .58, .06), mat('takim', '#1d5560', puruz=.62, cizik=55, kir=.3), **GK)
-    U = ust_(s, .13, .62, .09); sekil('omuz', lambda P: np.maximum(U(P), .46 - np.abs(P[..., 0]) + .3 * (P[..., 2] + 2)), be, **GK); sekil('yaka', yaka_(s, -2.05, -1.22, .64, .74, .045, .13), be, **YK)
+    be, ca, me = mat('beyaz', '#d9dcd8', 0, .35, kir=.18), mat('cizgi', '#39e0d8', isik=5), mat('metal', '#59636b', .9, .3)
+    kulaklik(s, b, be, me, ca)
+    kaeli.son = s; govde_ = lambda f: (lambda P: np.maximum(f(P), np.maximum(np.abs(P[..., 0]) - 1.6, -1.45 - P[..., 1]))) if s.el else f; sekil('ic', govde_(ust_(s, .035, .5)), mat('ic', '#15262b', puruz=.7), **s.izg); sekil('govde', govde_(ust_(s, .075, .58, .06)), mat('takim', '#1d5560', puruz=.62, cizik=55, kir=.3), **s.izg)
+    U = ust_(s, .13, .62, .09); sekil('omuz', lambda P: np.maximum(np.maximum(U(P), s.elde(P, .1)), np.maximum(.46 + .3 * (P[..., 2] + 2), .15) - np.where((P[..., 1] < .2) & (P[..., 1] > -1.6), np.abs(P[..., 0]), 9)), be, **s.izg); sekil('yaka', yaka_(s, -2.05, -1.22, .64, .74, .045, .13), be, **YK)
     for q in (1, -1): boru([tuple(cep(s, q * x, z, .1)) for x, z in ((.16, -3.1), (.18, -2.4), (.22, -1.95), (.25, -1.78))], .014, ca)
     c = cep(s, .72, -2.45, .14); silindir('rozet', tuple(c + A([0, .04, 0])), tuple(c - A([0, .03, 0])), .07, ca); return b, '#8fe8ff', '#ff8a5c', '#0c2329'
 def dravik(kp):
@@ -157,15 +155,11 @@ def bos(): o = bpy.data.objects.new('kafa', None); bpy.context.collection.object
 def isik(c, h, g, boy, r): l = bpy.data.lights.new('i', 'AREA'); l.energy = g; l.size = boy; l.color = lin(r)[:3]; o = bpy.data.objects.new('i', l); o.location = c; o.rotation_euler = (Vector(h) - Vector(c)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o)
 def ciz(ad, kp):
     bpy.ops.wm.read_factory_settings(use_empty=True); f, don, eg, yat = KISI[ad]; b, ana, kenar, zemin = f(kp); s = bpy.context.scene
-    if 'insan' in b: cevir(b, eg, yat, don)
-    else:
-        b.rotation_euler = (eg, yat, don)
-        for o in list(bpy.context.collection.objects):
-            if o.parent is None and o is not b: o.location.z += .24
+    cevir(b, eg, yat, don)
     H = (0, -.3, -.28)
     yon = 1 if don < 0 else -1; isik((-2.6 * yon, -4.2, 2.6), H, 290, 1.9, '#fff0e0'); isik((3.4 * yon, -2.4, .2), H, 38, 3, ana); isik((2.6 * yon, 2.4, 1.6), H, 330, 1.2, kenar); isik((-3 * yon, 2.2, .6), H, 150, 1.4, ana); isik((0, -3, -3), H, 14, 2, '#9ab0d0')
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#39424f'); w.node_tree.nodes['Background'].inputs[1].default_value = .22
-    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); o.location = (0, -9.2, .12 + UST.get(ad, 0)); o.rotation_euler = (Vector((0, 0, -.42 + UST.get(ad, 0))) - o.location).to_track_quat('-Z', 'Y').to_euler(); c.lens = 96 if 'insan' in b else 102; bpy.context.collection.objects.link(o); s.camera = o
+    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); o.location = (0, -9.2, .12 + UST.get(ad, 0)); o.rotation_euler = (Vector((0, 0, -.42 + UST.get(ad, 0))) - o.location).to_track_quat('-Z', 'Y').to_euler(); c.lens = 96; bpy.context.collection.objects.link(o); s.camera = o
     s.view_settings.exposure = .55; ham = CIK / f'{ad}{"_k" if kp else ""}'; I, z, n, al = cizim.cek(ham, BOY * 2, BOY * 2, ORN)
     # resim çizime döner, arkasına karakterin kendi renginde boyanmış bir ışık gelir
     k = A(lin(zemin)[:3]) ** .45; ac = A(lin(FON.get(ad, kenar))[:3]) ** .45; g = ac @ A([.3, .59, .11]); ac = np.clip((g + (ac - g) * .72) * .8, 0, 1)
