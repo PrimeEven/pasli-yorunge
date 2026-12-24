@@ -40,7 +40,7 @@ function dunyaTemizle() { Sahne.dunyaRengi(!!D.temiz); }
 // ---- Ayarlar ----
 const AYARK = 'pasli-yorunge-ayar', ayar = Object.assign({ ses: 70, muzik: 60, grafik: 'oto', kamera: 1 }, (() => { try { return JSON.parse(localStorage.getItem(AYARK)); } catch { return null; } })());
 function ayarUygula(kaydetme) {
-  Ses.duzey(ayar.ses / 100, ayar.muzik / 100); Sahne.kalite(ayar.grafik); for (const k of ['ses', 'muzik']) $(k + 'A').value = ayar[k];
+  Ses.duzey(ayar.ses / 100, ayar.muzik / 100); Sahne.kalite(ayar.grafik); for (const k of ['ses', 'muzik']) { $(k + 'A').value = ayar[k]; $(k + 'A').style.setProperty('--v', ayar[k] + '%'); }
   for (const b of document.querySelectorAll('[data-ayar]')) { const [k, v] = b.dataset.ayar.split('.'); b.setAttribute('aria-pressed', String(ayar[k]) == v.replace(',', '.')); }
   if (!kaydetme) try { localStorage.setItem(AYARK, JSON.stringify(ayar)); } catch {}
 }
