@@ -86,3 +86,11 @@ python3 ses/hazirla.py ses/ham
 ```
 
 3D çizim için [three.js](https://threejs.org) (MIT), kıtalar için [Natural Earth](https://www.naturalearthdata.com) verisi, metal yüzeyler için [Poly Haven](https://polyhaven.com) dokuları (CC0), sesler için [Kenney](https://kenney.nl) kayıtları (CC0) kullanıldı.
+
+## Gerçek bilgisayarda denemek
+
+`araclar/oyna.mjs`, yayındaki oyunu ayrı bir Chrome profilinde açar, fare ve klavyeyle oynar, ekran görüntüsü alır, kare hızını yazar. Node 22 ya da üstü gerekir. Görüntüleri betiğin yanına kaydeder.
+
+```bash
+node araclar/oyna.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" 240 1600 1000
+```
