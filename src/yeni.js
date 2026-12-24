@@ -81,11 +81,19 @@ function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = g
 // ---- Kaçakçılık ----
 function kacakGun(dt) {
   const L = D.isler.filter(j => j.tur == 'kacak'); if (!L.length) { tara = 0; taraK = null; return; }
-  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 78 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 8 : 3.2) : -dt * .5), 0, 1); if (tara < 1) return;
+  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 100 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 7 : 2.6) : -dt * .5), 0, 1); if (tara < 1) return;
   const t = taraK.taraf, c = Math.round(L.reduce((a, j) => a + j.odul, 0) * .7); tara = 0; D.isler = D.isler.filter(j => j.tur != 'kacak'); bildir('Kaçak malı buldular ve el koydular.', 'kotu'); cezaEkle(c, t);
 }
 
 // ---- Korsan patronları ----
+// Uzun yolda haydutlar önünü keser. Kaçak yükün varsa iki kat sık gelirler. İlk pusu tek ve zayıftır.
+let pusuY = 0, pusuS = 0;
+function pusuGun(dt) {
+  if (!hizliYol || D.hedef < 6) return; const kacak = D.isler.some(j => j.tur == 'kacak'), ilk = !D.avlanan; pusuS ||= ilk && !D.pusu ? 700 : rast(5500, 9500) * (1 + D.gemi * .08); pusuY += Math.hypot(ben.vx, ben.vy) * dt * (kacak ? 2 : 1); if (pusuY < pusuS) return;
+  if (sakin() || bolge() || aureada() || uzak(yakinIst(), ben) < 620 || uzak(ben, SIGINAK) < 500 || gemiler.some(g => dusman(g, ben) && uzak(g, ben) < 400)) return; pusuY = pusuS = 0; D.pusu = 1;
+  const a = Math.atan2(ben.vy, ben.vx), n = ilk ? 1 : 1 + (kacak && Math.random() < .55) + (D.gemi > 2 && Math.random() < .5);
+  for (let k = 0; k < n; k++) { const u = a + (k - (n - 1) / 2) * .16, x = ben.x + Math.cos(u) * 300, y = ben.y + Math.sin(u) * 300; gemiler.push(ilk ? gemiEkle('haydut', TIPLER.haydut[0], x, y, a + Math.PI) : belali('haydut', seviyeTip('haydut'), x, y, a + Math.PI)); }
+}
 const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
 function bolgeBuyuk(b) {
   const n = b.sev, uygun = () => { for (let i = 0; i < 12; i++) { const a = rast(0, TAU), r = b.r * rast(.45, .8), p = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r }; if (uzak(p, ben) > 330 && uzak(p, ben) < 900) return p; } };

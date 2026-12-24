@@ -4413,7 +4413,7 @@ const GEZEGENLER = [
 
 const ISTASYONLAR = [
   { id: 'dunya', ad: 'Yörünge 7', yer: 'Dünya', x: 105, y: 38, m: 'ist_eski', gemi: 4, not: 'Aşağıda nefes alınmıyor. Kalan herkes burada iş arıyor.',
-    k: { su: 1.8, gida: 1.7, hurda: .6, cevher: 1.2, yakit: 1.1, ilac: 1.6, elek: .95, silah: 1.1, luks: 1.05, eser: .55 } },
+    k: { su: 1.8, gida: 1.7, hurda: .6, cevher: 1.2, yakit: 1.1, ilac: 1.6, elek: .95, silah: 1.1, luks: 1.05, eser: .75 } },
   { id: 'ay', ad: 'Tycho Kulesi', yer: 'Ay', x: 700, y: 470, m: 'ist_kule', gemi: 4, not: 'Maden kasabası. Toz her yere giriyor.',
     k: { su: 1.35, gida: 1.25, hurda: 1.35, cevher: .68, yakit: .8, ilac: 1.1, elek: 1.15, silah: 1, luks: 1, eser: .95 } },
   { id: 'mars', ad: 'Olympus Rıhtımı', yer: 'Mars', x: -1805, y: 1545, m: 'ist_halka', gemi: 6, not: 'Seralar ve dökümhaneler. Mars kendi kendine yetiyor.',
@@ -4566,7 +4566,7 @@ GEZEGENLER.push(
 ISTASYONLAR.push(
   { id: 'kacak', ad: 'Konteyner Limanı', yer: 'Zifir', x: 615, y: -4300, m: 'ist_kacak', gemi: 6, kara: 1, not: 'Yasak olan her şey burada açıkta satılır.', k: { su: 1.3, gida: 1.25, hurda: 1.2, cevher: 1.05, yakit: 1.05, ilac: 1.7, elek: .8, silah: .6, luks: .55, eser: .7, altin: .8, kristal: .85 } },
   { id: 'korsan', ad: 'Kancalı Kale', yer: 'Skarn', x: 4820, y: 3110, m: 'ist_korsan', gemi: 7, kara: 1, not: 'Kapı herkese açık. Çıkarken arkanı kolla.', k: { su: 1.5, gida: 1.6, hurda: .7, cevher: 1.1, yakit: 1.25, ilac: 1.6, elek: 1, silah: .75, luks: .65, eser: .85, altin: .95, kristal: .95 } },
-  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.9, altin: 1.6, kristal: .55 } });
+  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.45, altin: 1.6, kristal: .55 } });
 Object.assign(SAHIP0, { kacak: 'mafya', korsan: 'korsan', uzayli: 'uzayli' }); Object.assign(IST_CAN, { kacak: 40000, korsan: 38000, uzayli: 90000 });
 Object.assign(DUKKAN, { kacak: ['Kumarhane', 65000], korsan: ['Meyhane', 50000], uzayli: ['Kristal bahçesi', 110000] });
 const PERK_FIYAT = { gaz: 5000, hayalet: 12000, zirh: 14000, tamir: 16000, namlu: 20000, zaman: 24000, oc: 32000, emp: 38000, duvar: 45000, yaylim: 60000 };
@@ -5626,7 +5626,7 @@ function benKur(x, y, a = 0) {
   if (ben) gemiSil(ben); const s = gemim();
   ben = gemiEkle('ben', s, x, y, a, { z: 0, silah: s.silahO, boya: akt().boya, alev: akt().alev, ozel: akt().ozel }); ben.silahlar = silahListe(akt()); ben.hc = s.hc; filoKur(); dronKur(); ben.ben = true; ben.govde = sinirla(D.govde || s.govde, 1, s.govde); isi = 0; kilitli = false; enerji = 1; hizliYol = 0;
 }
-const seviyeTip = (t, ust = D.gemi + (Math.random() < .12 ? 2 : 0)) => { const L = TIPLER[t].filter(q => q.sv <= ust); return Math.random() < .55 ? L[L.length - 1] : sec(L.slice(-3)); };
+const seviyeTip = (t, ust = D.gemi + (D.zaman > 240 && Math.random() < .12 ? 2 : 0)) => { const L = TIPLER[t].filter(q => q.sv <= ust); return Math.random() < .55 ? L[L.length - 1] : sec(L.slice(-3)); };
 
 // ---- Kim kime düşman ----
 const KANUNSUZ = { korsan: 1, haydut: 1 }, siginakta = () => ben && uzak(ben, SIGINAK) < 170;
@@ -5853,7 +5853,7 @@ function kurallar(dt) {
   sinirGun(i);
 }
 function ucusKare(dt) {
-  sure += dt; D.zaman += dt; haydutT -= dt; askerT -= dt; dogurT -= dt; kayitT += dt; if (dogurT <= 0) { dogurT = .7; dogur(); } if (kayitT > 8) { kayitT = 0; kaydet(); }
+  sure += dt; D.zaman += dt; haydutT -= dt; askerT -= dt; dogurT -= dt; kayitT += dt; if (dogurT <= 0) { dogurT = .7; dogur(); } pusuGun(dt); if (kayitT > 8) { kayitT = 0; kaydet(); }
   if (durum == 'ucus') benGun(dt); else { ben.vx *= 1 - dt; ben.vy *= 1 - dt; }
   hakDagit(dt); dunyaOlay(dt); if (durum == 'ucus') baskinGun(dt); const agir_ = perkVar('zaman'); for (const g of gemiler) { const dt_ = agir_ && uzak(g, ben) < 320 && banaDusman(g) ? dt * .4 : dt; yz(g, dt_); if (!g.yok) { gemiCiz(g, dt_); if (!g.dost && uzak(g, ben) > 1250) gemiSil(g); } } if (!ben.yok) gemiCiz(ben, dt); dronGun(dt); mermiGun(dt); sandikGun(dt); if (durum == 'ucus') kurallar(dt);
 }
@@ -5881,7 +5881,7 @@ function ayril() { kaydet(); { const { x, y, a } = ben; benKur(x, y, a); } ben.v
 // ---- Fiyatlar ----
 // yon: alırken biriken zam, satarken biriken indirim geçerli. Aynı yerde al-sat yaparak para kazanılmasın.
 function fiyat(i, mal, yon = 1) { const tohum = (i.x * 7 + Object.keys(MALLAR).indexOf(mal) * 991) % 97, dal = 1 + .09 * Math.sin(D.zaman / 140 + tohum); const o = D.oynat[i.id + mal]; let e = 1; if (o) { e = 1 + o.k * Math.exp(-(D.zaman - o.t) / 260); } e = yon > 0 ? Math.max(1, e) : Math.min(1, e); return Math.max(2, Math.round(MALLAR[mal].baz * i.k[mal] * dal * e)); }
-function oynat(i, mal, n) { const k = i.id + mal, o = D.oynat[k], e = o ? o.k * Math.exp(-(D.zaman - o.t) / 260) : 0; D.oynat[k] = { k: sinirla(e + n * .0035, -.45, .8), t: D.zaman }; }
+function oynat(i, mal, n) { const k = i.id + mal, o = D.oynat[k], e = o ? o.k * Math.exp(-(D.zaman - o.t) / 260) : 0; D.oynat[k] = { k: sinirla(e + n * .0035 * (1 + MALLAR[mal].baz / 170), -.45, .8), t: D.zaman }; }
 const satis = (i, mal) => Math.max(1, Math.floor(fiyat(i, mal, -1) * .94));
 
 // ---- Durum geçişleri ----
@@ -6004,7 +6004,8 @@ const uret = {};
 function ilan(i, tur, sn, f) { const k = tur + i.id, b = Math.floor(D.zaman / sn); if (uret[k]?.b !== b) uret[k] = { b, L: f() }; return uret[k].L; }
 const adaylar = i => ilan(i, 'ekip', 300, (_, y0 = Math.random() * 10 | 0) => Array.from({ length: 5 }, (_, n) => { const rol = n == 0 ? 'pilot' : sec(Object.keys(ROL)), sv = 1 + Math.floor(Math.pow(Math.random(), 1.7) * 5); return { ad: `${sec(ISIMLER)} ${sec('ABCDEGHKLMNPQRSTUVWXYZ'.split(''))}.`, rol, sv, y: (y0 + n * 3) % 10, f: Math.round(550 * Math.pow(sv, 1.9) * ROL[rol].f / 10) * 10 }; }));
 const mesSv = m => Math.floor(Math.sqrt((D.meslek[m] || 0) / 2)), mesKat = m => 1 + mesSv(m) * .08; function mesArt(m, n = 1) { const e = mesSv(m); D.meslek[m] = (D.meslek[m] || 0) + n; if (mesSv(m) > e) bildir(`${{ maden: 'Madencilik', kurye: 'Kuryelik', yolcu: 'Yolcu taşıma', kacak: 'Kaçakçılık' }[m]} seviyen ${mesSv(m)} oldu.`, 'iyi'); }
-const isler = i => ilan(i, 'is', 200, () => { const O = ISTASYONLAR.filter(q => q !== i && !q.kara && (!q.vip || D.vip)); return Array.from({ length: 6 }, (_, n) => { const h = sec(O), d = uzak(i, h); if (i.kara ? n < 4 : n == 0) return { tur: 'kacak', ad: sec(KACAK), yer: 2 + (Math.random() * 4 | 0), hedef: h.id, odul: Math.round((550 + d * .36) * rast(.85, 1.35)) }; if (n % 2) { const kisi = 1 + Math.floor(Math.random() * Math.max(3, gemim().koltuk)); return { tur: 'yolcu', kisi, hedef: h.id, odul: Math.round(kisi * (45 + d * .02) * rast(.85, 1.25)) }; } return { tur: 'kurye', ad: sec(PAKET), yer: 1 + (Math.random() * 3 | 0), hedef: h.id, sn: Math.round(50 + d / 45), odul: Math.round((130 + d * .085) * rast(.85, 1.35)) }; }); });
+const isKat = () => [1, 1.5, 2.2, 3.2, 4.6, 6.5, 9, 12, 15, 20][D.gemi]; // büyük gemiye büyük iş verilir
+const isler = i => ilan(i, 'is', 200, () => { const O = ISTASYONLAR.filter(q => q !== i && !q.kara && (!q.vip || D.vip)); return Array.from({ length: 6 }, (_, n) => { const h = sec(O), d = uzak(i, h); if (i.kara ? n < 4 : n == 0) return { tur: 'kacak', ad: sec(KACAK), yer: 2 + (Math.random() * 4 | 0), hedef: h.id, odul: Math.round((150 + d * .11) * isKat() * rast(.85, 1.35)) }; if (n % 2) { const kisi = 1 + Math.floor(Math.random() * Math.max(3, gemim().koltuk)); return { tur: 'yolcu', kisi, hedef: h.id, odul: Math.round(kisi * (16 + d * .009) * isKat() * rast(.85, 1.25)) }; } return { tur: 'kurye', ad: sec(PAKET), yer: 1 + (Math.random() * 3 | 0), hedef: h.id, sn: Math.round(50 + d / 45), odul: Math.round((55 + d * .032) * isKat() * rast(.85, 1.35)) }; }); });
 const koltukDolu = () => D.isler.reduce((a, j) => a + (j.kisi || 0), 0);
 function isTeslim(i) { for (const j of D.isler.filter(j => j.hedef == i.id)) { const m = j.tur, p = Math.round(j.odul * mesKat(m) * (1 - (j.korku || 0))); D.kredi += p; D.say.teslim = (D.say.teslim || 0) + 1; mesArt(m, m == 'yolcu' ? Math.ceil(j.kisi / 3) : 1); setTimeout(() => bildir(m == 'yolcu' ? `Yolcular indi. ${para(p)} kredi aldın.` : m == 'kacak' ? `${j.ad} alıcısını buldu. ${para(p)} kredi aldın.` : `${j.ad} teslim edildi. ${para(p)} kredi aldın.`, 'iyi'), 50); } D.isler = D.isler.filter(j => j.hedef != i.id); }
 function isGun(dt) { for (const j of D.isler) if (j.sn) { j.sn -= dt; if (j.sn <= 0) { j.bitti = 1; bildir(`${j.ad} için süre doldu, iş iptal.`, 'kotu'); } } if (D.isler.some(j => j.bitti)) D.isler = D.isler.filter(j => !j.bitti); }
@@ -6136,11 +6137,19 @@ function yasakGordu(w) { if (!w.yasak || sure - yasakT < 15) return; const g = g
 // ---- Kaçakçılık ----
 function kacakGun(dt) {
   const L = D.isler.filter(j => j.tur == 'kacak'); if (!L.length) { tara = 0; taraK = null; return; }
-  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 78 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 8 : 3.2) : -dt * .5), 0, 1); if (tara < 1) return;
+  taraK = perkVar('hayalet') || siginakta() ? null : gemiler.find(g => FRAK[g.taraf] && g.taraf != D.frak && g.olcek > .6 && uzak(g, ben) < 100 + g.r) || null; tara = sinirla(tara + (taraK ? dt / (D.bolme ? 7 : 2.6) : -dt * .5), 0, 1); if (tara < 1) return;
   const t = taraK.taraf, c = Math.round(L.reduce((a, j) => a + j.odul, 0) * .7); tara = 0; D.isler = D.isler.filter(j => j.tur != 'kacak'); bildir('Kaçak malı buldular ve el koydular.', 'kotu'); cezaEkle(c, t);
 }
 
 // ---- Korsan patronları ----
+// Uzun yolda haydutlar önünü keser. Kaçak yükün varsa iki kat sık gelirler. İlk pusu tek ve zayıftır.
+let pusuY = 0, pusuS = 0;
+function pusuGun(dt) {
+  if (!hizliYol || D.hedef < 6) return; const kacak = D.isler.some(j => j.tur == 'kacak'), ilk = !D.avlanan; pusuS ||= ilk && !D.pusu ? 700 : rast(5500, 9500) * (1 + D.gemi * .08); pusuY += Math.hypot(ben.vx, ben.vy) * dt * (kacak ? 2 : 1); if (pusuY < pusuS) return;
+  if (sakin() || bolge() || aureada() || uzak(yakinIst(), ben) < 620 || uzak(ben, SIGINAK) < 500 || gemiler.some(g => dusman(g, ben) && uzak(g, ben) < 400)) return; pusuY = pusuS = 0; D.pusu = 1;
+  const a = Math.atan2(ben.vy, ben.vx), n = ilk ? 1 : 1 + (kacak && Math.random() < .55) + (D.gemi > 2 && Math.random() < .5);
+  for (let k = 0; k < n; k++) { const u = a + (k - (n - 1) / 2) * .16, x = ben.x + Math.cos(u) * 300, y = ben.y + Math.sin(u) * 300; gemiler.push(ilk ? gemiEkle('haydut', TIPLER.haydut[0], x, y, a + Math.PI) : belali('haydut', seviyeTip('haydut'), x, y, a + Math.PI)); }
+}
 const patronVar = n => D.zaman - (D.patron[n] ?? -1e9) > 1200;
 function bolgeBuyuk(b) {
   const n = b.sev, uygun = () => { for (let i = 0; i < 12; i++) { const a = rast(0, TAU), r = b.r * rast(.45, .8), p = { x: b.x + Math.cos(a) * r, y: b.y + Math.sin(a) * r }; if (uzak(p, ben) > 330 && uzak(p, ben) < 900) return p; } };
@@ -6680,7 +6689,7 @@ const Arayuz = (() => {
   function isler_() {
     const L = isler(liman), dolu = koltukDolu(), kol = gemim().koltuk; const sat = (j, n, al) => `<div class="mal isl"><div class="mad r">${j.tur == 'yolcu' ? yuzImg({ ad: j.hedef + j.kisi + j.odul }) : malImg(j.tur == 'kacak' ? 'silah' : 'gida')}<b>${j.tur == 'yolcu' ? `${j.kisi} yolcu` : j.ad}</b><small>${yerAd(j.hedef)}${j.sn ? `, süre ${sureY(j.sn)}` : ''}${j.yer ? `, ${j.yer} birim yer kaplar` : ''}</small></div><div class="mf"><b>${para(j.odul * mesKat(j.tur) * (1 - (j.korku || 0)))}</b><small>kredi</small></div>${al ? `<button data-isal="${n}" ${kapali(D.isler.length < 4 && (j.kisi ? dolu + j.kisi <= kol : bosYer() >= j.yer))}>Kabul et</button>` : `<button class="ikinci" data-isbirak="${n}">Vazgeç</button>`}</div>`;
     const kac2 = L.map((j, n) => j.tur == 'kacak' ? sat(j, n, 1) : '').join('');
-    return `${D.isler.length ? `<h3 class="ara">Aktif işlerin</h3>${D.isler.map((j, n) => sat(j, n)).join('')}` : ''}${kac2 ? `<h3 class="ara">Kaçak işler <small>Askerlerin yanından geçme, gemini tararlar.</small></h3>${kac2}` : ''}<h3 class="ara">Yolcular <small>${dolu} / ${kol} koltuk dolu. Hasar alırsan ödeme düşer.</small></h3>${L.map((j, n) => j.tur == 'yolcu' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen yolcu yok. Başka bir istasyona uğra.</p>'}<h3 class="ara">Kurye paketleri</h3>${L.map((j, n) => j.tur == 'kurye' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen paket yok. Başka bir istasyona uğra.</p>'}
+    return `${D.isler.length ? `<h3 class="ara">Aktif işlerin</h3>${D.isler.map((j, n) => sat(j, n)).join('')}` : ''}${kac2 ? `<h3 class="ara">Kaçak işler <small>Askerlerin yanından geçme, gemini tararlar. Haydutlar da yolunu daha sık keser.</small></h3>${kac2}` : ''}<h3 class="ara">Yolcular <small>${dolu} / ${kol} koltuk dolu. Hasar alırsan ödeme düşer.</small></h3>${L.map((j, n) => j.tur == 'yolcu' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen yolcu yok. Başka bir istasyona uğra.</p>'}<h3 class="ara">Kurye paketleri</h3>${L.map((j, n) => j.tur == 'kurye' ? sat(j, n, 1) : '').join('') || '<p class="bos">Bekleyen paket yok. Başka bir istasyona uğra.</p>'}
     <h3 class="ara">Mesleklerin</h3><div class="kasa uc">${[['maden', 'Madencilik'], ['kurye', 'Kuryelik'], ['yolcu', 'Yolcu taşıma'], ['kacak', 'Kaçakçılık']].map(([k, a]) => `<div><small>${a}</small><b>Seviye ${mesSv(k)}</b><small>+%${Math.round(mesKat(k) * 100 - 100)} kazanç</small></div>`).join('')}</div><p class="dipnot">Maden için Ay Kuşağı ya da Buz Halkası'na git. Kayaları vurup parçaladıkça maden çıkar.</p>`;
   }
   const gelF = (f, k) => Math.round((400 + GEMILER[f.g].fiyat * .045) * Math.pow((f.gel[k] || 0) + 1, 1.5) / 10) * 10;

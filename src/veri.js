@@ -108,7 +108,7 @@ const GEZEGENLER = [
 
 const ISTASYONLAR = [
   { id: 'dunya', ad: 'Yörünge 7', yer: 'Dünya', x: 105, y: 38, m: 'ist_eski', gemi: 4, not: 'Aşağıda nefes alınmıyor. Kalan herkes burada iş arıyor.',
-    k: { su: 1.8, gida: 1.7, hurda: .6, cevher: 1.2, yakit: 1.1, ilac: 1.6, elek: .95, silah: 1.1, luks: 1.05, eser: .55 } },
+    k: { su: 1.8, gida: 1.7, hurda: .6, cevher: 1.2, yakit: 1.1, ilac: 1.6, elek: .95, silah: 1.1, luks: 1.05, eser: .75 } },
   { id: 'ay', ad: 'Tycho Kulesi', yer: 'Ay', x: 700, y: 470, m: 'ist_kule', gemi: 4, not: 'Maden kasabası. Toz her yere giriyor.',
     k: { su: 1.35, gida: 1.25, hurda: 1.35, cevher: .68, yakit: .8, ilac: 1.1, elek: 1.15, silah: 1, luks: 1, eser: .95 } },
   { id: 'mars', ad: 'Olympus Rıhtımı', yer: 'Mars', x: -1805, y: 1545, m: 'ist_halka', gemi: 6, not: 'Seralar ve dökümhaneler. Mars kendi kendine yetiyor.',
@@ -261,7 +261,7 @@ GEZEGENLER.push(
 ISTASYONLAR.push(
   { id: 'kacak', ad: 'Konteyner Limanı', yer: 'Zifir', x: 615, y: -4300, m: 'ist_kacak', gemi: 6, kara: 1, not: 'Yasak olan her şey burada açıkta satılır.', k: { su: 1.3, gida: 1.25, hurda: 1.2, cevher: 1.05, yakit: 1.05, ilac: 1.7, elek: .8, silah: .6, luks: .55, eser: .7, altin: .8, kristal: .85 } },
   { id: 'korsan', ad: 'Kancalı Kale', yer: 'Skarn', x: 4820, y: 3110, m: 'ist_korsan', gemi: 7, kara: 1, not: 'Kapı herkese açık. Çıkarken arkanı kolla.', k: { su: 1.5, gida: 1.6, hurda: .7, cevher: 1.1, yakit: 1.25, ilac: 1.6, elek: 1, silah: .75, luks: .65, eser: .85, altin: .95, kristal: .95 } },
-  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.9, altin: 1.6, kristal: .55 } });
+  { id: 'uzayli', ad: 'Sessiz Koza', yer: 'Vaelis', x: -4010, y: -1590, m: 'ist_uzayli', gemi: 6, baris: 1, not: 'Vael konuşmaz. Neyi istediklerini fiyatlardan anlarsın.', k: { su: 1.9, gida: .8, hurda: 1.5, cevher: 1.4, yakit: .7, ilac: .7, elek: 1.6, silah: .5, luks: 1.4, eser: 1.45, altin: 1.6, kristal: .55 } });
 Object.assign(SAHIP0, { kacak: 'mafya', korsan: 'korsan', uzayli: 'uzayli' }); Object.assign(IST_CAN, { kacak: 40000, korsan: 38000, uzayli: 90000 });
 Object.assign(DUKKAN, { kacak: ['Kumarhane', 65000], korsan: ['Meyhane', 50000], uzayli: ['Kristal bahçesi', 110000] });
 const PERK_FIYAT = { gaz: 5000, hayalet: 12000, zirh: 14000, tamir: 16000, namlu: 20000, zaman: 24000, oc: 32000, emp: 38000, duvar: 45000, yaylim: 60000 };
