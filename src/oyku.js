@@ -84,10 +84,10 @@ const GIRIS_L = [ // metin, dar ekranda resmin ortalanacağı yer
 let giris = null;
 function girisAc(bitince, dugme) { giris = { i: -1, bitince, dugme }; $('gResim').replaceChildren(); Arayuz.goster('giris'); girisIleri(); }
 function girisIleri() {
-  const g = giris; if (!g) return; if (++g.i >= GIRIS_L.length) return girisKapat(); const [m, x] = GIRIS_L[g.i], r = document.createElement('img'), no = g.i; r.alt = ''; r.src = GIRIS[no]; r.style.objectPosition = x + '% 50%'; if (no % 2) r.className = 'ters';
+  const g = giris; if (!g) return; if (++g.i >= GIRIS_L.length) return girisKapat(); const [m, x] = GIRIS_L[g.i], r = document.createElement('img'), no = g.i; r.alt = ''; r.style.objectPosition = x + '% 50%'; if (no % 2) r.className = 'ters';
   $('gMetin').textContent = m; $('gIleri').textContent = no == GIRIS_L.length - 1 ? g.dugme : 'Sonraki'; if (!document.body.classList.contains('dokun')) $('gIleri').focus({ preventScroll: true });
   // yeni çizim eskisinin üstünde yavaşça belirir, arada boş kare görünmez
-  r.decode().catch(() => 0).then(() => { if (giris !== g || g.i != no) return; $('gResim').append(r); r.getBoundingClientRect(); r.classList.add('acik'); setTimeout(() => { if (r.isConnected) while (r.previousSibling) r.previousSibling.remove(); }, 900); });
+  Yukle.gelince('giris-resim.js').then(() => { r.src = GIRIS[no]; return r.decode(); }).catch(() => 0).then(() => { if (giris !== g || g.i != no) return; $('gResim').append(r); r.getBoundingClientRect(); r.classList.add('acik'); setTimeout(() => { if (r.isConnected) while (r.previousSibling) r.previousSibling.remove(); }, 900); });
 }
 function girisKapat() { const g = giris; if (!g) return; giris = null; g.bitince(); $('gResim').replaceChildren(); }
 addEventListener('keydown', e => { if (giris && e.code == 'Escape') { e.preventDefault(); girisKapat(); } });
