@@ -18,7 +18,8 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | Sol tık, Boşluk | Ateş |
 | W A S D | Uçuş |
 | Sağ tık, R | Özel silah |
-| X, orta tık | Hedefe kilitlen |
+| X, orta tık | Hedefe kilitlen, basılı tutunca hedefe dön |
+| Tekerlek, + ve - | Yakınlaş, uzaklaş |
 | F | Özel yetenek |
 | G | İstasyonu kuşat |
 | Shift | Hızlan, kilitliyken hedefe git |
@@ -29,7 +30,7 @@ Oyun seni hedeflerle yönlendirir, son hedef Dünya'yı geri almak. Kaydın tara
 | C | Cezayı öde |
 | T | Teslim ol |
 
-Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar.
+Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar. İki parmakla yakınlaşıp uzaklaşırsın.
 
 ## Kodu değiştirmek
 
