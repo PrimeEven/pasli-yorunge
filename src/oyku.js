@@ -8,15 +8,15 @@ const haydutlar = (n, y, taraf = 'haydut') => Array.from({ length: n }, (_, i) =
 const rizaKur = y => { const t = { ad: 'Paslı Morrok', m: 'reis', govde: 300 + 230 * D.gemi, kalkan: 120 + 110 * D.gemi, hiz: 62, donus: 1.8, silah: 'plazma', taret: 1, odul: 0 }; return [gemiEkle('korsan', t, y.x + 30, y.y + 20, 2, { oyku: 1, olmez: 1, unvan: 'Paslı Morrok' }), ...haydutlar(2, y, 'korsan')]; };
 const OYKU = [
   { t: 'bekle', kos: () => D.hedef > 5 },
-  { t: 'konus', L: [['nazli', 'Yörünge 7 hurdalığından Nezra ben. Uçurduğun tenekeyi ben kaynakladım. Dağılmadığına göre iyi iş çıkarmışım.'], ['nazli', 'Üç gün önce buraya yakın bir mekik düştü. İçindeki kayıt Dünya\'nın havasıyla ilgiliymiş. Haydutlar enkazı sökmeden sen al.']],
+  { t: 'konus', L: [['nazli', 'Yörünge 7 hurdalığından Nezra ben. Benden topladığın parçalarla yaptığın o teneke gerçekten uçuyor demek. İyi iş çıkarmışsın.'], ['nazli', 'Üç gün önce buraya yakın bir mekik düştü. İçindeki kayıtta kankan Kaeli\'nin sesi varmış. Haydutlar enkazı sökmeden sen al.']],
     sec: [['Gidip alırım', 'tavir', 'iyi', [['nazli', 'Aferin. Yerini haritana işaretledim.']]], ['Karşılığında ne var?', 'tavir', 'para', [['nazli', 'Daha uçmadan pazarlık. Al sana üç yüz, gerisi iş bitince.']], () => odul_(300)]] },
   { t: 'git', yer: ENKAZ, r: 130, h: 'Düşen mekiği bul', i: 'Sarı oku izle.' },
   { t: 'vur', yer: ENKAZ, kur: y => haydutlar(D.gemi ? 3 : 2, y), h: 'Haydutları düşür', i: 'Enkazın başından ayrılmıyorlar.' },
   { t: 'git', yer: ENKAZ, r: 26, h: 'Kaydı al', i: 'Enkazın üstünden geç.' },
-  { t: 'konus', L: [['selin', '14. kayıt. Ben Kaeli Orrin. Filtre çalıştı. Tek bir odada, on dakika, ama çalıştı.'], ['selin', 'Dünya\'nın havası temizlenebilir. Aurea bunu duyarsa beni susturur. Bu kaydı bulan lütfen bana ulaşsın.'], ['nazli', 'Yaşıyor demek. Ordu da bu kayda iyi para verir, haberin olsun. Karar senin.']],
+  { t: 'konus', L: [['selin', '14. kayıt. Ben Kaeli Orrin. Filtre çalıştı. Tek bir odada, on dakika, ama çalıştı.'], ['selin', 'Dünya\'nın havası temizlenebilir. Aurea bunu duyarsa beni susturur. Kanka, bunu sen bulduysan çabuk yanıma gel.'], ['nazli', 'Yaşıyor demek. Ordu da bu kayda iyi para verir, haberin olsun. Karar senin.']],
     sec: [['Kaydı Kaeli\'ye götür', 'kayit', 'selin', [['nazli', 'Ben de öyle yapardım.']]], ['Kaydı orduya sat', 'kayit', 'ordu', [['arikan', 'Altı bin kredi hesabında. Bunu kimse bilmeyecek.'], ['nazli', 'Duydum ne yaptığını. Hiç değilse Kaeli\'yi uyar, artık ordu da peşinde.']], () => odul_(6000)]] },
   { t: 'yanas', yer: selinYer, h: 'Kaeli ile buluş', i: () => `${selinYer().ad} limanına yanaş.` },
-  { t: 'konus', L: () => [sc('kayit') == 'ordu' ? ['selin', 'Kaydı satmışsın. Yine de beni uyarmaya geldin. İkisini de unutmam.'] : ['selin', 'Kaydı getirdin. Sözünde duran ilk kişi sensin.'], ['selin', 'Filtrenin çekirdeği bende değil. Paslı Morrok diye bir korsan çaldı, ne olduğunu bile bilmiyor.'], ['selin', 'Bu gemiyle karşısına çıkamazsın. Hazır olunca Nezra seni arar.']], son: () => odul_(2500) },
+  { t: 'konus', L: () => [sc('kayit') == 'ordu' ? ['selin', 'Kaydı satmışsın. Yine de beni uyarmaya geldin. İkisini de unutmam.'] : ['selin', 'Geleceğini biliyordum kanka. O hurdaları gerçekten uçurmuşsun.'], ['selin', 'Filtrenin çekirdeği bende değil. Paslı Morrok diye bir korsan çaldı, ne olduğunu bile bilmiyor.'], ['selin', 'Bu gemiyle karşısına çıkamazsın. Hazır olunca Nezra seni arar.']], son: () => odul_(2500) },
   { t: 'bekle', kos: () => gemiSv() >= 2 && D.gemi >= 1 },
   { t: 'konus', L: [['nazli', 'Morrok\'un inini buldum. Yanında iki adamı var. Gemisi pas içinde ama topları sağlam.'], ['nazli', 'Çekirdek ambarında. Gemiyi tamamen dağıtma, parçalarını sonra toplarız.']] },
   { t: 'git', yer: INI, r: 170, h: 'Morrok\'un inine git', i: 'Önce mermini doldur, gemini onar.' },
@@ -71,3 +71,22 @@ function konusCiz() {
   const k = konusma, [kim, m] = k.L[k.i], son = k.i == k.L.length - 1, sec = son && k.sec; if ($('kYuz').dataset.k !== kim) { $('kYuz').dataset.k = kim; $('kYuz').innerHTML = yuz(kim); } $('kAd').textContent = KISI[kim].ad; $('kMetin').textContent = m; Ses.cal('tik');
   $('kDugme').replaceChildren(...(sec ? sec.map((q, i) => [q[0], () => { D.oyku.s[q[1]] = q[2]; q[4]?.(); k.sec = null; k.L = q[3]; k.i = 0; konusCiz(); }, i]) : [[son ? 'Telsizi kapat' : 'Sonraki', () => { if (!son) { k.i++; return konusCiz(); } k.s.son?.(); konusma = null; oykuIleri(); if (k.geri == 'liman') { Arayuz.limanDon(); } else ucusaDon(); }, 0]]).map(([t, f, i]) => { const b = document.createElement('button'); b.textContent = t; if (i) b.className = 'ikinci'; b.addEventListener('click', () => { Ses.basla(); f(); }); return b; })); if (!sec && !document.body.classList.contains('dokun')) $('kDugme').firstChild.focus({ preventScroll: true });
 }
+// ---- Açılış çizimleri (blender/giris.py) ----
+const GIRIS_L = [ // metin, dar ekranda resmin ortalanacağı yer
+  ['Dünya\'nın havası artık solunmuyor. Burada yalnızca gitmeye parası yetmeyenler kaldı.', 30],
+  ['Zenginler Aurea\'ya taşındı. Orada gökyüzü hâlâ mavi.', 40],
+  ['Ordu parayı verene çalışıyor. Mars Birliği ile Halka Konsorsiyumu da Dünya\'yı çoktan gözden çıkardı.', 50],
+  ['Kankan Kaeli bir bilim insanı. Dünya\'nın havasını temizleyecek bir filtre üzerinde çalışıyordu. Üç hafta önce sesi kesildi.', 74],
+  ['Onu bulmak için uzaya çıkman gerek ama gemiler çok pahalı. Sen de hurdalıktan kendi gemini yaptın.', 42],
+  ['Önce Kaeli\'yi bul. Sonra Dünya\'yı birlikte yeniden yaşanır hale getirin.', 50],
+];
+let giris = null;
+function girisAc(bitince, dugme) { giris = { i: -1, bitince, dugme }; $('gResim').replaceChildren(); Arayuz.goster('giris'); girisIleri(); }
+function girisIleri() {
+  const g = giris; if (!g) return; if (++g.i >= GIRIS_L.length) return girisKapat(); const [m, x] = GIRIS_L[g.i], r = document.createElement('img'), no = g.i; r.alt = ''; r.src = GIRIS[no]; r.style.objectPosition = x + '% 50%'; if (no % 2) r.className = 'ters';
+  $('gMetin').textContent = m; $('gIleri').textContent = no == GIRIS_L.length - 1 ? g.dugme : 'Sonraki'; if (!document.body.classList.contains('dokun')) $('gIleri').focus({ preventScroll: true });
+  // yeni çizim eskisinin üstünde yavaşça belirir, arada boş kare görünmez
+  r.decode().catch(() => 0).then(() => { if (giris !== g || g.i != no) return; $('gResim').append(r); r.getBoundingClientRect(); r.classList.add('acik'); setTimeout(() => { if (r.isConnected) while (r.previousSibling) r.previousSibling.remove(); }, 900); });
+}
+function girisKapat() { const g = giris; if (!g) return; giris = null; g.bitince(); $('gResim').replaceChildren(); }
+addEventListener('keydown', e => { if (giris && e.code == 'Escape') { e.preventDefault(); girisKapat(); } });

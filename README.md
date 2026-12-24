@@ -57,12 +57,26 @@ node blender/parcalar.js parca.json
 DOKU=doku python blender/filo.py parca.json serce katir
 ```
 
-Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `+` gözü kapalı halini çizer.
+Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `blender/cizim.py` çekilen resmi mürekkepli çizime çevirir. `+` gözü kapalı halini çizer.
 
 ```bash
-pip install scikit-image scipy
+pip install scikit-image scipy OpenEXR
 python blender/portre2.py portre 480 64 nazli nazli+ selin selin+ arikan arikan+ riza riza+ vale vale+
 python blender/portre_paket.py portre
+```
+
+Açılıştaki altı çizim de aynı yolla yapılıyor.
+
+```bash
+node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik ist_eski
+```
+
+```bash
+python blender/giris.py giris 1600 16 gemiler
+```
+
+```bash
+python blender/giris_paket.py giris
 ```
 
 Asteroit, hurda, sandık ve füze modelleri `blender/parca.py`, ekip adaylarının yüzleri `blender/yuz.py` ile çıkıyor.
@@ -72,7 +86,7 @@ DOKU=doku python blender/parca.py kaya1 levha sandik fuze
 ```
 
 ```bash
-python blender/yuz.py yuz 220 20 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
+python blender/yuz.py yuz 300 16 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
 ```
 
 ```bash

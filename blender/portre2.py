@@ -1,4 +1,4 @@
-exec(open(__file__.replace('portre2.py', 'portre.py')).read())
+exec(open(__file__.replace('portre2.py', 'portre.py')).read()); sys.path.insert(0, str(pathlib.Path(__file__).parent)); import cizim
 on = lambda p: p[:, 1] < -.1
 def govde_kumas(P, gen=1., yuk=0):  # omuz ve göğüs
     M = ayna(P); d = kaps(M, (.25, .32, -2.0 + yuk), (1.25 * gen, .3, -2.35 + yuk), .5, .42); return bir(d, elip(P, (0, .1, -2.75 + yuk), (1.25 * gen, .75, .95)), .3)
@@ -22,10 +22,10 @@ def orla(kp):
     tu = mat('tulum', '#a8481c', puruz=.8, kir=.6, cizik=40); sekil('govde', lambda P: govde_kumas(P, .86), tu, **KG); sekil('yaka', lambda P: yaka(P, -1.95, -1.45, .56, .66, .045, .2), tu, lo=(-1, -.9, -2.2), hi=(1, 1.2, -1.1)); sekil('atlet', lambda P: yaka(P, -2.1, -1.62, .52, .47, .03), mat('atlet', '#4c4a45', puruz=.9, cizik=60), lo=(-1, -.9, -2.2), hi=(1, 1.2, -1.2))
     gr = mat('gri', '#4b4f52', .8, .4, kir=.5); [boru([(s * .62, -.62, -2.6), (s * .58, -.55, -2.1), (s * .5, -.1, -1.68), (s * .5, .5, -1.6)], .055, gr if s > 0 else dm) for s in (1, -1)]; silindir('toka', (.61, -.68, -2.3), (.61, -.52, -2.28), .1, pr); return b, '#ff9a50', '#3c6fa0', '#2a1710'
 def kaeli(kp):
-    k = dict(kisa=.07, dolgun=.35, en=.92, cene=.82, kas=.72, burun=.86, dudak=1.2, elmacik=.5, tebessum=.9, goz=.9, boyun=.78, yas=.0, ten='#c98f70', dudakR='#a5524c', iris='#2fa7b0', kasR='#1c1a22', kasK=.42, cil=1, kirpik=1.6, halkaG=.4)
+    k = dict(kisa=.07, dolgun=.35, en=.92, cene=.82, kas=.72, burun=.86, dudak=1.02, elmacik=.5, tebessum=1.6, goz=.9, boyun=.78, yas=.0, ten='#c98f70', dudakR='#ab6656', iris='#2fa7b0', kasR='#1c1a22', kasK=.42, cil=1, kirpik=1.6, halkaG=.4)
     F = kafa(k, kp); b = bos(); alan('deri', F, mat('deri', puruz=.42, sss=.25, renkA='renk'), b, deri(k)); goz(k, b); kas_kirpik(F, k, b, kapali=kp); m = sac_mat('#16323c', .28, .5)
     sart = lambda v: (v[:, 2] > .5 + np.clip(-v[:, 1], 0, 1) * .36 - .95 * np.clip(v[:, 1] + .25, 0, .8)) & (v[:, 2] > -.35) & (np.abs(v[:, 0]) < .95)
-    def yon(p, t): s = np.where(p[:, 0] > -.2 + .05 * np.sin(p[:, 1] * 31 + p[:, 2] * 57), 1., -1.); return np.c_[s * (1.0 if t < .35 else .05), np.where(p[:, 1] < -.2, -.12 + .5 * t, .15), np.full(len(p), .1 - 1.6 * t)]
+    def yon(p, t): s = np.where(p[:, 0] > -.2 + .012 * np.sin(p[:, 1] * 31 + p[:, 2] * 57), 1., -1.); return np.c_[s * (1.0 if t < .35 else .05), np.where(p[:, 1] < -.2, -.12 + .5 * t, .15), np.full(len(p), .1 - 1.6 * t)]
     teller('sac', tara(F, yuzey(F, 9000, sart), yon, 1.5, 24, .15, .8, dag=.1, tut=.8), .0066, m, b)
     be, ca, me = mat('beyaz', '#d9dcd8', 0, .35, kir=.18), mat('cizgi', '#39e0d8', isik=5), mat('metal', '#59636b', .9, .3)
     for s in (1, -1): silindir('kulak', (s * .8, .02, .02), (s * .93, .0, .02), .19, be, b, .03); silindir('k2', (s * .925, 0, .02), (s * .945, 0, .02), .12, me, b); halka('k3', (s * .945, 0, .02), .095, .01, ca, b, (0, 1.57, 0))
@@ -66,6 +66,7 @@ def vale(kp):
     sekil('yaka', yk, mat('fildis', '#e9dfc8', puruz=.5, cizik=50), lo=(-1.3, -1.1, -2.2), hi=(1.3, 1.6, .2)); sekil('yakaK', lambda P: np.maximum(np.abs(yk(P)) - .0, np.abs(P[..., 2] + .62 - .42 * np.clip(P[..., 1] - .1, -1, 1)) - .03) - .022, al, lo=(-1.3, -1.1, -2.2), hi=(1.3, 1.6, .2)); sekil('ic', lambda P: yaka(P, -2.1, -1.35, .47, .4, .035), mat('ic', '#f0e8d8', puruz=.6, cizik=60), lo=(-1, -.9, -2.2), hi=(1, 1.2, -1.1))
     top((0, -.27, -1.62), .085, mo, None, (1, .5, 1.2)); halka('bros', (0, -.27, -1.62), .1, .02, al, None, (1.57, 0, 0), (1, 1.2, 1)); [boru([(s * .1, -.62, -2.9), (s * .22, -.52, -2.3), (s * .5, -.25, -1.95)], .03, al) for s in (1, -1)]; return b, '#e8d6ff', '#ffb84a', '#1c1230'
 UST = dict(arikan=.2, riza=-.06)
+FON = dict(nazli='#7fa6b8', selin='#6cc3c0', arikan='#b9b068', riza='#d08a4a', vale='#a893d8')
 KISI = dict(nazli=(orla, -.42, .03, 0), selin=(kaeli, .4, -.02, .05), arikan=(dravik, -.34, .0, 0), riza=(morrok, .36, .04, -.05), vale=(vale, -.44, -.07, .04))
 def bos(): o = bpy.data.objects.new('kafa', None); bpy.context.collection.objects.link(o); return o
 def isik(c, h, g, boy, r): l = bpy.data.lights.new('i', 'AREA'); l.energy = g; l.size = boy; l.color = lin(r)[:3]; o = bpy.data.objects.new('i', l); o.location = c; o.rotation_euler = (Vector(h) - Vector(c)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.collection.objects.link(o)
@@ -76,12 +77,11 @@ def ciz(ad, kp):
     H = (0, -.3, -.28)
     yon = 1 if don < 0 else -1; isik((-2.6 * yon, -4.2, 2.6), H, 290, 1.9, '#fff0e0'); isik((3.4 * yon, -2.4, .2), H, 38, 3, ana); isik((2.6 * yon, 2.4, 1.6), H, 330, 1.2, kenar); isik((-3 * yon, 2.2, .6), H, 150, 1.4, ana); isik((0, -3, -3), H, 14, 2, '#9ab0d0')
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = lin('#39424f'); w.node_tree.nodes['Background'].inputs[1].default_value = .22
-    # bulanık gemi içi
-    zm = mat('zemin', zemin, .3, .6, kir=.6); bpy.ops.mesh.primitive_plane_add(size=14, location=(0, 4.5, 0), rotation=(1.57, 0, 0)); bpy.context.object.data.materials.append(zm); rs = np.random.default_rng(len(ad) * 7 + ord(ad[0]))
-    for i in range(9): x = rs.uniform(-3, 3); bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 4.1, rs.uniform(-3, 3))); o = bpy.context.object; o.scale = (rs.uniform(.15, .7), .3, rs.uniform(.6, 3)); o.data.materials.append(zm)
-    for i in range(8): bpy.ops.mesh.primitive_cube_add(size=1, location=(rs.uniform(-2.8, 2.8), 3.8, rs.uniform(-2.2, 2.4))); o = bpy.context.object; o.scale = (rs.uniform(.04, .5), .05, .05); o.data.materials.append(mat('l', ana if i % 3 else kenar, isik=7))
-    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); o.location = (0, -9.2, .12 + UST.get(ad, 0)); o.rotation_euler = (Vector((0, 0, -.42 + UST.get(ad, 0))) - o.location).to_track_quat('-Z', 'Y').to_euler(); c.lens = 102; c.dof.use_dof = True; c.dof.focus_distance = 8.45; c.dof.aperture_fstop = .27; bpy.context.collection.objects.link(o); s.camera = o
-    s.render.engine = 'CYCLES'; s.cycles.samples = ORN; s.cycles.use_denoising = True; s.cycles.max_bounces = 6; s.cycles.seed = 4; s.render.resolution_x = s.render.resolution_y = BOY; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .35; s.render.image_settings.file_format = 'PNG'; s.render.filepath = str(CIK / f'{ad}{"_k" if kp else ""}.png'); bpy.ops.render.render(write_still=True)
+    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); o.location = (0, -9.2, .12 + UST.get(ad, 0)); o.rotation_euler = (Vector((0, 0, -.42 + UST.get(ad, 0))) - o.location).to_track_quat('-Z', 'Y').to_euler(); c.lens = 102; bpy.context.collection.objects.link(o); s.camera = o
+    s.view_settings.exposure = .55; ham = CIK / f'{ad}{"_k" if kp else ""}'; I, z, n, al = cizim.cek(ham, BOY * 2, BOY * 2, ORN)
+    # resim çizime döner, arkasına karakterin kendi renginde boyanmış bir ışık gelir
+    k = A(lin(zemin)[:3]) ** .45; ac = A(lin(FON.get(ad, kenar))[:3]) ** .45; g = ac @ A([.3, .59, .11]); ac = np.clip((g + (ac - g) * .72) * .8, 0, 1)
+    cizim.yaz(cizim.ciz_(I, z, n, al, arka=(cizim.fon(BOY * 2, BOY * 2, k * .9, ac), 1e6)), f'{ham}.png', BOY); [pathlib.Path(f'{ham}{u}').unlink() for u in ('.exr', '_ham.png')]
 if __name__ == '__main__':
     L = sys.argv[4:] or list(KISI)
     for a in L: ciz(a.rstrip('+'), a.endswith('+'))

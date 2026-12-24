@@ -1,4 +1,4 @@
-# Ekip adaylarının yüzleri. Çalıştır: python blender/yuz.py <klasör> 200 20 y0 y1 ... ; sonra: python blender/yuz.py paket <klasör>
+# Ekip adaylarının yüzleri. Çalıştır: python blender/yuz.py <klasör> 300 20 y0 y1 ... ; sonra: python blender/yuz.py paket <klasör>
 import sys, pathlib
 if sys.argv[1] == 'paket':
     import io, base64, json; from PIL import Image; R = []
