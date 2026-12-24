@@ -58,7 +58,9 @@ node blender/parcalar.js parca.json
 DOKU=doku python blender/filo.py parca.json serce katir
 ```
 
-Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. `blender/cizim.py` çekilen resmi mürekkepli çizime çevirir. `+` gözü kapalı halini çizer.
+Hikâyedeki karakterlerin portreleri de Blender'dan geliyor. Yüzler ve gövdeler MakeHuman'ın ücretsiz insan modelinden (CC0) türüyor. [MPFB](https://extensions.blender.org/add-ons/mpfb/) eklentisinin zip dosyasını indirip `insan` klasörüne aç. Karakterlerin yaşı, yüz hatları ve kıyafetleri `blender/portre2.py` içinde.
+
+`blender/cizim.py` çekilen resmi mürekkepli çizime çevirir. `+` gözü kapalı halini çizer.
 
 ```bash
 pip install scikit-image scipy OpenEXR
