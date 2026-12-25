@@ -1,0 +1,25 @@
+{
+  "Kilitlenme": {
+    "yakinda_kilitlenecek_gemi_yok": "No ships in range to lock."
+  },
+  "Aranma ve sabıka": {
+    "aurea": "Aurea",
+    "izini_kaybettirdin_seni_unutmadi": "You lost them. {arayan} still remembers you.",
+    "bolgesine_giremezsin_seni_gorunce": "You are banned from {sahip} space. They will shoot on sight.",
+    "askerler_kacak_yuvandaki_silahi": "Patrol spotted the weapon in your hidden slot.",
+    "askerler_yasakli_silahini_gordu": "Patrol spotted your illegal weapon."
+  },
+  "Kaçakçılık": {
+    "kacak_mali_buldular_ve": "They found the contraband and seized it."
+  },
+  "Korsan patronları": {
+    "korsan_kruvazoru": "Pirate cruiser",
+    "seni_fark_etti": "{unvan} spotted you.",
+    "adamlarini_cagirdi": "{unvan} called in reinforcements.",
+    "dusuruldu_yuku_etrafa_sacildi": "{unvan} went down. Cargo scattered across space."
+  },
+  "Güneş, kara delik, kuyruklu yıldız, mezarlık": {
+    "gunese_cok_yaklastin_govde": "Too close to the Sun. Hull is burning.",
+    "kara_delik_gemini_parcaliyor": "The black hole is tearing your ship apart."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "Rastgele güçlü düşmanlar": {
+    "yakinlarda_bu_isim_askerleri": "{unvan} is nearby. Even patrol ships run from that name.",
+    "gorzan_akincilari_yakinda": "Gorzan raiders nearby."
+  },
+  "Dalgalar": {
+    "korsan_dalgasi_geliyor": "Pirate wave incoming.",
+    "korsan_dalgasi_puskurtuldu_kredi": "Pirate wave repelled. {tutar} credits bounty.",
+    "reis": "Boss {ad}",
+    "arama_dalgasi_geliyor": "Pursuit wave #{no} incoming.",
+    "odul_avcisi": "Bounty hunter"
+  },
+  "Fraksiyon savaşı ve kuşatma": {
+    "senin_kontrolunde": "under your control",
+    "aurea_muhafizlari": "Aurea guards",
+    "mafya": "Mafia",
+    "pasifistler": "Pacifists",
+    "korsanlar": "Pirates",
+    "orada_bayragi_dalgalaniyor": " The {ad} banner flies there.",
+    "duzenli_vergi_getirecek": " It will pay regular taxes.",
+    "artik_senin": "{yer} is yours.{ek}",
+    "bolgesini_ele_gecirdi": "{ad} captured {yer}.",
+    "yonetim_artik_sende": "You are in charge now.",
+    "kusatmada_sen_de_vardin": " You fought in the siege.",
+    "yonetimi_ele_gecirdi": "{ad} took control.{ek}",
+    "bolgesine_saldiriyor": "{ad} is attacking {yer}.",
+    "savunmasi_tuttu_kredi_aldin": "{yer} held the line. You earned {tutar} credits.",
+    "saldiri_puskurtuldu_savunmada_sen": "Attack repelled. You helped hold the line.",
+    "saldiriyi_puskurttu": "{yer} repelled the attack.",
+    "saldiri_puskurtuldu": "Attack repelled.",
+    "bolgesinden_cekildi": "{ad} pulled back from {yer}.",
+    "saldiranlar_geri_cekildi": "The attackers pulled back.",
+    "kusatmasi": "Siege of {yer}",
+    "bu_icin_savas_ilanidir": "This will declare war on {ad}. ",
+    "ceza_alirsin_ve_pesine": "You will get a bounty and patrol ships will hunt you. ",
+    "yonetimine_gecer": "it goes to {ad}",
+    "senin_olur_ve_duzenli": "it becomes yours and pays regular taxes",
+    "toplarini_sana_cevirecek_duserse": "{ad} will turn its guns on you. {uyari}If it falls, {sonuc}.",
+    "saldir": "Attack",
+    "kusatmayi_biraktin": "You broke off the siege.",
+    "terfi_ettin_yeni_rutben": "Promoted. Your new rank is {ad}."
+  },
+  "Filo": {
+    "agir_hasar_aldi_hangara": "{ad} took heavy damage and pulled back to the hangar.",
+    "gelirlerinden_kredi_geldi": "Earned {tutar} credits from your income.",
+    "yagmadan_hasarli_dondu": "{ad} returned damaged from the raid."
+  },
+  "Ekip ve işler": {
+    "madencilik": "Mining",
+    "kuryelik": "Courier",
+    "yolcu_tasima": "Passenger",
+    "kacakcilik": "Smuggling",
+    "seviyen_oldu": "{ad} reached level {seviye}.",
+    "yolcular_indi_kredi_aldin": "Passengers disembarked. Earned {tutar} credits.",
+    "alicisini_buldu_kredi_aldin": "{ad} found its buyer. Earned {tutar} credits.",
+    "teslim_edildi_kredi_aldin": "{ad} delivered. Earned {tutar} credits.",
+    "icin_sure_doldu_is": "Time ran out for {ad}. Job canceled."
+  },
+  "Işın, özel silah, perk": {
+    "kara_borsadan": "the Black Market",
+    "pazardan": "the Market",
+    "bitti_alabilirsin": "Out of {mad}. Buy more at {yer}."
+  }
+}

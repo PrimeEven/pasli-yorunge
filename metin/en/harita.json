@@ -1,0 +1,13 @@
+{
+  "Her karede çizilenler": {
+    "karakol": "Outpost",
+    "siginak": "Hideout",
+    "kara_pazar": "Black Market",
+    "gunes": "Sun",
+    "kara_delik": "Black hole",
+    "kuyruklu_yildiz": "Comet"
+  },
+  "Gezinme": {
+    "isaret": "Waypoint"
+  }
+}

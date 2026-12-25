@@ -1,0 +1,47 @@
+{
+  "Ateş": {
+    "dikkat_et_araya_girdi": "Watch it, {ad} crossed your line of fire.",
+    "dost_gemiye_ates_ediyorsun": "You are firing on a friendly ship. Keep going and you will be wanted.",
+    "araniyorsun_askerler_yolda": "You are wanted. Patrols inbound.",
+    "odul_baskasina_gitti": "Bounty went to someone else",
+    "seri": ", {sayi}x streak",
+    "seri_icin": ", +{tutar} for {sayi}x streak",
+    "dusuruldu_kredi_odul": "{unvan} down. {tutar} credits bounty{ek}.",
+    "dusuruldu_kredi_savas_primi": "{ad} down. {tutar} credits war bonus.",
+    "kendi_askerini_vurdugun_icin": "You were kicked out of the faction for shooting your own troops."
+  },
+  "Sandıklar ve hurda": {
+    "ambar_dolu": "Cargo hold full."
+  },
+  "Girdi": {
+    "yakinda_dusman_varken_hizli": "Cannot cruise with enemies nearby."
+  },
+  "Oyuncu": {
+    "onunu_kestiler_hizli_seyir": "Intercepted. Cruise disengaged.",
+    "pasifist_bolgesinde_silahlar_calismiyor": "Weapons are disabled in Pacifist space.",
+    "bundan_otesi_bosluk_geri": "Nothing but deep void ahead. Turn back.",
+    "aurea": "Aurea",
+    "siginak": "Hideout",
+    "acik_uzay": "Open space",
+    "korsan_bolgesi": "{ad} pirate sector.",
+    "burasi_ozel_bolge_aurea": "Restricted space. Turn back without an Aurea Pass.",
+    "parali_askerler_ates_aciyor": "Mercenaries are opening fire."
+  },
+  "Suç, teslim, ölüm": {
+    "cezayi_odemek_icin_kredi": "Need {tutar} more credits to pay the fine.",
+    "kredi_ceza_odedin_kimse": "Paid {tutar} credits fine. Your record is clean.",
+    "seni_dunya_yorungesine_eski": "They dumped you back in Earth orbit in your old ship."
+  },
+  "Yanaşma": {
+    "pesinde_dusman_varken_kapiyi": "They won't open the bay with enemies on your tail.",
+    "dusman_istasyonu_seni_iceri": "Hostile station denied docking.",
+    "seni_iceri_almiyorlar_herkes": "Docking denied. Everyone thinks you killed Sael.",
+    "baron_ozrik_kapilari_sana": "Baron Ozrik closed the gates to you.",
+    "gorzan_seni_iceri_almiyor": "Gorzan denied docking. Send tribute first to smooth things over.",
+    "seni_unutmadi_cezani_odemeden": "{sahip} still remembers you. Pay your fine before docking.",
+    "altin_rihtim_yalnizca_gecis": "Golden Dock only admits ships with a pass."
+  },
+  "Durum geçişleri": {
+    "nezra_eski_filtreler_dayanmadi_dunyanin": "The old filters gave out and Earth's air went bad again. Only Kaeli's filter can fix it for good."
+  }
+}

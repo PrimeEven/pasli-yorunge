@@ -1,0 +1,30 @@
+{
+  "Silah yuvaları": {
+    "kara_borsadan": "the Black Market",
+    "pazardan": "the Market",
+    "bitti_doldurabilirsin": "Out of {mad}. Restock at {yer}.",
+    "silahlar_asiri_isindi": "Weapons overheated."
+  },
+  "Dronlar": {
+    "tamir_dronu": "Repair drone",
+    "hasar_almadiginda_govdeni_onarir": "Repairs your hull while out of combat.",
+    "savas_dronu": "Combat drone",
+    "yakindaki_dusmanlara_ates_eder": "Fires at nearby hostiles.",
+    "dron_lazeri": "Drone laser"
+  },
+  "Mafya": {
+    "mafyaya_ates_ediyorsun_devam": "You are firing on the Mafia. Keep going and they will all hunt you.",
+    "mafyayi_karsina_aldin": "You made an enemy of the Mafia.",
+    "yakindaki_korsanlar_sana_saldirdi": "Nearby pirates opened fire on you."
+  },
+  "Korsan gezegenine asker baskını": {
+    "baskin_puskurtuldu_korsanlar_kredi": "Raid repelled. Pirates paid you {tutar} credits.",
+    "korsanlar_baskini_puskurttu": "The pirates repelled the raid.",
+    "asker_baskini_geliyor_onlerine": "Military raid #{no} incoming. They will fire on anyone in sight."
+  },
+  "Bölgelerin kendi gemileri": {
+    "zifir_mafyanin_yeri_sen": "Zifir is Mafia turf. Leave them alone and they will do the same.",
+    "skarn_korsanlar_burada_kimseye": "Skarn. Pirates won't touch you here, though the military raids often.",
+    "pasifist_bolgesindesin_burada_kimse": "Pacifist space. No one can fire weapons here."
+  }
+}

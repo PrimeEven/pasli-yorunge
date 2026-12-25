@@ -1,0 +1,98 @@
+{
+  "Yükleniyor": {
+    "gemin_hazirlaniyor": "Preparing your ship"
+  },
+  "Uçuş göstergesi": {
+    "kredi": "Credits",
+    "ambar": "Cargo",
+    "cezayi_ode": "Pay fine",
+    "teslim_ol": "Surrender",
+    "ceza_secenekleri": "Fine options",
+    "haritayi_ac": "Open map",
+    "hizli_seyir": "Cruise",
+    "duraklat": "Pause",
+    "yakinlas": "Zoom in",
+    "uzaklas": "Zoom out",
+    "kalkan": "Shield",
+    "govde": "Hull",
+    "isi": "Heat",
+    "turbo": "Boost",
+    "mermi": "Ammo",
+    "hizlan": "Boost",
+    "ates": "Fire",
+    "sag_tik": "Right click",
+    "harita": "Map",
+    "diplomasi": "Diplomacy",
+    "filo": "Fleet"
+  },
+  "Menü": {
+    "pasli_yorunge": "Rusty Orbit",
+    "dunya_yasanmaz_halde_elinde": "Earth is barely livable. You have a scrap ship and 500 credits.",
+    "oyuna_basla": "Start game",
+    "bastan_basla": "New game",
+    "hikayeyi_izle": "Watch intro"
+  },
+  "Duraklatma": {
+    "duraklatildi": "Paused",
+    "oyuna_don": "Resume",
+    "ana_menu": "Main menu",
+    "kaydi_indir": "Export save",
+    "kaydi_yukle": "Import save",
+    "ses": "Sound",
+    "muzik": "Music",
+    "goruntu": "Graphics",
+    "otomatik": "Auto",
+    "yuksek": "High",
+    "dusuk": "Low",
+    "kamera": "Camera",
+    "yakin": "Close",
+    "normal": "Normal",
+    "uzak": "Far",
+    "dil": "Language",
+    "fare": "Mouse",
+    "yon_ve_nisan": "Steer and aim",
+    "sol_tik_bosluk": "Left click, Space",
+    "sag_tik_r": "Right click, R",
+    "ozel_silah": "Secondary weapon",
+    "x_orta_tik": "X, middle click",
+    "hedefe_kilitlen_basili_tutunca": "Lock target, hold to face it",
+    "ozel_yetenek": "Special ability",
+    "istasyonu_kusat": "Siege station",
+    "ileri_sola_geri_saga": "Forward, left, back, right",
+    "v_iki_kez_a": "V, double-tap A or D",
+    "siyril": "Dodge",
+    "hizlan_kilitliyken_hedefe_git": "Boost, or close in when locked",
+    "yanas_generalle_konus": "Dock, hail commander",
+    "tekerlek_ve": "Scroll wheel, + and -",
+    "yakinlas_uzaklas": "Zoom in, zoom out"
+  },
+  "Harita": {
+    "yakinlastir": "Zoom in",
+    "uzaklastir": "Zoom out",
+    "gemime_git": "Center on ship",
+    "kapat": "Close"
+  },
+  "Liman": {
+    "kalkis": "Launch"
+  },
+  "Ceza": {
+    "araniyorsun": "Wanted",
+    "kacmaya_devam_et": "Keep running"
+  },
+  "Teslim olma": {
+    "teslim_oluyorsun": "Surrendering",
+    "vazgec": "Cancel"
+  },
+  "Gemi parçalanınca": {
+    "gemin_parcalandi": "Ship destroyed",
+    "yeniden_uc": "Fly again"
+  },
+  "Açılış hikâyesi": {
+    "sonraki": "Next",
+    "gec": "Skip"
+  },
+  "Son": {
+    "dunya_yeniden_mavi": "Earth is blue again",
+    "ucmaya_devam_et": "Keep flying"
+  }
+}
