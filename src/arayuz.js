@@ -296,7 +296,8 @@ function kare(t) {
   requestAnimationFrame(kare); if (Sahne.mobil && t - sonT < 10) return; // 120 Hz ekranda 60 kare yeter, telefon ısınmaz
   if (!tamam && agirKare > 3) { if (t - sonT < 400) return; } else agirKare = t - sonT > 60 ? agirKare + 1 : 0; // kare yetişmiyorsa menü seyrek çizilir, kalan modeller önce iner
   const gercek = Math.min(.25, (t - sonT) / 1000), dt = Math.min(.034, gercek), eski = sonT; sonT = t; if (gercek <= 0) return;
-  if (durum == 'liman' || giris) return; if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek); else if (durum != 'menu' && durum != 'olum' && !Sahne.tazele && ++kareNo % 6) { sonT = eski; return; } // duran sahne seyrek çizilir
+  if (durum == 'liman' || giris || bekleyen && !tamam) return; // yükleme ekranı menüyü örterken çizim yapılmaz, hazırlık daha çabuk biter
+  if (durum == 'harita') return Arayuz.haritaCiz(t / 1000); if (durum == 'ucus') Sahne.performans(gercek); else if (durum != 'menu' && durum != 'olum' && !Sahne.tazele && ++kareNo % 6) { sonT = eski; return; } // duran sahne seyrek çizilir
  
   const akar = durum == 'ucus' || durum == 'olum', b = ben && bolge(); if (akar) { agirCekim = Math.max(0, agirCekim - gercek); ucusKare(agirCekim > 0 ? dt * .28 : dt); } if (durum == 'ucus') { hedefGun(dt); oykuGun(dt); } Ses.muzik(durum == 'ucus' && gemiler.some(g => g.hedef === ben && !g.yok && dusman(g, ben) && uzak(g, ben) < 260), dt);
   if (durum == 'olum' && olumT > 0) { olumT -= dt; if (olumT <= 0) { $('olumMetin').textContent = D.kayip ? metin('arayuz.yukun_ve_kredin_gitti', { tutar: para(D.kayip), ad: ISTASYONLAR.find(i => i.id == D.son).ad }) : metin('arayuz.yukun_gitti_gemini_toparlayip', { ad: ISTASYONLAR.find(i => i.id == D.son).ad }); if (D.arandi) $('olumMetin').textContent += metin('arayuz.artik_pesinde_kimse_yok'); Arayuz.goster('olum'); } }
@@ -316,7 +317,7 @@ function kur() { // menü
 let tamam = false, bekleyen = null, yuklemeHata = '';
 async function tamamla() {
   const ara = () => new Promise(r => setTimeout(r)); // uzun iş menüyü dondurmasın
-  await Yukle.gelince('hepsi'); await Modeller.hazirla(Object.keys(MODEL3D)); Sahne.tamamla(); await ara();
+  await Promise.all([Yukle.gelince('hepsi'), Sahne.gezegenPisir()]); await Modeller.hazirla(Object.keys(MODEL3D)); Sahne.tamamla(); await ara();
   for (const i of [...ISTASYONLAR.slice(1), { ...SIGINAK, m: 'siginak' }]) { istKoy(i); await ara(); }
   const enkaz = (m, x, y, z, a, e = 1, eg = 0) => { const q = Modeller.yap(m); q.g.position.set(x, y, z); q.g.rotation.set(eg, eg * .6, a); q.g.scale.setScalar(e); if (q.alev) q.alev.visible = false; Sahne.sc.add(q.g); Sahne.fener(q.g, 3, '#ff2a1a'); istGrup.push({ g: q.g, d: 0 }); }; enkaz('iskelet', 1830, -2600, -48, .25, 1.7);
   { const M = MADENLER[2]; for (const [m, x, y, z, a, e, g] of [['dretnot', 0, 0, -50, .6, 1.7, .35], ['kruvaziyer', -230, 130, -44, 2.4, 1.6, .5], ['hukumdar', 210, -150, -40, -1, 1.5, -.4], ['firtina', 120, 240, -36, 3.7, 1.4, .6], ['muhafiz', -170, -220, -30, 1.2, 1.5, -.5], ['kervan', 330, 90, -26, .2, 1.4, .7], ['kalyon', -360, -60, -46, 5, 1.5, .3]]) enkaz(m, M.x + x, M.y + y, z, a, e, g); }
