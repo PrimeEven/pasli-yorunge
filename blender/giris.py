@@ -859,10 +859,10 @@ def kaeli_lab():
     R = A([[math.cos(don), -math.sin(don), 0], [math.sin(don), math.cos(don), 0], [0, 0, 1]])
     ic_ = lambda p: tuple((A(p) - yer) @ R / s)         # odadaki noktayı Kaeli'nin ölçüsüne çevirir
     yo_ = lambda p: tuple(A(p) @ R)
-    # bir eli temiz hava küresinde, öbürü masada
+    # elleri filtrenin önünde, avuçları masada
     b, *_ = kaeli(False, kol=0, izgara=dict(lo=(-4.6, -5.6, -6.2), hi=(3.8, 1.8, -1.0), vx=.034), poz=dict(
-        R=(ic_((.12, .15, 1.13)), ic_((.05, .55, .9)), yo_((-.3, -.95, .22)), yo_((-.95, .25, .0)), .32),
-        L=(ic_((.5, .13, 1.045)), ic_((.85, .45, .95)), yo_((-.75, -.65, -.05)), yo_((0, 0, -1)), .18)))
+        R=(ic_((.165, .09, 1.053)), ic_((-.05, .45, .95)), yo_((-.45, -.89, -.05)), yo_((0, 0, -1)), .18),
+        L=(ic_((.5, .11, 1.053)), ic_((.85, .45, .95)), yo_((-.38, -.92, -.05)), yo_((0, 0, -1)), .18)))
     kk = bpy.data.objects.new('kk', None)
     bpy.context.collection.objects.link(kk)
     cevir(b, .13, -.04, -.5)

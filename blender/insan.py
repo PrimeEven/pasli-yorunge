@@ -125,8 +125,6 @@ def kol_poz(v, yan, bilek, dirsek, yon, avuc, kivir=.35):
     f0 = j('finger-3-1') - W
     yn = j('finger-2-1') - j('finger-5-1')
     n0 = np.cross(f0, yn) * (1 if yan == 'L' else -1)
-    if n0 @ (j('finger-3-4') - j('finger-3-1') - (j('finger-3-1') - W) * .5) < 0:      # parmaklar avuca doğru kıvrıktır
-        n0 = -n0
     R3 = cerceve(yon, A(avuc, float)) @ cerceve(f0, n0).T
     from mathutils import Matrix
     q2, q3 = Matrix(R2.tolist()).to_quaternion(), Matrix(R3.tolist()).to_quaternion()
