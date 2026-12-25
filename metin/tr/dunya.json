@@ -61,6 +61,7 @@
     "dusuruldu_bunu_senin_yaptigini": "{unvan} düşürüldü. Bunu senin yaptığını herkes biliyor."
   },
   "Olaylar": {
+    "yerde_olay": "{yerde} {olay}",
     "getirerek_sen_yardim_ettin": "{son} {ad} getirerek sen yardım ettin.",
     "yardimin_ise_yaradi": "{yerde} yardımın işe yaradı. {son}",
     "yeterince_toplandi_fiyat_dusuyor": "{yerde} yeterince {ad} toplandı. Fiyat düşüyor."

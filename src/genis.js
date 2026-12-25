@@ -3,7 +3,7 @@ let savas = null, savasT = 110, dalga = null, dalgaT = 260, aranmaNo = 0, aranma
 const akt = () => D.filo.find(f => f.id == D.aktif), yeniGemi = g => esitle({ id: D.sayac++, g, govde: GEMILER[g].govde, gel: {}, yuva: [GEMILER[g].silah], boya: null, alev: null, is: 'hangar' });
 const ekibi = (f, r) => D.ekip.filter(e => e.g == f.id && (!r || e.rol == r)), rolGuc = (f, r) => ekibi(f, r).reduce((a, e) => a + e.sv, 0);
 // Eski kayıtları yeni düzene çevirir
-const ESKI_ISIM = metin('genis.deniz_ada_mert_elif').split(' '); // eski kayıtlardaki ekip adları
+const ESKI_ISIM = 'Deniz Ada Mert Elif Bora Selin Kaan Zeynep Emre Nil Toprak Yaman Umut Sibel Rüzgâr Ilgaz Mira Tuna Doruk Ece'.split(' '); // eski kayıtlardaki ekip adları
 function gocet(d) { if (!d.filo) { d.filo = [{ id: 1, g: d.gemi, govde: d.govde, gel: {}, ana: GEMILER[d.gemi].silah, ozel: null, boya: null, alev: null, is: 'aktif' }]; d.aktif = 1; d.sayac = 2; } for (const f of d.filo) { f.yuva ||= [f.ana, f.ozel]; esitle(f); } d.perkler ||= {}; d.dron = (d.dron || []).filter(k => DRON[k]).slice(0, DRON_ENCOK); d.sahip = { ...SAHIP0, ...d.sahip }; if (d.ceza && !Object.values(d.sabika).some(Boolean)) d.sabika = { asker: d.ceza }; for (const k in ANA) if (ANA[k].cep) d.muhimmat[k] ??= ANA[k].cep; for (const e of d.ekip || []) { const [a, s] = (e.ad || '').split(' '), n = ESKI_ISIM.indexOf(a); if (n >= 0) e.ad = `${ISIMLER[n]} ${s}`; }
   oykuGocet(d); { const n = (d.muhimmat.nukleer || 0) - OZEL.nukleer.cep; if (n > 0) { d.muhimmat.nukleer -= n; d.kredi += n * 2600; } } bizimHazirla(d); filoHazirla(d); dipHazirla(d); return d; }
 function ozellik(f) {
