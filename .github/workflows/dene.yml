@@ -1,4 +1,4 @@
-# index.html dosyasını masaüstü ve telefon boyutunda açar. Oyun hatasız açılmazsa kırmızı olur.
+# index.html dosyasını src ve metin klasörlerinden kurar, masaüstü ve telefon boyutunda açar. Oyun hatasız açılmazsa kırmızı olur.
 # main dalında deneme geçerse aynı dosyalar yayına çıkar. Kalırsa eski sürüm yayında kalır.
 name: Oyunu dene ve yayınla
 on:
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 22
       - name: Yayına gidecek dosyaları topla
-        run: mkdir yayin && cp index.html kapak.jpg simge.png uygulama.webmanifest yayin/
+        run: node birlestir.js && mkdir yayin && cp index.html kapak.jpg simge.png uygulama.webmanifest yayin/
       - name: Yeni oyunu aç ve uç
         run: node araclar/dene.mjs /usr/bin/google-chrome --klasor=yayin --headless=new --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader
       - name: Ekran görüntülerini sakla

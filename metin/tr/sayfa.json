@@ -1,0 +1,97 @@
+{
+  "Yükleniyor": {
+    "gemin_hazirlaniyor": "Gemin hazırlanıyor"
+  },
+  "Uçuş göstergesi": {
+    "kredi": "Kredi",
+    "ambar": "Ambar",
+    "cezayi_ode": "Cezayı öde",
+    "teslim_ol": "Teslim ol",
+    "ceza_secenekleri": "Ceza seçenekleri",
+    "haritayi_ac": "Haritayı aç",
+    "hizli_seyir": "Hızlı seyir",
+    "duraklat": "Duraklat",
+    "yakinlas": "Yakınlaş",
+    "uzaklas": "Uzaklaş",
+    "kalkan": "Kalkan",
+    "govde": "Gövde",
+    "isi": "Isı",
+    "turbo": "Turbo",
+    "mermi": "Mermi",
+    "hizlan": "Hızlan",
+    "ates": "Ateş",
+    "sag_tik": "Sağ tık",
+    "harita": "Harita",
+    "diplomasi": "Diplomasi",
+    "filo": "Filo"
+  },
+  "Menü": {
+    "pasli_yorunge": "Paslı Yörünge",
+    "dunya_yasanmaz_halde_elinde": "Dünya yaşanmaz halde. Elinde hurdadan bir gemi ve 500 kredi var.",
+    "oyuna_basla": "Oyuna başla",
+    "bastan_basla": "Baştan başla",
+    "hikayeyi_izle": "Hikâyeyi izle"
+  },
+  "Duraklatma": {
+    "duraklatildi": "Duraklatıldı",
+    "oyuna_don": "Oyuna dön",
+    "ana_menu": "Ana menü",
+    "kaydi_indir": "Kaydı indir",
+    "kaydi_yukle": "Kaydı yükle",
+    "ses": "Ses",
+    "muzik": "Müzik",
+    "goruntu": "Görüntü",
+    "otomatik": "Otomatik",
+    "yuksek": "Yüksek",
+    "dusuk": "Düşük",
+    "kamera": "Kamera",
+    "yakin": "Yakın",
+    "normal": "Normal",
+    "uzak": "Uzak",
+    "fare": "Fare",
+    "yon_ve_nisan": "Yön ve nişan",
+    "sol_tik_bosluk": "Sol tık, Boşluk",
+    "sag_tik_r": "Sağ tık, R",
+    "ozel_silah": "Özel silah",
+    "x_orta_tik": "X, orta tık",
+    "hedefe_kilitlen_basili_tutunca": "Hedefe kilitlen, basılı tutunca hedefe dön",
+    "ozel_yetenek": "Özel yetenek",
+    "istasyonu_kusat": "İstasyonu kuşat",
+    "ileri_sola_geri_saga": "İleri, sola, geri, sağa",
+    "v_iki_kez_a": "V, iki kez A ya da D",
+    "siyril": "Sıyrıl",
+    "hizlan_kilitliyken_hedefe_git": "Hızlan, kilitliyken hedefe git",
+    "yanas_generalle_konus": "Yanaş, generalle konuş",
+    "tekerlek_ve": "Tekerlek, + ve -",
+    "yakinlas_uzaklas": "Yakınlaş, uzaklaş"
+  },
+  "Harita": {
+    "yakinlastir": "Yakınlaştır",
+    "uzaklastir": "Uzaklaştır",
+    "gemime_git": "Gemime git",
+    "kapat": "Kapat"
+  },
+  "Liman": {
+    "kalkis": "Kalkış"
+  },
+  "Ceza": {
+    "araniyorsun": "Aranıyorsun",
+    "kacmaya_devam_et": "Kaçmaya devam et"
+  },
+  "Teslim olma": {
+    "teslim_oluyorsun": "Teslim oluyorsun",
+    "vazgec": "Vazgeç"
+  },
+  "Gemi parçalanınca": {
+    "gemin_parcalandi": "Gemin parçalandı",
+    "yeniden_uc": "Yeniden uç"
+  },
+  "Açılış hikâyesi": {
+    "sonraki": "Sonraki",
+    "gec": "Geç"
+  },
+  "Son": {
+    "dunya_yeniden_mavi": "Dünya yeniden mavi",
+    "ucmaya_devam_et": "Uçmaya devam et"
+  }
+}

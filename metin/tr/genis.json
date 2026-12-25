@@ -1,0 +1,67 @@
+{
+  "Genişleme": {
+    "deniz_ada_mert_elif": "Deniz Ada Mert Elif Bora Selin Kaan Zeynep Emre Nil Toprak Yaman Umut Sibel Rüzgâr Ilgaz Mira Tuna Doruk Ece"
+  },
+  "Rastgele güçlü düşmanlar": {
+    "yakinlarda_bu_isim_askerleri": "{unvan} yakınlarda. Bu isim askerleri bile kaçırıyor.",
+    "gorzan_akincilari_yakinda": "Gorzan akıncıları yakında."
+  },
+  "Dalgalar": {
+    "korsan_dalgasi_geliyor": "Korsan dalgası geliyor.",
+    "korsan_dalgasi_puskurtuldu_kredi": "Korsan dalgası püskürtüldü. {tutar} kredi ödül.",
+    "reis": "Reis {ad}",
+    "arama_dalgasi_geliyor": "{no}. arama dalgası geliyor.",
+    "odul_avcisi": "Ödül avcısı"
+  },
+  "Fraksiyon savaşı ve kuşatma": {
+    "senin_kontrolunde": "senin kontrolünde",
+    "aurea_muhafizlari": "Aurea muhafızları",
+    "mafya": "Mafya",
+    "pasifistler": "Pasifistler",
+    "korsanlar": "Korsanlar",
+    "orada_bayragi_dalgalaniyor": " Orada {ad} bayrağı dalgalanıyor.",
+    "duzenli_vergi_getirecek": " Düzenli vergi getirecek.",
+    "artik_senin": "{yer} artık senin.{ek}",
+    "bolgesini_ele_gecirdi": "{ad} {yer} bölgesini ele geçirdi.",
+    "yonetim_artik_sende": "Yönetim artık sende.",
+    "kusatmada_sen_de_vardin": " Kuşatmada sen de vardın.",
+    "yonetimi_ele_gecirdi": "{ad} yönetimi ele geçirdi.{ek}",
+    "bolgesine_saldiriyor": "{ad} {yer} bölgesine saldırıyor.",
+    "savunmasi_tuttu_kredi_aldin": "{yer} savunması tuttu. {tutar} kredi aldın.",
+    "saldiri_puskurtuldu_savunmada_sen": "Saldırı püskürtüldü. Savunmada sen de vardın.",
+    "saldiriyi_puskurttu": "{yer} saldırıyı püskürttü.",
+    "saldiri_puskurtuldu": "Saldırı püskürtüldü.",
+    "bolgesinden_cekildi": "{ad} {yer} bölgesinden çekildi.",
+    "saldiranlar_geri_cekildi": "Saldıranlar geri çekildi.",
+    "kusatmasi": "{yer} kuşatması",
+    "bu_icin_savas_ilanidir": "Bu, {ad} için savaş ilanıdır. ",
+    "ceza_alirsin_ve_pesine": "Ceza alırsın ve peşine asker takılır. ",
+    "yonetimine_gecer": "{ad} yönetimine geçer",
+    "senin_olur_ve_duzenli": "senin olur ve düzenli vergi getirir",
+    "toplarini_sana_cevirecek_duserse": "{ad} toplarını sana çevirecek. {uyari}Düşerse {sonuc}.",
+    "saldir": "Saldır",
+    "kusatmayi_biraktin": "Kuşatmayı bıraktın.",
+    "terfi_ettin_yeni_rutben": "Terfi ettin. Yeni rütben {ad}."
+  },
+  "Filo": {
+    "agir_hasar_aldi_hangara": "{ad} ağır hasar aldı, hangara çekildi.",
+    "gelirlerinden_kredi_geldi": "Gelirlerinden {tutar} kredi geldi.",
+    "yagmadan_hasarli_dondu": "{ad} yağmadan hasarlı döndü."
+  },
+  "Ekip ve işler": {
+    "madencilik": "Madencilik",
+    "kuryelik": "Kuryelik",
+    "yolcu_tasima": "Yolcu taşıma",
+    "kacakcilik": "Kaçakçılık",
+    "seviyen_oldu": "{ad} seviyen {seviye} oldu.",
+    "yolcular_indi_kredi_aldin": "Yolcular indi. {tutar} kredi aldın.",
+    "alicisini_buldu_kredi_aldin": "{ad} alıcısını buldu. {tutar} kredi aldın.",
+    "teslim_edildi_kredi_aldin": "{ad} teslim edildi. {tutar} kredi aldın.",
+    "icin_sure_doldu_is": "{ad} için süre doldu, iş iptal."
+  },
+  "Işın, özel silah, perk": {
+    "kara_borsadan": "Kara borsadan",
+    "pazardan": "Pazardan",
+    "bitti_alabilirsin": "{mad} bitti. {yer} alabilirsin."
+  }
+}
