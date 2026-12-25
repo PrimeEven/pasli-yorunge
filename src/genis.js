@@ -1,5 +1,5 @@
 // ---------- Genişleme: filo, ekip, perk, meslek, fraksiyon, dalgalar ----------
-let savas = null, savasT = 110, dalga = null, dalgaT = 260, aranmaNo = 0, aranmaT = 40, gezginT = 22, gelirT = 0, kayalar = [], kayaT = 0, kusatma = null, istCan = {}, istT = 0, perkT = -99, perkSon = 0, ozelT = 0, isinBoy = { d: 0 };
+let savas = null, savasT = 110, dalga = null, dalgaT = 360, aranmaNo = 0, aranmaT = 40, gezginT = 22, gelirT = 0, kayalar = [], kayaT = 0, kusatma = null, istCan = {}, istT = 0, perkT = -99, perkSon = 0, ozelT = 0, isinBoy = { d: 0 };
 const akt = () => D.filo.find(f => f.id == D.aktif), yeniGemi = g => esitle({ id: D.sayac++, g, govde: GEMILER[g].govde, gel: {}, yuva: [GEMILER[g].silah], boya: null, alev: null, is: 'hangar' });
 const ekibi = (f, r) => D.ekip.filter(e => e.g == f.id && (!r || e.rol == r)), rolGuc = (f, r) => ekibi(f, r).reduce((a, e) => a + e.sv, 0);
 // Eski kayıtları yeni düzene çevirir
@@ -35,13 +35,13 @@ function gezginler() { // haritada dolaşan askerler, paralı askerler, Gorzan a
 }
 
 // ---- Dalgalar ----
-function dalgaKur() { dalga = { no: 0, top: 3 + Math.min(2, gemiDuzey() / 4 | 0), T: 3, yok: 0 }; bildir(metin('genis.korsan_dalgasi_geliyor'), 'kotu'); Ses.cal('alarm'); }
+function dalgaKur() { dalga = { no: 0, top: 2 + Math.min(2, gemiDuzey() / 4 | 0), T: 3, yok: 0 }; bildir(metin('genis.korsan_dalgasi_geliyor'), 'kotu'); Ses.cal('alarm'); }
 const dalgaKalan = () => gemiler.filter(g => g.dalga === dalga).length;
 function dalgaGun(dt) {
-  if (!dalga) { if (dalgaT <= 0) { if (savas?.canli || sakin() || kusatma || D.ceza) dalgaT = 30; else { dalgaT = rast(280, 440); dalgaKur(); } } return; }
-  const k = dalgaKalan(); dalga.T -= dt; if (k) { dalga.T = 5; return; } if (dalga.T > 0) return;
+  if (!dalga) { if (dalgaT <= 0) { if (savas?.canli || sakin() || kusatma || D.ceza) dalgaT = 30; else { dalgaT = rast(420, 600); dalgaKur(); } } return; }
+  const k = dalgaKalan(); dalga.T -= dt; if (k) { dalga.T = 10; return; } if (dalga.T > 0) return;
   if (sakin()) { dalga = null; return; }
-  if (dalga.no >= dalga.top) { const o = 1500 * dalga.top * (1 + gemiDuzey()); D.kredi += o; bildir(metin('genis.korsan_dalgasi_puskurtuldu_kredi', { tutar: para(o) }), 'iyi'); Ses.cal('al'); dalga = null; return; }
+  if (dalga.no >= dalga.top) { const o = 1500 * (dalga.top + 1) * (1 + gemiDuzey()); D.kredi += o; bildir(metin('genis.korsan_dalgasi_puskurtuldu_kredi', { tutar: para(o) }), 'iyi'); Ses.cal('al'); dalga = null; haydutT = Math.max(haydutT, 45); return; }
   dalga.no++; const n = 1 + dalga.no + (gemiDuzey() / 3 | 0), a = rast(0, TAU); for (let i = 0; i < n; i++) { const u = a + rast(-.4, .4), g = belali('korsan', seviyeTip('korsan', gemiDuzey()), ben.x + Math.cos(u) * 300, ben.y + Math.sin(u) * 300, u + Math.PI, { avci: 1 }); g.dalga = dalga; gemiler.push(g); }
   if (dalga.no == dalga.top) { const g = guclendir(gemiEkle('korsan', TIPLER.korsan[Math.min(3, 1 + gemiDuzey() / 2 | 0)], ben.x + Math.cos(a) * 320, ben.y + Math.sin(a) * 320, a + Math.PI, { avci: 1 }), 2.6, 1.5, 1.35, metin('genis.reis', { ad: sec(LAKAP) })); g.ok = 6; g.seviye = 2; g.reis = 1; g.dalga = dalga; gemiler.push(g); }
   Ses.cal('alarm');
@@ -159,7 +159,7 @@ function perkAc() {
 function perkGun(dt) { const a = sure - perkT; if (a > PERK_SURE) return; const p = gemim().perk; perkSon -= dt; if (p == 'tamir') ben.govde = Math.min(ben.govdeM, ben.govde + ben.govdeM * dt * .34 / PERK_SURE); if (perkSon <= 0) { perkSon = p == 'yaylim' ? .22 : .7; if (p == 'yaylim') ozelAt(rast(0, TAU), { ...OZEL.fuze, hasar: 30 }, gemim()); else Sahne.halka(ben.x, ben.y, ben.R * 2.4, p == 'duvar' ? [.08, .28, .5] : [.07, .26, .18], .6); } }
 
 function dunyaOlay(dt) {
-  if (ben.yok) return; dalgaT -= dt; gezginT -= dt; if (gezginT <= 0) { gezginT = rast(26, 60); if (!sakin()) gezginler(); }
+  if (ben.yok) return; if (!dalga) dalgaT -= dt; /* ara, dalga bitince başlar */ gezginT -= dt; if (gezginT <= 0) { gezginT = rast(26, 60); if (!sakin()) gezginler(); }
   if (durum == 'ucus') { dalgaGun(dt); aranmaGun(dt); perkGun(dt); } savasGun(dt); olayGun(dt); dipGun(dt); bizimGun(dt); bykGun(dt); filoGun(dt); istasyonGun(dt); if (durum == 'ucus') { izGun(dt); kacakGun(dt); yerGun(dt); patronGun(dt); } kuyuGun(dt); gelirGun(dt); isGun(dt); kayaGun(dt);
 }
 let soruF = null; function soru(b, m, e, f) { $('soruB').textContent = b; $('soruM').textContent = m; $('soruE').textContent = e; soruF = f; ac('soru'); }

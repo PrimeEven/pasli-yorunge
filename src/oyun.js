@@ -128,7 +128,7 @@ function dogur() {
   yerliDogur(say);
   if (b && say('korsan') < 5 + b.sev * 2 && !dalga) { const [x, y] = kenar(300, 520), L = TIPLER.korsan.filter(q => q.sv <= Math.max(b.sev * 1.6, gemiDuzey())); if (uzak({ x, y }, b) < b.r + 100) for (let n = 0; n < 1 + (Math.random() * 2 | 0); n++) gemiler.push(belali('korsan', Math.random() < .5 ? sec(L) : L[L.length - 1 - (Math.random() * Math.min(2, L.length) | 0)], x + n * 16, y + rast(-14, 14), rast(0, TAU), { ev: b })); }
   if (b && !dalga) bolgeBuyuk(b);
-  if (haydutT <= 0) { haydutT = rast(14, 34); if (!sakin() && say('haydut') < 4) { const [x, y] = kenar(270, 440), n = 1 + (Math.random() * Math.min(3, 1.4 + gemiDuzey() * .4) | 0); for (let k = 0; k < n; k++) gemiler.push(belali('haydut', seviyeTip('haydut'), x + k * 14, y + rast(-12, 12), rast(0, TAU))); } }
+  if (haydutT <= 0 && !dalga) { haydutT = rast(14, 34); if (!sakin() && say('haydut') < 4) { const [x, y] = kenar(270, 440), n = 1 + (Math.random() * Math.min(3, 1.4 + gemiDuzey() * .4) | 0); for (let k = 0; k < n; k++) gemiler.push(belali('haydut', seviyeTip('haydut'), x + k * 14, y + rast(-12, 12), rast(0, TAU))); } }
   if (D.ceza > 0 && askerT <= 0 && !siginakta() && !yerde('uzayli') && sure - gorT < 2) {
     askerT = 19 - yildiz() * 2; const av = gemiler.filter(g => g.avci && uzak(g, ben) < 700).length, at = avciTaraf();
     if (av < yildiz() * 2) { const [x, y] = arkadan(330, 400); for (let k = 0; k < Math.min(1 + yildiz() / 2 | 0, 3); k++) gemiler.push(avciYap(gemiEkle(au ? 'parali' : at, au ? sec(TIPLER.parali.slice(1, 3)) : seviyeTip(at, gemiDuzey() + (yildiz() > 3 ? 1 : 0)), x + k * 18, y, Math.atan2(ben.y - y, ben.x - x), { avci: 1 }))); }
