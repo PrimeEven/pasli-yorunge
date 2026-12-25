@@ -80,6 +80,6 @@
     "savunma_icin": "Defense supply",
     "saldiridan_kaciyorlar": "Evacuees",
     "savunmaya_cephane_yetistirdin_saldiranlar": "You got ammo to the defenders. The attackers are losing ground.",
-    "saldiridan_kacan_yolcuyu_sen": "You evacuated {sayi} passengers from the attack."
+    "saldiridan_kacan_yolcuyu_sen": "You got passengers out of the attack. Rescued: {sayi}."
   }
 }

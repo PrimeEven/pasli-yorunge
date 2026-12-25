@@ -47,7 +47,7 @@
     "kendi_fraksiyonunu_kur": "Found your own faction",
     "kendi_bayragin_olur_istasyonlarini": "Fly your own banner. Your guards defend your stations, tax income rises 25%, and you decide war and peace.",
     "bayragini_sec": "Choose banner",
-    "istasyonun_var_vergiden_dakikada": "You own {sayi} stations. Taxes bring in {tutar} credits/min.",
+    "istasyonun_var_vergiden_dakikada": "Stations owned: {sayi}. Taxes bring in {tutar} credits/min.",
     "henuz_istasyonun_yok_birini": "You have no stations yet. Siege and capture one to fly your banner there.",
     "ile_savastasin_2": " At war with {taraflar}.",
     "ordu_duzeyin_istasyonlarinda_devriye": "Fleet tier {ordu}. {devriye} {ad} units patrol your stations.",

@@ -53,7 +53,7 @@ Oyuncunun gördüğü yazılar `metin/tr` klasöründe durur. Kod bilmeden okuyu
 
 Her satırda solda anahtar, sağda oyunda görünen yazı var. Yalnızca sağdakini değiştir. `oyku.json` içinde anahtar konuşanın adıyla başlar, `secim_` oyuncunun cevabıdır. `{ad}` ve `{tutar}` gibi yerleri oyun doldurur. Cümlede yerleri değişebilir ama silinmez. Yazının başındaki ya da sonundaki boşluk da kalsın.
 
-Yeni bir dil için `metin/tr` klasörünü `metin/en` gibi bir adla kopyalayıp yazıları çevir. Çevrilmeyen yazı Türkçe görünür. Oyunda henüz dil seçme düğmesi yok. Dil, sayfanın `<html lang="tr">` satırından okunur. Generallerin adları kayıtlarda kullanıldığı için `src/diplomasi.js` içinde kaldı. Sayfanın başlığı ve arama motoru açıklaması `src/sayfa.html` içinde.
+Yeni bir dil için `metin/tr` klasörünü `metin/en` gibi bir adla kopyalayıp yazıları çevir. Çevrilmeyen yazı Türkçe görünür. Oyuncu dili ana menüden ya da duraklatma ekranından seçer. Seçim yapılmadıysa oyun Türkçe açılır. Denemek için adresin sonuna `?lang=en` ekleyebilirsin. Generallerin adları kayıtlarda kullanıldığı için `src/diplomasi.js` içinde kaldı. Sayfanın başlığı ve arama motoru açıklaması `src/sayfa.html` içinde.
 
 Bir anahtar eksikse ya da `{ad}` gibi bir yer bozulduysa `node birlestir.js` hangisi olduğunu yazıp durur.
 

@@ -1,6 +1,6 @@
 {
   "Uyarı ekranları": {
-    "askerler": "Patrols",
+    "askerler": "The patrol",
     "kredi_istiyor_teslim_olursan": "{arayan} wants {tutar} credits. If you surrender, you lose your ship, cargo, and cash on hand.",
     "kredi_ode": "Pay {tutar} credits",
     "yaninda_ucan_gemileri_de": " You will also lose any wingmen flying with you.",
@@ -106,7 +106,7 @@
     "hasar_sn": "dps"
   },
   "İşler": {
-    "yolcu": "{sayi} passengers",
+    "yolcu": "Passengers: {sayi}",
     "sure": ", time {sure}",
     "birim_yer_kaplar": ", takes {yer} cargo",
     "kabul_et": "Accept",
@@ -193,7 +193,7 @@
     "govde_2": "{durum}. Hull {oran}%. {ad}.{ek}",
     "gemiden_indir": "Unassign",
     "gemiye_ata": "Assign",
-    "kisilik_yer_bos": "{ekip} crew slots free",
+    "kisilik_yer_bos": "Crew slots free: {ekip}",
     "bu_gemiye_gec": "Pilot this ship",
     "korumaya_al": "Set as wingman",
     "sat_2": "Sell ({tutar})",
@@ -256,13 +256,13 @@
   "Uçuş göstergesi": {
     "km_4": "{ad}, {tutar} km",
     "km_sn": "{hiz} km/s",
-    "korsan_dalgasi_gemi_kaldi": "Pirate wave {no}/{toplam} · {sayi} ships left",
+    "korsan_dalgasi_gemi_kaldi": "Pirate wave {no}/{toplam} · Ships left: {sayi}",
     "korsan_dalgasi_yaklasiyor": "Pirate wave incoming",
     "kusatmasi": "{yer} siege {sayi}%",
-    "dusman": " · {sayi} hostiles",
+    "dusman": " · Hostiles: {sayi}",
     "saldiri_altinda_2": "{yer} under attack{sure}",
     "saldiri_altinda_3": "{gemi} under attack{sure}",
-    "asker_baskini_gemi_kaldi": "Military raid #{no} · {sayi} ships left",
+    "asker_baskini_gemi_kaldi": "Military raid #{no} · Ships left: {sayi}",
     "devriye_gemini_tariyor": "Patrol scanning your ship",
     "devriyeden_uzaklastin": "Out of patrol range",
     "kusat": "Siege",

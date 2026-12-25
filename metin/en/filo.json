@@ -50,7 +50,7 @@
     "hangara_yolla": "Send to hangar",
     "yagma_bolgesi": "Raid zone",
     "dakikada": "{ad}, {tutar}/min",
-    "seferde_kredi_kazandirdi": " Earned {tutar} cr over {sayi} runs.",
+    "seferde_kredi_kazandirdi": " Runs: {sayi}. Earned {tutar} cr.",
     "once_bir_limanda_onarman": " Repair at a port first.",
     "govde": "{durum}. Hull {oran}%.{ek}{ticaret}",
     "yanindakiler": "Wingmen",

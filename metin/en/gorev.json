@@ -51,7 +51,7 @@
     "pesindekiler_gucleniyor_saglam_bir": "The hunters are getting tougher. You need a stronger hull.",
     "simdi_yorunge_senin": ", and now the orbit is yours",
     "saat": "{sayi} hr {sayi2}",
-    "hurdadan_bir_gemiyle_basladin": "You started with a scrap ship{ek}. {hikaye} You flew for {sure} min, took down {avlanan} enemies, and own {sayi} ships."
+    "hurdadan_bir_gemiyle_basladin": "You started with a scrap ship{ek}. {hikaye} You flew for {sure} min and took down {avlanan} enemies. Ships owned: {sayi}."
   },
   "Ayarlar": {
     "kayit_yuklendi": "Save imported.",

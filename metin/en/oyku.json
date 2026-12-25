@@ -36,7 +36,7 @@
     "nezra_baslarinda_pasli_morrok_adinda": "Their boss is a guy named Rusty Morrok. I marked his spot on your map.",
     "hedef_kaeliyi_bul": "Find Kaeli",
     "ipucu_sari_oku_izle": "Follow the yellow arrow.",
-    "morrok_yine_mi_sen_ben": "You again? I'm Rusty Morrok. I've got your friend, and the debt is clear.",
+    "morrok_yine_mi_sen_ben": "You again? I'm Rusty Morrok. I've got your friend, and she still owes me.",
     "morrok_bu_tenekeyle_mi_geldin": "You showed up in that tin can? I'm Rusty Morrok. Your friend owes me money.",
     "morrok_bin_bes_yuz_kredi": "Fifteen hundred credits. Pay up and take her. Otherwise, talk to my crew.",
     "secim_kaeliyi_birak_yoksa_ates": "Let Kaeli go, or I open fire",
@@ -134,7 +134,7 @@
   },
   "6. Skarn": {
     "nezra_daski_buldum_skarnin_arkasinda": "Found Dask. He's hiding behind Skarn, in Rusty Morrok's lair.",
-    "nezra_morrokun_borcunu_odemistin_ama": "You paid Morrok's debt, sure, but Dask is paying him more. You'll still have to fight.",
+    "nezra_morrokun_borcunu_odemistin_ama": "You paid Morrok back, sure, but Dask is paying him more. You'll still have to fight.",
     "nezra_morrok_adamlarini_dusurdugunu_unutmamis": "Morrok hasn't forgotten what you did to his crew. Restock your ammo and repair first.",
     "hedef_morrokun_inine_git": "Go to Morrok's lair",
     "ipucu_once_mermini_doldur_gemini": "Restock ammo and repair your ship first.",
