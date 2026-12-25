@@ -206,7 +206,7 @@ function eslikGun(s, dt) {
   if (!OY.g) { const g = OY.g = gemiEkle('sivil', { ad: metin('oyku.kaelinin_mekigi'), m: 'mekik', govde: 420 + 260 * duzey(), kalkan: 150 + 90 * duzey(), hiz: 40, donus: 1.6, odul: 0 }, s.bas.x, s.bas.y, .4, { oyku: 1, oyYol: son, unvan: metin('oyku.kaeli') }); gemiler.push(g); OY.d = 0; OY.top = uzak(g, son); return; }
   const g = OY.g; if (g.yok) { telsiz(g.govde > 0 ? 'selin' : 'nazli', g.govde > 0 ? metin('oyku.kaeli_seni_goremiyorum_tarlaya_donup') : metin('oyku.nezra_mekigi_vurdular_ama_kaeli')); D.oyku.n--; OY = {}; kaydet(); return; }
   hedefYol = null; const u = uzak(g, ben); if (u > 420 && sure - (OY.uy || -99) > 9) { OY.uy = sure; telsiz('selin', metin('oyku.kaeli_cok_uzaklastin_yanima_don')); }
-  const p = 1 - uzak(g, son) / OY.top; if (p > [.14, .42, .7][OY.d]) { OY.d++; const L = fedailer(OY.d < 3 ? 2 : 3, { x: g.x + 190, y: g.y + (OY.d % 2 ? 150 : -150) }); L.forEach((q, i) => { if (i || OY.d == 1) q.kin = g; }); gemiler.push(...L); Ses.cal('alarm'); telsiz('selin', [metin('oyku.secim_geliyorlar'), metin('oyku.kaeli_bir_grup_daha_sol'), metin('oyku.kaeli_son_duzluk_dayan')][OY.d - 1]); }
+  const p = 1 - uzak(g, son) / OY.top; if (p > [.14, .42, .7][OY.d]) { OY.d++; const L = fedailer(OY.d < 3 ? 2 : 3, { x: g.x + 190, y: g.y + (OY.d % 2 ? 150 : -150) }); L.forEach((q, i) => { if (i || OY.d == 1) q.kin = g; }); gemiler.push(...L); Ses.cal('alarm'); telsiz('selin', [metin('oyku.kaeli_geliyorlar'), metin('oyku.kaeli_bir_grup_daha_sol'), metin('oyku.kaeli_son_duzluk_dayan')][OY.d - 1]); }
   if (uzak(g, son) < 70) { gemiSil(g); Ses.cal('al'); oykuIleri(); }
 }
 // Eski hikâyeyi bitirmiş kayıtlarda seçimlerin karşılığı Yörünge 7 kuşatmasında gelir
@@ -215,7 +215,7 @@ function kusatmaYardim() {
   if (!oykuBitti()) return; if (sc('vale') == 'red') vur(.3, 5, 'selin', metin('oyku.kaeli_kalkanlar_kapandi_simdi_vur')); if (sc('riza') == 'dost') vur(.22, 12, 'riza', metin('oyku.morrok_morrok_borcunu_oduyor_arka')); if (sc('kayit') == 'ordu') vur(.1, 19, 'arikan', metin('oyku.dravik_o_kayit_isimize_cok'));
 }
 function sonYazi() {
-  if (D.oyku.eski) return [sc('vale') == 'kabul' ? metin('oyku.vaelithin_parasiyla_aldigin_gemi') : metin('oyku.kaeli_filtreyi_calistirdi_nezra'), sc('riza') == 'dost' ? metin('oyku.pasli_morrok_simdi_yorungede') : ''].filter(Boolean).join(' ');
+  if (D.oyku.eski) return [sc('vale') == 'kabul' ? metin('oyku.vaelithin_parasiyla_aldigin_gemi') : metin('oyku.kaeli_filtreyi_calistirdi_nezra'), sc('riza') == 'dost' ? metin('oyku.pasli_morrok_yorungede_yolcu') : ''].filter(Boolean).join(' ');
   return [sc('vale') == 'kabul' ? metin('oyku.kaeli_filtreyi_calistirdi_vaelithten') : metin('oyku.kaeli_filtreyi_calistirdi_nezra'), sc('son') == 'yargi' ? metin('oyku.vaelith_yargilaniyor') : metin('oyku.aureayi_artik_bir_konsey'), sc('ilac') == 'nezra' ? metin('oyku.hastanedeki_yataklar_bir_bir') : '', sc('riza') == 'dost' ? metin('oyku.pasli_morrok_yorungede_yolcu') : '', metin('oyku.catida_uc_sandalye_var')].filter(Boolean).join(' ');
 }
 function telsiz(k, m) { const p = document.createElement('p'), b = document.createElement('b'); b.textContent = KISI[k].ad; const r = document.createElement('img'), d = document.createElement('span'); r.src = PORTRE[k].a; r.alt = ''; p.className = 'telsiz'; d.append(b, m); p.append(r, d); $('bildir').append(p); Ses.cal('kilit'); setTimeout(() => p.classList.add('git'), 5600); setTimeout(() => p.remove(), 6200); }

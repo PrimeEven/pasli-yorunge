@@ -37,7 +37,7 @@ function unluDustu(h) { if (h.oyku || !(h.patron !== undefined || LAKAP.includes
 // ---- Olaylar ----
 function olayBaslat(tur, yer) {
   const t = OLAY[tur], o = { no: D.sayac++, tur, yer, kalan: rast(320, 520), is: {} }; if (t.ara) o.lazim = Math.max(12, Math.round(gemim().yuk * 1.2)); // ne kadar mal gerektiği oyuncunun gemisine göre
-  D.olaylar.push(o); haber(istById(yer).yer, buyukHarf(t.m)); bildir(`${YERDE[yer]} ${t.m}`, t.ara ? 'uyari' : ''); return o;
+  D.olaylar.push(o); haber(istById(yer).yer, buyukHarf(t.m)); bildir(metin('dunya.yerde_olay', { yerde: YERDE[yer], olay: t.m }), t.ara ? 'uyari' : ''); return o;
 }
 function olaySec() {
   const L = []; for (const [tur, t] of Object.entries(OLAY)) if (t.sira !== 0 && tur != D.sonOlay) for (const id of t.yer || LEGAL.map(i => i.id)) if (!t.degil?.includes(id) && !olayi(id) && savas?.hedef.id != id && !D.olaylar.some(o => o.tur == tur)) L.push([tur, id]);
