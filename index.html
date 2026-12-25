@@ -232,8 +232,13 @@ const METINLER = {"en":{"arayuz.askerler":"The patrol","arayuz.kredi_istiyor_tes
 const DIL = (() => {
   const q = new URLSearchParams(location.search).get('lang');
   if (q && METINLER[q]) return q;
-  try { const a = JSON.parse(localStorage.getItem('pasli-yorunge-ayar')); if (a?.dil && METINLER[a.dil]) return a.dil; } catch {}
-  return document.documentElement.lang || 'tr';
+  // Seçim yoksa tarayıcının diline bakılır. Dil seçimi gelmeden önce oynamış olan Türkçede kalır. Sonuç saklanır, kayıtlı oyunun dili sonradan değişmez
+  const AYAR = 'pasli-yorunge-ayar'; let a = null, eski = false;
+  try { a = JSON.parse(localStorage.getItem(AYAR)); eski = !!(a || localStorage.getItem('pasli-yorunge-1')); } catch {}
+  if (a?.dil && METINLER[a.dil]) return a.dil;
+  const dil = eski || /^tr\b/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+  try { localStorage.setItem(AYAR, JSON.stringify({ ...a, dil })); } catch {}
+  return dil;
 })();
 document.documentElement.lang = DIL;
 const metin = (() => {
