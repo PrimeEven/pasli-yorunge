@@ -52,6 +52,26 @@ def maske(ad):
     return m[np.clip(((1 - UVN[:, 1]) * h).astype(int), 0, h - 1), np.clip((UVN[:, 0] * w).astype(int), 0, w - 1)]
 
 
+ERKEKSI = {'chin/chin-width-incr': .45, 'chin/chin-bones-incr': .5, 'chin/chin-prominent-incr': .4, 'chin/chin-height-incr': .2, 'head/head-square': .4,
+           'eyebrows/eyebrows-trans-forward': .55, 'eyebrows/eyebrows-trans-down': .5, 'eyes/eye-scale-decr': .3, 'eyes/eye-eyefold-down': .4,
+           'nose/nose-scale-horiz-incr': .3, 'nose/nose-scale-vert-incr': .15, 'nose/nose-width1-incr': .3, 'neck/neck-scale-horiz-incr': .5, 'neck/neck-scale-depth-incr': .4,
+           'mouth/mouth-upperlip-volume-decr': .45, 'mouth/mouth-lowerlip-volume-decr': .35, 'mouth/mouth-scale-horiz-incr': .2, 'cheek/cheek-volume-decr': .3}
+
+
+def erkeksi(k):
+    """Erkek yüzü: geniş çene, öne çıkan alçak kaş, kalın boyun, ince dudak, belirsiz kirpik. sert bunun ne kadar belirgin olacağıdır."""
+    g = k.get('sert', 1. if k.get('erkek', .5) >= .8 else 0.)
+    if not g or 'sert_' in k:
+        return k
+    k = dict(k, sert_=1)
+    a = dict(k.get('ayar', {}))
+    for ad, w in ERKEKSI.items():
+        a[ad] = max(a.get(ad, 0), 0) + w * g * (.5 if ad in a else 1)
+    k.update(ayar=a, kasli=max(k.get('kasli', .5), .7), kirpik=.25, kirpikB=.45, kasK=max(k.get('kasK', 1), .9) * 1.25, kasE=k.get('kasE', 1) * .55, kasY=k.get('kasY', .165) - .03,
+             dudakG=min(k.get('dudakG', .8), .38), sakalG=max(k.get('sakalG', 0), .26), alG=.55)
+    return k
+
+
 def bicim(k):
     """Cinsiyet, yaş, köken, kas ve kilo karışımı, ardından yüz ayarları."""
     v = HV.copy()
@@ -170,6 +190,7 @@ class Insan:
     """Biçimlenmiş gövde: ağ, göz yerleri, yüzdeki işaret noktaları ve saç ile kıyafet için uzaklık alanı."""
 
     def __init__(s, k, kapali):
+        k = erkeksi(k)
         s.k, s.kapali = k, kapali
         v = kol_indir(bicim(k), k.get('kol', 40))
         # gözün açıklığı ve kapanışı
@@ -318,7 +339,7 @@ def deri_renk(k):
         y = lambda a, r: np.exp(-(np.linalg.norm((m - A(a)) / A(r), axis=1)) ** 2)[:, None]
         c = np.tile(t, (len(V), 1))
         al = y(s.on(E[0] + .1, E[2] - .3), (.2, .25, .15)) * .7 + y(s.burun, (.12, .13, .1)) * .8 + w['kulak'][:, None] * .5
-        c = c * (1 + A([.2, -.13, -.13]) * np.clip(al, 0, 1.1))
+        c = c * (1 + A([.2, -.13, -.13]) * np.clip(al, 0, 1.1) * k.get('alG', 1))
         c = c * (1 - .25 * k.get('halkaG', .5) * y(s.on(E[0], E[2] - .16), (.15, .2, .05)))
         q = yum(.25, .8, w['dudak'])[:, None] * k.get('dudakG', .8)
         c = c * (1 - q) + A(lin(k['dudakR'])[:3]) * q
@@ -403,6 +424,7 @@ def kas_kirpikler(s, ana, atla=()):
             q = q[q[:, 0].argsort()]
             if s.kapali:
                 yk = -.3
+            bo *= k.get('kirpikB', 1)
             for u in np.linspace(.3, 7.8, int(sk * k.get('kirpik', 1))):
                 j = int(u)
                 a = q[j] + (q[j + 1] - q[j]) * (u - j)

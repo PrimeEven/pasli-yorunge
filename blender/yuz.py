@@ -17,7 +17,7 @@ def ek(s, b, tip, isikr):
     if 'kulak' in tip: kulaklik(s, b, me, me, ca)
     if 'gozluk' in tip: gozluk(s, b, me, dm, mat('cam', isikr, puruz=.08, kat=1, isik=.5))
     if 'vizor' in tip:
-        on_, e = s.on(0, .1)[1] - .07, s.kulak_yer
+        on_ = min(s.on(x, z)[1] for x in (0, .12, .25, .35) for z in (.05, .13, .2)) - .06
         sekil('vz', lambda P: np.maximum((np.abs(np.hypot(P[..., 0] / .86, (P[..., 1] + .1) / (-on_ - .1)) - 1) - .022) * .8, np.maximum(np.abs(P[..., 2] - .07) - .14, P[..., 1] + .35)), mat('vizor', isikr, .1, .06, isik=.9, kat=1), b, (-1.1, -1.3, -.3), (1.1, 0, .5), .015); kemer(s, b, dm, .1, .0, .05)
         [silindir('vk', (q * .76, -.3, .08), (q * .91, -.3, .08), .15, me, b, .02) for q in (1, -1)]
     if 'bere' in tip:
@@ -30,6 +30,7 @@ def kisi(i, o):
         s, b = bas(dict(dict(kasR=o['sacR'], halkaG=.4, kol=42, ifade={'mouth-corner-puller': .25}), **o['k']), kp); m = sac_mat(o['sacR'], .45, .5)
         sac(s, b, o.get('sac'), o['sacR']); ek(s, b, o.get('ek', ()), o['isik'])
         if 'sakal' in o: sakal_(s, b, m, 6500, o['sakal'], .05, 1); biyik(s, b, m, 1500, .15, .03)
+        if 'kirli' in o: sakal_(s, b, sac_mat(o['kirli'], .5, .4), 3600, .035, .01, 0); biyik(s, b, sac_mat(o['kirli'], .5, .4), 900, .05, .012)
         r = .62 + .14 * o['k']['erkek']; tu, ya = mat('tulum', o['kum'], puruz=.75, kir=.5, cizik=45), mat('yaka', o['yakaR'], .2, .5, kir=.4)
         sekil('ic', ust_(s, .035, r - .08), mat('ic', '#26282b', puruz=.8), **GK); sekil('govde', ust_(s, .1, r, .08), tu, **GK); sekil('yaka', yaka_(s, -2.05, -1.28, r + .03, r + .11, .045, .14), ya, **YK)
         if i % 2: U = s.govde(.14, .09); sekil('omuz', lambda P: np.maximum(np.abs(U(P)) - .045, .75 - np.abs(P[..., 0]) + .3 * (P[..., 2] + 2)), ya, **GK)
@@ -42,8 +43,8 @@ Y = [dict(sac='kisa', sacR='#1c1512', sakal=.1, ek=('kulak',), isik='#56c8ff', k
  dict(sac='ibik', sacR='#2fb8a0', ek=('implant',), isik='#5affc8', kum='#2a2d33', yakaR='#a03a2a', ana='#d0fff0', kenar='#ff5a8a', zemin='#0c1c1c', k=dict(erkek=.1, yasli=.05, kilo=.4, kasli=.6, ten='#6f4732', dudakR='#5e322c', kasR='#14100e', iris='#a8742a', koken=AF, ayar={'cheek/cheek-bones-incr': .4})),
  dict(sac='arka', sacR='#c8c2b4', isik='#a58aff', kum='#3a3450', yakaR='#b0a070', ana='#e6dcff', kenar='#ffb060', zemin='#181426', k=dict(erkek=.1, yasli=.9, kilo=.4, ten='#d8b090', dudakR='#a8685c', dudakG=.6, iris='#5d7f6a', kasR='#8f8878', kasK=.7, kirisik=.9, koken=dict(caucasian=.8, asian=.2), ayar={'cheek/cheek-bones-incr': .5, 'nose/nose-hump-incr': .3})),
  dict(sac='bukle', sacR='#120e0c', isik='#ffcf4a', kum='#a06a1c', yakaR='#3a3c40', ana='#ffe2b0', kenar='#4ab0a0', zemin='#22180a', k=dict(erkek=0, kilo=.5, ten='#5c3a28', dudakR='#5c2c26', iris='#5a3418', kasK=.7, kirpik=1.2, koken=AF, ifade={'mouth-corner-puller': .5})),
- dict(sac='', sacR='#2a201a', ek=('vizor',), isik='#ff4a2a', kum='#3a3d42', yakaR='#6d3a2a', ana='#ffd0c0', kenar='#4a8aff', zemin='#1c0f0c', k=dict(erkek=1, yasli=.2, kasli=.95, kilo=.6, ten='#a87456', dudakR='#7d4a3c', dudakG=.6, iris='#5d4a3a', kasK=1.1, sakalG=.3, ayar={'head/head-square': .6, 'chin/chin-width-incr': .5, 'chin/chin-prominent-incr': .4}, ifade={'mouth-depression': .2})),
- dict(sac='kisa', sacR='#c8963c', ek=('kulak', 'implant'), isik='#7ad0ff', kum='#c8ccd0', yakaR='#2f6f9a', ana='#e0f2ff', kenar='#ff8a5c', zemin='#0f1c26', k=dict(erkek=.9, kilo=.4, ten='#e2b89c', dudakR='#b57566', dudakG=.6, iris='#4a8ac8', kasR='#a87a30', kirpik=.6, ayar={'head/head-oval': .3}, ifade={'mouth-corner-puller': .5})),
+ dict(sac='', sacR='#2a201a', ek=('vizor',), isik='#ff4a2a', kum='#3a3d42', yakaR='#6d3a2a', ana='#ffd0c0', kenar='#4a8aff', zemin='#1c0f0c', k=dict(erkek=1, kasY=.27, yasli=.2, kasli=.95, kilo=.6, ten='#a87456', dudakR='#7d4a3c', dudakG=.6, iris='#5d4a3a', kasK=1.1, sakalG=.3, ayar={'head/head-square': .6, 'chin/chin-width-incr': .5, 'chin/chin-prominent-incr': .4}, ifade={'mouth-depression': .2})),
+ dict(sac='kisa', sacR='#c8963c', kirli='#b07c34', ek=('kulak', 'implant'), isik='#7ad0ff', kum='#c8ccd0', yakaR='#2f6f9a', ana='#e0f2ff', kenar='#ff8a5c', zemin='#0f1c26', k=dict(erkek=1, sert=1.4, sakalG=.42, kilo=.4, ten='#e2b89c', dudakR='#b57566', dudakG=.6, iris='#4a8ac8', kasR='#a87a30', kirpik=.6, ayar={'head/head-oval': .3}, ifade={'mouth-corner-puller': .5})),
  dict(sac='', sacR='#3a2a20', sakal=.2, ek=('bere',), isik='#8f2f24', kum='#4a5a44', yakaR='#33383a', ana='#ffd8b8', kenar='#6ac08a', zemin='#141c14', k=dict(erkek=1, yasli=.35, kilo=.6, ten='#cf9c7a', dudakR='#9a5a4a', iris='#5d7f6a', kasK=1.1, kirpik=.6, kirisik=.4, ayar={'nose/nose-hump-incr': .4}, ifade={'mouth-corner-puller': .4})),
  dict(sac='arka', sacR='#171a24', ek=('gozluk',), isik='#5ae0ff', kum='#7c2f3a', yakaR='#c8b890', ana='#d8f4ff', kenar='#ff6a5a', zemin='#1c0f18', k=dict(erkek=0, kilo=.45, ten='#d2a27c', dudakR='#b0665a', iris='#3a2a1c', kasK=.7, kirpik=1.2, koken=AS, ifade={'mouth-corner-puller': .35}))]
 KISI.update({f'y{i}': (kisi(i, o), (-.38, .36)[i % 2], (.02, -.02)[i % 2], (.03, -.03)[i % 3 == 0]) for i, o in enumerate(Y)}); UST.update(y3=.16)

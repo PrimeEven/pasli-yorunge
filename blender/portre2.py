@@ -4,7 +4,7 @@ def bas(k, kp):
     """Karakterin derisi, gözleri ve kaşları. Kalan her şey bunun üstüne giyilir."""
     s = Insan(k, kp)
     b = bos()
-    s.deri(b, mat('deri', puruz=k.get('puruz', .46), sss=.2, renkA='renk'), deri_renk(k))
+    s.deri(b, mat('deri', puruz=k.get('puruz', .46), sss=.2, renkA='renk'), deri_renk(s.k))
     gozler(s, b, k.get('gozsuz', ()))
     kas_kirpikler(s, b, k.get('gozsuz', ()))
     return s, b
@@ -134,11 +134,12 @@ def morrok(kp):
         x = 1.3 + i * .24; z = np.linspace(-3, -1.1, 80); u = U(np.c_[np.full(80, x), np.full(80, .1), z]); j = np.where(u < .03)[0]; z0 = z[j[-1]] if len(j) else -2; silindir('diken', (x, .1, z0), (x + .1 + i * .06, .05, z0 + .32), .05, ce)
     return b, '#ff7a4a', '#4a8aff', '#240c08'
 def vale(kp):
-    k = dict(erkek=1., yasli=.5, kasli=.45, kilo=.28, ten='#e0bda6', dudakR='#b27a72', dudakG=.6, iris='#8f7fe0', kasR='#a8966a', kasK=.75, kasE=1.3, halkaG=.7, kisik=.05, kirpik=.6, puruz=.4, kirisik=.35, kol=42,
+    k = dict(erkek=1., sert=1.35, sakalG=.5, yasli=.5, kasli=.45, kilo=.28, ten='#e0bda6', dudakR='#b27a72', dudakG=.6, iris='#8f7fe0', kasR='#a8966a', kasK=.75, kasE=1.3, halkaG=.7, kisik=.05, kirpik=.6, puruz=.4, kirisik=.35, kol=42,
              ayar={'cheek/cheek-bones-incr': .7, 'cheek/cheek-volume-decr': .35, 'head/head-oval': .3, 'chin/chin-prominent-incr': .2, 'nose/nose-scale-vert-incr': .2, 'nose/nose-point-width-decr': .3}, ifade={'mouth-corner-puller': .22, 'eyebrows-right-up': .35})
     s, b = bas(k, kp); F = s.F; m = sac_mat('#e9dfc4', .25, .25); E = s.goz
     sart = lambda v: (v[:, 2] > .52 + np.clip(-v[:, 1], 0, 1) * .36 - .95 * np.clip(v[:, 1] + .3, 0, .85)) & (v[:, 2] > -.45) & (np.abs(v[:, 0]) < .78)
     teller('sac', tara(F, s.yuzey(8800, sart), lambda p, t: np.c_[p[:, 0] * .25, 1 + 0 * p[:, 0], np.where(p[:, 1] < .3, .22, -1.) - .9 * t], 1.3, 22, .08, .5, dag=.045, tut=1), .0058, m, b)
+    sakal_(s, b, sac_mat('#b5ab94', .5, .4), 4200, .045, .012, 0); biyik(s, b, sac_mat('#b5ab94', .5, .4), 900, .05, .012)   # kısa kırlaşmış sakal
     al, mo, ka = mat('altin', '#e0b04c', 1, .18), mat('mor', '#a58aff', isik=4), mat('kadife', '#2c1a4a', puruz=.7, cizik=60); e = s.kulak_yer; y0 = E[1] - .25
     halka('monokl', (E[0], y0, E[2]), .175, .015, al, b, (1.57 + .05, 0, .16)); c = silindir('mc', (E[0], y0, E[2]), (E[0], y0 - .007, E[2]), .168, mat('mcam', '#cbb8ff', puruz=.03), b, .001); q = c.data.materials[0].node_tree.nodes['Principled BSDF']; q.inputs['Alpha'].default_value = .14
     boru([(e[0] - .04, e[1] - .15, e[2] + .2), tuple(s.on(.62, .13, -.07)), tuple(s.on(.55, .1, -.08)), (E[0] + .175, y0 + .03, E[2] + .03)], .012, al, b); boru([(E[0] + .16, y0, E[2] - .06), tuple(s.on(.5, -.5, -.05)), (.5, -.55, -1.25)], .006, al, b); [halka('c', (e[0] + .05, e[1] + .02, e[2] + .2 - i * .12), .045, .011, al, b, (0, 1.57, 0)) for i in range(3)]

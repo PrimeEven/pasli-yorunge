@@ -159,7 +159,7 @@ def dask(kp):
 
 
 def ozrik(kp):
-    k = dict(erkek=1., yasli=.62, kasli=.6, kilo=1., ten='#b27a5a', dudakR='#844a3c', dudakG=.6, iris='#5a4326', kasR='#2a2422', kasK=1.5, kasE=.4, sakalG=.35, kisik=.14, kirpik=.5, kirisik=1., halkaG=1., kol=38,
+    k = dict(erkek=1., sert=.6, yasli=.62, kasli=.6, kilo=1., ten='#b27a5a', dudakR='#844a3c', dudakG=.6, iris='#5a4326', kasR='#2a2422', kasK=1.5, kasE=.4, sakalG=.35, kisik=.14, kirpik=.5, kirisik=1., halkaG=1., kol=38,
              ayar={'head/head-fat-incr': .8, 'head/head-square': .4, 'neck/neck-double-incr': .7, 'neck/neck-scale-horiz-incr': .5, 'nose/nose-scale-horiz-incr': .5, 'nose/nose-volume-incr': .5, 'chin/chin-width-incr': .5}, ifade={'eyebrows-*-down': .35, 'mouth-depression': .3})
     s, b = bas(k, kp); F = s.F; m = sac_mat('#6f6a66', .3, .5)
     sart = lambda v: (v[:, 2] < .42) & (v[:, 2] > -.42) & (v[:, 1] > -.12) & (np.abs(v[:, 0]) < .84)
