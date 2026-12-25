@@ -119,8 +119,9 @@ def don_(a, b):
     return A(Vector(a).rotation_difference(Vector(b)).to_matrix())
 
 
-def kol_poz(v, yan, bilek, dirsek, yon, avuc, kivir=.35):
-    """Kolu omuzdan ele kadar yerleştirir. bilek hedef nokta, dirsek bükülme tarafı, yon parmakların, avuc avucun baktığı yön."""
+def kol_poz(v, yan, bilek, dirsek, yon, avuc, kivir=.35, bitisik=.7):
+    """Kolu omuzdan ele kadar yerleştirir. bilek hedef nokta, dirsek bükülme tarafı, yon parmakların, avuc avucun baktığı yön.
+    kivir parmakların gevşek kıvrımı, serçeye doğru artar. bitisik parmakların ne kadar yan yana durduğu."""
     y = yan.lower()
     j = lambda ad: v[nokta_(f'joint-{y}-{ad}')].mean(0)
     S, D, W = j('shoulder'), j('elbow'), j('hand')
@@ -152,14 +153,21 @@ def kol_poz(v, yan, bilek, dirsek, yon, avuc, kivir=.35):
     K = {'upperarm01': (R1, S, S), 'upperarm02': (R1, S, S), 'lowerarm01': (R2, D, D1), 'lowerarm02': (Ry, W, W1), 'wrist': (R3, W, W1)}
     for i in range(1, 5):
         K[f'metacarpal{i}'] = K['wrist']
-    eks_ = np.cross(f0, n0)
-    eks_ /= np.linalg.norm(eks_)
+    n0 = n0 / np.linalg.norm(n0)
+    duz = lambda q: (q - n0 * (q @ n0)) / np.linalg.norm(q - n0 * (q @ n0))
+    don = lambda a, e: A(Matrix.Rotation(a, 3, Vector(e)))
+    orta = duz(j('finger-3-4') - j('finger-3-1'))
     for i in range(1, 6):
         R, o, o1 = K['wrist']
+        d = duz(j(f'finger-{i}-4') - j(f'finger-{i}-1'))
+        aci = math.atan2(np.cross(d, orta) @ n0, d @ orta)          # orta parmağa olan açıklık
+        yana = don(aci * (bitisik * .45 if i == 1 else bitisik), n0)
+        eks_ = np.cross(d, n0)
         for t in range(1, 4):
             h = j(f'finger-{i}-{t}')
             h1 = R @ (h - o) + o1
-            R = R @ A(Matrix.Rotation(kivir * (.3 if i == 1 else 1) * (.7 + .3 * t), 3, Vector(eks_)))
+            a = kivir * ((0, .15, .3)[t - 1] if i == 1 else (.55, 1., .6)[t - 1] * (.7, .95, 1.1, 1.2)[i - 2])
+            R = R @ yana @ don(a, eks_) if t == 1 else R @ don(a, eks_)
             o, o1 = h, h1
             K[f'finger{i}-{t}'] = (R, o, o1)
     s, t = np.zeros_like(v), np.zeros(len(v))
@@ -219,7 +227,7 @@ class Insan:
         for i in range(4):
             np.add.at(n, q[:, i], fn)
         s.n = n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-9)
-        s.dudak, s.kulak = maske('lips'), maske('ears')
+        s.dudak, s.kulak, s.tirnak = maske('lips'), maske('ears'), maske('fingernails')
         s._dis(q, fn)
         b = np.zeros(len(s.v), bool)
         b[np.unique(q)] = True
@@ -270,11 +278,13 @@ class Insan:
         return lambda P: map_coordinates(F, np.moveaxis((P - A(lo)) / vx, -1, 0), order=1, mode='nearest') - pay
 
     def elde(s, P, pay=0.):
-        """Bileğin ötesinde artı, kolda eksi. Kol ağzını keser, eldiveni boyar."""
+        """Bileğin ötesinde artı, kolda eksi. Kol ağzını keser."""
         d = np.full(P.shape[:-1], -9.)
         for W, f in s.el:
             q = P - W
-            d = np.maximum(d, np.where(np.linalg.norm(q, axis=-1) < 2.6, q @ f + pay, -9.))
+            b = q @ f
+            yan = np.linalg.norm(q - b[..., None] * f, axis=-1)          # elin ekseninden uzaklık, gövdeye değmesin
+            d = np.maximum(d, np.where(np.linalg.norm(q, axis=-1) < 2.6, np.minimum(b + pay, .95 - yan), -9.))
         return d
 
     def deri(s, ana, m, renk, ust=99, alt=None):
@@ -287,7 +297,7 @@ class Insan:
         import bmesh
         e = bpy.data.meshes.new('deri')
         e.from_pydata(s.v[ix].tolist(), [], [[int(y[i]) for i in q] for q in f])
-        for ad, w in (('dudak', s.dudak), ('kulak', s.kulak)):
+        for ad, w in (('dudak', s.dudak), ('kulak', s.kulak), ('tirnak', s.tirnak)):
             e.attributes.new(ad, 'FLOAT', 'POINT').data.foreach_set('value', w[ix].astype(np.float32))
         o = bpy.data.objects.new('deri', e)
         bpy.context.collection.objects.link(o)
@@ -300,7 +310,7 @@ class Insan:
         t.vertices.foreach_get('co', V)
         V = V.reshape(-1, 3).astype(float)
         w = {}
-        for ad in ('dudak', 'kulak'):
+        for ad in ('dudak', 'kulak', 'tirnak'):
             w[ad] = np.empty(n, np.float32)
             t.attributes[ad].data.foreach_get('value', w[ad])
         if s.k.get('kirisik'):
@@ -360,8 +370,8 @@ def deri_renk(k):
             q = np.clip(1.15 - np.linalg.norm((V - s.on(x, z)) / A(r), axis=1) + n, 0, 1)[:, None] * g
             c = c * (1 - q) + A([.03, .025, .02]) * q
         if s.el:
-            q = (s.elde(V, .25) > 0)[:, None]
-            c = np.where(q, A(lin(k.get('eldiven', '#a9c4c2'))[:3]), c)
+            q = yum(.35, .8, w['tirnak'])[:, None] * .55
+            c = c * (1 - q) + np.clip(t * A([1.25, 1.12, 1.15]), 0, 1) * q
         return np.clip(c, 0, 1)
     return f
 
