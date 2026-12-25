@@ -34,9 +34,32 @@ Oyun seni hedeflerle yönlendirir. Hikâyede kankan Kaeli'yi kurtarır, Dünya'n
 
 Telefonda ekrandaki düğmelerle oynanır. Hızlan düğmesine kısa dokununca gemi yana kaçar. İki parmakla yakınlaşıp uzaklaşırsın.
 
+## Yazıları değiştirmek
+
+Oyuncunun gördüğü yazılar `metin/tr` klasöründe durur. Kod bilmeden okuyup düzeltebilirsin.
+
+| Dosya | İçinde ne var |
+| --- | --- |
+| `oyku.json` | Hikâyenin konuşmaları, seçimleri, hedefleri ve sonu, bölüm bölüm |
+| `giris.json` | Açılış hikâyesi |
+| `gorev.json` | İlk uçuştan sona kadar oyuncuya verilen hedefler |
+| `veri.json` | Gemi, silah, mal, liman ve gezegen adları, açıklamaları |
+| `dunya.json`, `borsa.json` | Kıtlık, bolluk ve haberler |
+| `diplomasi.json`, `bizim.json` | Fraksiyonlar, generaller, oyuncunun kendi fraksiyonu |
+| `filo.json`, `buyuk.json` | Filo emirleri, ticaret seferleri, haritada dolaşan büyük gemiler |
+| `arayuz.json` | Liman sekmeleri, harita listesi, uçuş göstergesi |
+| `sayfa.json` | Menü, duraklatma ekranı ve sabit düğmeler |
+| `oyun.json`, `dovus.json`, `genis.json`, `yeni.json`, `sektor.json`, `harita.json` | Uçarken çıkan bildirimler, harita adları |
+
+Her satırda solda anahtar, sağda oyunda görünen yazı var. Yalnızca sağdakini değiştir. `oyku.json` içinde anahtar konuşanın adıyla başlar, `secim_` oyuncunun cevabıdır. `{ad}` ve `{tutar}` gibi yerleri oyun doldurur. Cümlede yerleri değişebilir ama silinmez. Yazının başındaki ya da sonundaki boşluk da kalsın.
+
+Yeni bir dil için `metin/tr` klasörünü `metin/en` gibi bir adla kopyalayıp yazıları çevir. Çevrilmeyen yazı Türkçe görünür. Oyunda henüz dil seçme düğmesi yok. Dil, sayfanın `<html lang="tr">` satırından okunur. Generallerin adları kayıtlarda kullanıldığı için `src/diplomasi.js` içinde kaldı. Sayfanın başlığı ve arama motoru açıklaması `src/sayfa.html` içinde.
+
+Bir anahtar eksikse ya da `{ad}` gibi bir yer bozulduysa `node birlestir.js` hangisi olduğunu yazıp durur.
+
 ## Kodu değiştirmek
 
-Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haber metinleri `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Hikâyenin bölümleri, konuşmaları ve seçimleri `src/oyku.js` içinde. Filo emirleri ve ticaret seferleri `src/filo.js`, oyuncunun kendi fraksiyonu `src/bizim.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
+Kaynak dosyalar `src` klasöründe. Fiyatlar, gemiler ve silahlar `src/veri.js` içinde. Kıtlık, bolluk ve haberler `src/dunya.js` içinde. Fraksiyonların ilişkileri, savaşlar, generaller ve görevleri `src/diplomasi.js` içinde. Haritada dolaşan korvet ve kruvazörlerin rotaları `src/buyuk.js` içinde. Hikâyenin bölümleri ve seçimlerin sonuçları `src/oyku.js` içinde. Filo emirleri ve ticaret seferleri `src/filo.js`, oyuncunun kendi fraksiyonu `src/bizim.js` içinde. Değişiklikten sonra `index.html` dosyasını yeniden oluştur.
 
 ```bash
 node birlestir.js
@@ -79,7 +102,7 @@ python blender/portre3.py portre 480 64 dask dask+ sael sael+ oune oune+ ozrik o
 python blender/portre_paket.py portre yeni
 ```
 
-Açılış hikâyesinin sekiz sahnesi `blender/giris.py` ile kurulup resme çevriliyor. Her sahnenin bir de derinlik resmi çıkar. `src/giris.js` bu ikisinden hareketli sahneyi yapar, metinler ve kamera yolları da oradadır. Hepsini çizmek ekran kartı olmayan bir bilgisayarda yarım saat kadar sürer. Tek sahneyi yenilemek için komutun sonuna adını ekle.
+Açılış hikâyesinin sekiz sahnesi `blender/giris.py` ile kurulup resme çevriliyor. Her sahnenin bir de derinlik resmi çıkar. `src/giris.js` bu ikisinden hareketli sahneyi yapar, kamera yolları da oradadır. Hepsini çizmek ekran kartı olmayan bir bilgisayarda yarım saat kadar sürer. Tek sahneyi yenilemek için komutun sonuna adını ekle.
 
 ```bash
 node araclar/gemi_aktar.js gemiler hurda asker birlik konsor yat mekik yolcu kalyon dretnot ist_asker p_levha p_kiris p_tank p_nozul p_modul p_gunes p_varil p_sandik

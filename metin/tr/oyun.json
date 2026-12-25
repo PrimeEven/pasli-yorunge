@@ -1,0 +1,47 @@
+{
+  "Ateş": {
+    "dikkat_et_araya_girdi": "Dikkat et, {ad} araya girdi.",
+    "dost_gemiye_ates_ediyorsun": "Dost gemiye ateş ediyorsun. Devam edersen aranacaksın.",
+    "araniyorsun_askerler_yolda": "Aranıyorsun. Askerler yolda.",
+    "odul_baskasina_gitti": "Ödül başkasına gitti",
+    "seri": ", {sayi}. seri",
+    "seri_icin": ", {sayi}. seri için +{tutar}",
+    "dusuruldu_kredi_odul": "{unvan} düşürüldü. {tutar} kredi ödül{ek}.",
+    "dusuruldu_kredi_savas_primi": "{ad} düşürüldü. {tutar} kredi savaş primi.",
+    "kendi_askerini_vurdugun_icin": "Kendi askerini vurduğun için fraksiyondan atıldın."
+  },
+  "Sandıklar ve hurda": {
+    "ambar_dolu": "Ambar dolu."
+  },
+  "Girdi": {
+    "yakinda_dusman_varken_hizli": "Yakında düşman varken hızlı seyir açılmaz."
+  },
+  "Oyuncu": {
+    "onunu_kestiler_hizli_seyir": "Önünü kestiler. Hızlı seyir kapandı.",
+    "pasifist_bolgesinde_silahlar_calismiyor": "Pasifist bölgesinde silahlar çalışmıyor.",
+    "bundan_otesi_bosluk_geri": "Bundan ötesi boşluk. Geri dön.",
+    "aurea": "Aurea",
+    "siginak": "Sığınak",
+    "acik_uzay": "Açık uzay",
+    "korsan_bolgesi": "{ad} korsan bölgesi.",
+    "burasi_ozel_bolge_aurea": "Burası özel bölge. Aurea geçiş iznin yoksa geri dön.",
+    "parali_askerler_ates_aciyor": "Paralı askerler ateş açıyor."
+  },
+  "Suç, teslim, ölüm": {
+    "cezayi_odemek_icin_kredi": "Cezayı ödemek için {tutar} kredi daha lazım.",
+    "kredi_ceza_odedin_kimse": "{tutar} kredi ceza ödedin. Kimse seni aramıyor.",
+    "seni_dunya_yorungesine_eski": "Seni Dünya yörüngesine, eski gemine bıraktılar."
+  },
+  "Yanaşma": {
+    "pesinde_dusman_varken_kapiyi": "Peşinde düşman varken kapıyı açmıyorlar.",
+    "dusman_istasyonu_seni_iceri": "Düşman istasyonu seni içeri almıyor.",
+    "seni_iceri_almiyorlar_herkes": "Seni içeri almıyorlar. Herkes Sael'i senin öldürdüğünü sanıyor.",
+    "baron_ozrik_kapilari_sana": "Baron Ozrik kapıları sana kapattı.",
+    "gorzan_seni_iceri_almiyor": "Gorzan seni içeri almıyor. Önce haraç yollayıp aranı düzelt.",
+    "seni_unutmadi_cezani_odemeden": "{sahip} seni unutmadı. Cezanı ödemeden içeri almazlar.",
+    "altin_rihtim_yalnizca_gecis": "Altın Rıhtım yalnızca geçiş izni olanları alıyor."
+  },
+  "Durum geçişleri": {
+    "nezra_eski_filtreler_dayanmadi_dunyanin": "Eski filtreler dayanmadı, Dünya'nın havası yine bozuldu. Bunu ancak Kaeli'nin filtresi kalıcı çözer."
+  }
+}

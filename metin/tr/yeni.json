@@ -1,0 +1,25 @@
+{
+  "Kilitlenme": {
+    "yakinda_kilitlenecek_gemi_yok": "Yakında kilitlenecek gemi yok."
+  },
+  "Aranma ve sabıka": {
+    "aurea": "Aurea",
+    "izini_kaybettirdin_seni_unutmadi": "İzini kaybettirdin. {arayan} seni unutmadı.",
+    "bolgesine_giremezsin_seni_gorunce": "{sahip} bölgesine giremezsin. Seni görünce ateş edecekler.",
+    "askerler_kacak_yuvandaki_silahi": "Askerler kaçak yuvandaki silahı gördü.",
+    "askerler_yasakli_silahini_gordu": "Askerler yasaklı silahını gördü."
+  },
+  "Kaçakçılık": {
+    "kacak_mali_buldular_ve": "Kaçak malı buldular ve el koydular."
+  },
+  "Korsan patronları": {
+    "korsan_kruvazoru": "Korsan kruvazörü",
+    "seni_fark_etti": "{unvan} seni fark etti.",
+    "adamlarini_cagirdi": "{unvan} adamlarını çağırdı.",
+    "dusuruldu_yuku_etrafa_sacildi": "{unvan} düşürüldü. Yükü etrafa saçıldı."
+  },
+  "Güneş, kara delik, kuyruklu yıldız, mezarlık": {
+    "gunese_cok_yaklastin_govde": "Güneşe çok yaklaştın. Gövde yanıyor.",
+    "kara_delik_gemini_parcaliyor": "Kara delik gemini parçalıyor."
+  }
+}

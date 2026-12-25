@@ -1,0 +1,30 @@
+{
+  "Silah yuvaları": {
+    "kara_borsadan": "Kara borsadan",
+    "pazardan": "Pazardan",
+    "bitti_doldurabilirsin": "{mad} bitti. {yer} doldurabilirsin.",
+    "silahlar_asiri_isindi": "Silahlar aşırı ısındı."
+  },
+  "Dronlar": {
+    "tamir_dronu": "Tamir dronu",
+    "hasar_almadiginda_govdeni_onarir": "Hasar almadığında gövdeni onarır.",
+    "savas_dronu": "Savaş dronu",
+    "yakindaki_dusmanlara_ates_eder": "Yakındaki düşmanlara ateş eder.",
+    "dron_lazeri": "Dron lazeri"
+  },
+  "Mafya": {
+    "mafyaya_ates_ediyorsun_devam": "Mafyaya ateş ediyorsun. Devam edersen hepsi peşine düşer.",
+    "mafyayi_karsina_aldin": "Mafyayı karşına aldın.",
+    "yakindaki_korsanlar_sana_saldirdi": "Yakındaki korsanlar sana saldırdı."
+  },
+  "Korsan gezegenine asker baskını": {
+    "baskin_puskurtuldu_korsanlar_kredi": "Baskın püskürtüldü. Korsanlar {tutar} kredi verdi.",
+    "korsanlar_baskini_puskurttu": "Korsanlar baskını püskürttü.",
+    "asker_baskini_geliyor_onlerine": "{no}. asker baskını geliyor. Önlerine gelene ateş edecekler."
+  },
+  "Bölgelerin kendi gemileri": {
+    "zifir_mafyanin_yeri_sen": "Zifir mafyanın yeri. Sen saldırmazsan onlar da saldırmaz.",
+    "skarn_korsanlar_burada_kimseye": "Skarn. Korsanlar burada kimseye dokunmaz ama askerler baskın yapar.",
+    "pasifist_bolgesindesin_burada_kimse": "Pasifist bölgesindesin. Burada kimse kimseye ateş edemez."
+  }
+}

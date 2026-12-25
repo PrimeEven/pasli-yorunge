@@ -13,7 +13,7 @@ const don = (g, h, d, ha, r) => ha + (g.yon ||= Math.random() < .5 ? 1 : -1) * (
 function dovusTarz(g, h, d, ha, dt) { // doğru dönerse bu karede geminin kararı verildi
   if (g.R > 9 || g.dost || h.istasyon || g.patron !== undefined) return false; g.tarz ||= tarzSec(g); g.korkak ??= KANUNSUZ[g.taraf] && !g.unvan && !g.oyku && Math.random() < .4;
   if (g.korkak && g.govde < g.govdeM * .35) {
-    if (!g.kacti) { g.kacti = 1; g.nisT = 0; for (let i = 0; i < 2; i++) sandik(g.x, g.y, sec(['hurda', 'yakit', 'silah']), 1 + (Math.random() * 2 | 0), 12); if (h === ben) bildir(`${g.ad} yükünü bırakıp kaçıyor.`); }
+    if (!g.kacti) { g.kacti = 1; g.nisT = 0; for (let i = 0; i < 2; i++) sandik(g.x, g.y, sec(['hurda', 'yakit', 'silah']), 1 + (Math.random() * 2 | 0), 12); if (h === ben) bildir(metin('dovus.yukunu_birakip_kaciyor', { ad: g.ad })); }
     sur(g, ha + Math.PI + Math.sin(sure * 2.4 + g.bek * 9) * .5, 1.35, dt); return true;
   }
   if (h === ben && !g.hak) { g.nisT = 0; sur(g, don(g, h, d, ha, 135), 1, dt); return true; }

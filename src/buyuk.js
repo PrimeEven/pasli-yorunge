@@ -2,15 +2,15 @@
 // Uzaktayken yalnızca konumları ilerler, yaklaşınca muhafızlarıyla birlikte çıkarlar. Yerleri kaydedilmez, düşenler D.buyuk içinde tutulur
 const BYK_DOGUS = 900, BYK_KORSAN = 4; // düşen gemi kaç saniyede döner, korsan kruvazörleri hangi gemi düzeyinden sonra çıkar
 const FILO_B = [
-  { k: 'sinir',   t: 'asker',  m: 'kama',  ad: 'Sınır Taşı',   yol: ['dunya', 'karakol', 'ay'] },
-  { k: 'halvek',  t: 'asker',  m: 'tunc',  ad: 'Demir Kapı',   yol: ['karakol', 'dunya'] },
-  { k: 'igne',    t: 'birlik', m: 'akrep', ad: 'Kızıl Kuyruk', yol: ['mars', 'venus'] },
-  { k: 'olympus', t: 'birlik', m: 'boran', ad: 'Olympus',      yol: ['mars', 'karakol', 'venus'] },
-  { k: 'gumus',   t: 'konsor', m: 'kama',  ad: 'Gümüş Ok',     yol: ['jupiter', 'saturn'] },
-  { k: 'halka',   t: 'konsor', m: 'boran', ad: 'Halka Beyi',   yol: ['saturn', 'neptun', 'jupiter'] },
-  { k: 'altin',   t: 'parali', m: 'hakan', ad: 'Altın Han',    yol: ['aurea', 'saturn'] },
-  { k: 'zehir',   t: 'korsan', m: 'akrep', ad: 'Zehir',        yol: ['kara', 'kacak'], odul: 45000 },
-  { k: 'pasdev',  t: 'korsan', m: 'tunc',  ad: 'Pas Devi',     yol: ['korsan', 'jupiter', 'neptun'], odul: 80000, boya: '#5c241e' },
+  { k: 'sinir',   t: 'asker',  m: 'kama',  ad: metin('buyuk.sinir_tasi'),   yol: ['dunya', 'karakol', 'ay'] },
+  { k: 'halvek',  t: 'asker',  m: 'tunc',  ad: metin('buyuk.demir_kapi'),   yol: ['karakol', 'dunya'] },
+  { k: 'igne',    t: 'birlik', m: 'akrep', ad: metin('buyuk.kizil_kuyruk'), yol: ['mars', 'venus'] },
+  { k: 'olympus', t: 'birlik', m: 'boran', ad: metin('buyuk.olympus'),      yol: ['mars', 'karakol', 'venus'] },
+  { k: 'gumus',   t: 'konsor', m: 'kama',  ad: metin('buyuk.gumus_ok'),     yol: ['jupiter', 'saturn'] },
+  { k: 'halka',   t: 'konsor', m: 'boran', ad: metin('buyuk.halka_beyi'),   yol: ['saturn', 'neptun', 'jupiter'] },
+  { k: 'altin',   t: 'parali', m: 'hakan', ad: metin('buyuk.altin_han'),    yol: ['aurea', 'saturn'] },
+  { k: 'zehir',   t: 'korsan', m: 'akrep', ad: metin('buyuk.zehir'),        yol: ['kara', 'kacak'], odul: 45000 },
+  { k: 'pasdev',  t: 'korsan', m: 'tunc',  ad: metin('buyuk.pas_devi'),     yol: ['korsan', 'jupiter', 'neptun'], odul: 80000, boya: '#5c241e' },
 ];
 const bykG = {}, bykYer = {}, bykBul = k => FILO_B.find(q => q.k == k); // o an çizilen gemileri ve konumları
 function bykHedef(q, s) { s.n = (s.n + 1) % q.yol.length; const i = istById(q.yol[s.n]), a = rast(0, TAU), r = q.t == 'korsan' && !i.kara ? rast(700, 900) : rast(230, 360); s.hx = i.x + Math.cos(a) * r; s.hy = i.y + Math.sin(a) * r; s.bek = 0; }
@@ -30,6 +30,6 @@ function bykGun(dt) {
   }
 }
 function bykGez(g, dt) { const s = bykYer[g.byk]; s.x = g.x; s.y = g.y; bykVardi(bykBul(g.byk), s) ? sur(g, g.a + .4, .25, dt) : sur(g, Math.atan2(s.hy - g.y, s.hx - g.x), .7, dt); }
-function bykDustu(h, hak) { D.buyuk[h.byk] = Math.max(1, D.zaman); delete bykG[h.byk]; if (hedefYol?.byk == h.byk) hedefYol = null; haber(bolge(h)?.ad || yakinIst(h).yer, `${h.ad} ${h.unvan} yok edildi.`, hak); }
+function bykDustu(h, hak) { D.buyuk[h.byk] = Math.max(1, D.zaman); delete bykG[h.byk]; if (hedefYol?.byk == h.byk) hedefYol = null; haber(bolge(h)?.ad || yakinIst(h).yer, metin('buyuk.yok_edildi', { ad: h.ad, unvan: h.unvan }), hak); }
 const bykNok = Object.fromEntries(FILO_B.map(q => [q.k, { byk: q.k, t: q.t, ad: q.ad, nokta: 1, renk: TARAF[q.t].renk, get x() { return bykYer[q.k].x; }, get y() { return bykYer[q.k].y; }, get not() { return `${BUYUK[q.m].ad}, ${DIPLO[q.t].ad}`; } }]));
 const buyukler = () => FILO_B.filter(q => bykVar(q) && !D.buyuk[q.k]).map(q => bykNok[q.k]);
