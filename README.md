@@ -6,7 +6,7 @@ Kirlenmiş Dünya'nın yörüngesinde, hurdadan bir gemiyle başladığın uzay 
 
 **[Oyunu aç](https://primeeven.github.io/pasli-yorunge/)**
 
-Oyun seni hedeflerle yönlendirir. Hikâyede kankan Kaeli'yi kurtarır, Dünya'nın havasını temizleyecek filtreyi korursun. Verdiğin kararlar son savaşı ve sonu değiştirir. Kaydın tarayıcında durur, duraklatma ekranından dosya olarak indirebilirsin.
+Oyun seni hedeflerle yönlendirir. Hikâyede arkadaşın Kaeli'yi kurtarır, Dünya'nın havasını temizleyecek filtreyi korursun. Verdiğin kararlar son savaşı ve sonu değiştirir. Kaydın tarayıcında durur, duraklatma ekranından dosya olarak indirebilirsin.
 
 İstersen `index.html` dosyasını indirip tarayıcıda da açabilirsin.
 
